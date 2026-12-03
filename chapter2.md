@@ -786,13 +786,13 @@ Bu egzersizde size bazı kodlar verilmiştir: `areas` adlı bir liste ve `areas_
 
 Şu anda, `areas_copy` listesinin ilk elemanı değiştirildi ve `areas` listesi yazdırıldı. Çalıştır düğmesine basarsanız, `areas_copy` kopyasını değiştirmiş olmanıza rağmen değişikliğin `areas` listesine de uygulandığını göreceksiniz. Bunun nedeni, `areas` listesi ile `areas_copy` kopyasının aynı listeyi işaret etmesidir.
 
-`areas_copy` kopyasındaki değişikliklerin `areas` listesine de uygulanmasını istemiyorsanız `list()` ile veya `[:]` kullanarak `areas` listesinin daha açık bir kopyasını oluşturmanız gerekir.
+`areas_copy` kopyasındaki değişikliklerin `areas` listesine de uygulanmasını istemiyorsanız `list()` ile veya `[:]` kullanarak `areas` listesinin bağımsız (ayrı) bir kopyasını oluşturmanız gerekir.
 
 `@instructions`
-- `areas_copy` değişkenini oluşturan ikinci komutu, `areas_copy` kopyası `areas` listesinin açık bir kopyası olacak şekilde değiştirin. Düzenlemenizden sonra `areas_copy` kopyasında yapılan değişiklikler `areas` listesini etkilemeyecektir. Bunu kontrol etmek için yanıtı gönderin.
+- `areas_copy` değişkenini oluşturan ikinci komutu, `areas_copy`, `areas` listesinin bağımsız bir kopyası olacak şekilde değiştirin. Düzenlemenizden sonra `areas_copy` kopyasında yapılan değişiklikler `areas` listesini etkilememelidir. Bunu kontrol etmek için yanıtı gönderin.
 
 `@hint`
-- `areas_copy = areas` çağrısını değiştirin. `areas` yerine `list(areas)` veya `areas[:]` atayabilirsiniz.
+- `areas_copy = areas` komutunu değiştirin. `areas` yerine `list(areas)` veya `areas[:]` atayabilirsiniz.
 
 `@pre_exercise_code`
 ```{python}
