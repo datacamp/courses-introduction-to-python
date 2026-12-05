@@ -1,19 +1,19 @@
 ---
-title_meta: Chapter 4
+title_meta: 4. fejezet
 title: NumPy
 description: >-
-  NumPy is a fundamental Python package to efficiently practice data science.
-  Learn to work with powerful tools in the NumPy array, and get started with
-  data exploration.
+  A NumPy egy alapvető Python-csomag, amellyel hatékonyan végezhetsz
+  adattudományi munkát. Megismerkedsz a NumPy-tömb erőteljes eszközeivel, és
+  belevágsz az adatfeltárásba.
 attachments:
   slides_link: 'https://projector-video-pdf-converter.datacamp.com/735/chapter4.pdf'
 lessons:
   - nb_of_exercises: 5
-    title: Numpy
+    title: NumPy
   - nb_of_exercises: 5
-    title: 2D Numpy Arrays
+    title: 2D NumPy-tömbök
   - nb_of_exercises: 3
-    title: 'Numpy: Basic Statistics'
+    title: 'NumPy: alapvető statisztika'
 ---
 
 ## NumPy
@@ -29,7 +29,7 @@ a0487c26210f6b71ea98f917734cea3a
 
 ---
 
-## Your First NumPy Array
+## Az első NumPy-tömböd
 
 ```yaml
 type: NormalExercise
@@ -40,19 +40,19 @@ skills:
   - 2
 ```
 
-You're now going to dive into the world of baseball. Along the way, you'll get comfortable with the basics of `numpy`, a powerful package to do data science.
+Most belevágunk a baseball világába. Közben megismerkedsz a `numpy` alapjaival, amely egy hatékony csomag az adattudományi munkához.
 
-A list `baseball` has already been defined in the Python script, representing the height of some baseball players in centimeters. Can you add some code to create a `numpy` array from it?
+A Python-szkriptben már létrehoztunk egy `baseball` nevű listát, amely néhány baseballjátékos magasságát tartalmazza centiméterben. Ki tudod egészíteni a kódot úgy, hogy létrehozz belőle egy `numpy` tömböt?
 
 `@instructions`
-- Import the `numpy` package as `np`, so that you can refer to `numpy` with `np`.
-- Use `np.array()` to create a `numpy` array from `baseball`. Name this array `np_baseball`.
-- Print out the type of `np_baseball` to check that you got it right.
+- Importáld a `numpy` csomagot `np` néven, hogy a `numpy`-ra `np`-ként hivatkozhass.
+- Hozz létre egy `numpy` tömböt a `baseball` listából az `np.array()` segítségével. Nevezd el ezt a tömböt `np_baseball`-nak.
+- Írasd ki az `np_baseball` típusát, hogy ellenőrizd, jól csináltad-e.
 
 `@hint`
-- `import numpy as np` will do the trick. Now, you have to use `np.fun_name()` whenever you want to use a `numpy` function.
-- `np.array()` should take on input `baseball`. Assign the result of the function call to `np_baseball`.
-- To print out the type of a variable `x`, simply type `print(type(x))`.
+- Az `import numpy as np` megoldja a feladatot. Ezután `np.fun_name()` formában hívhatod meg a `numpy` függvényeit.
+- A `np.array()` bemeneteként adja meg a `baseball` listát. A függvényhívás eredményét rendeld hozzá az `np_baseball` nevű változóhoz.
+- Egy `x` változó típusának kiíratásához egyszerűen írd be: `print(type(x))`.
 
 `@pre_exercise_code`
 ```{python}
@@ -89,7 +89,7 @@ print(type(np_baseball))
 
 `@sct`
 ```{python}
-predef_msg = "You don't have to change or remove the predefined variables."
+predef_msg = "Nem kell megváltoztatnia vagy eltávolítania az előre definiált változókat."
 Ex().has_import("numpy")
 Ex().check_correct(
   check_object("np_baseball"),
@@ -100,12 +100,12 @@ Ex().check_correct(
 )
 
 Ex().has_printout(0)
-success_msg("Great job!")
+success_msg("Szép munka!")
 ```
 
 ---
 
-## Baseball players' height
+## Baseballjátékosok magassága
 
 ```yaml
 type: NormalExercise
@@ -116,21 +116,21 @@ skills:
   - 2
 ```
 
-You are a huge baseball fan. You decide to call the MLB (Major League Baseball) and ask around for some more statistics on the height of the main players. They pass along data on more than a thousand players, which is stored as a regular Python list: `height_in`. The height is expressed in inches. Can you make a `numpy` array out of it and convert the units to meters?
+Nagy baseballrajongó vagy. Elhatározod, hogy felhívod az MLB-t (Major League Baseball), és érdeklődsz a legfontosabb játékosok testmagasságára vonatkozó statisztikák után. Ők át is küldenek egy adatsort több mint ezer játékosról, amely egy hagyományos Python-listában, a `height_in`-ben van tárolva. A magasság hüvelykben van megadva. El tudod készíteni belőle a `numpy` tömböt, és át tudod váltani az értékeket méterre?
 
-`height_in` is already available and the `numpy` package is loaded, so you can start straight away (Source: stat.ucla.edu).
+A `height_in` már rendelkezésre áll, és a `numpy` csomag is be van töltve, szóval rögtön neki is láthatsz (forrás: stat.ucla.edu).
 
 `@instructions`
-- Create a `numpy` array from `height_in`. Name this new array `np_height_in`.
-- Print `np_height_in`.
-- Multiply `np_height_in` with `0.0254` to convert all height measurements from inches to meters. Store the new values in a new array, `np_height_m`.
-- Print out `np_height_m` and check if the output makes sense.
+- Hozz létre egy `numpy` tömböt a `height_in`-ből. Nevezd el ezt az új tömböt `np_height_in`-nek.
+- Írasd ki a `np_height_in` tömböt.
+- Szorozd meg a `np_height_in`-t `0.0254`-del, hogy a magasságértékeket hüvelykről méterre váltsd. Az új értékeket tárold egy új tömbben, `np_height_m` néven.
+- Írasd ki a `np_height_m` tömböt, és ellenőrizd, hogy az eredmény értelmesnek tűnik-e.
 
 `@hint`
-- Use `np.array()` and pass it `height`. Store the result in `np_height_in`.
-- To print out a variable `x`, type `print(x)` in the Python script.
-- Perform calculations as if `np_height_in` is a single number: `np_height_in * conversion_factor` is part of the answer.
-- To print out a variable `x`, type `print(x)` in the Python script.
+- Használd a `np.array()` függvényt, és add át neki a `height` listát. Az eredményt tárold a `np_height_in` változóban.
+- Egy `x` változó kiírásához írd be a `print(x)` parancsot a Python-szkriptbe.
+- Végezd el a számítást úgy, mintha a `np_height_in` egyetlen szám lenne: a `np_height_in * conversion_factor` a válasz része.
+- Egy `x` változó kiírásához írd be a `print(x)` parancsot a Python-szkriptbe.
 
 `@pre_exercise_code`
 ```{python}
@@ -190,15 +190,15 @@ Ex().check_correct(
 
 Ex().check_correct(
   has_printout(1),
-  check_object("np_height_m").has_equal_value(incorrect_msg = "Use `np_height_in * 0.0254` to calculate `np_height_m`.")
+  check_object("np_height_m").has_equal_value(incorrect_msg = "Használja a `np_height_in * 0.0254` kifejezést a `np_height_m` kiszámításához.")
 )
 
-success_msg("Nice! In the blink of an eye, `numpy` performs multiplications on more than 1000 height measurements.")
+success_msg("Szép munka! Egy szempillantás alatt a `numpy` elvégzi a szorzásokat több mint 1000 magasságmérésen.")
 ```
 
 ---
 
-## NumPy Side Effects
+## NumPy mellékhatások
 
 ```yaml
 type: MultipleChoiceExercise
@@ -209,19 +209,19 @@ skills:
   - 2
 ```
 
-`numpy` is great for doing vector arithmetic. If you compare its functionality with regular Python lists, however, some things are different.
+A `numpy` kiválóan alkalmas vektoros műveletek elvégzésére. Ha azonban összehasonlítod a működését a hagyományos Python-listákéval, néhány dolog eltér.
 
-First, `numpy` arrays cannot contain elements with different types. If you mix types, like booleans and integers, `numpy` automatically converts them to a common type. Booleans like `True` and `False` are treated as `1` and `0` when combined with numbers, so the array ends up as integers.
+Egyrészt a `numpy` tömbök nem tartalmazhatnak különböző típusú elemeket. Ha kevered a típusokat, például a logikai és egész értékeket, a `numpy` automatikusan közös típusra konvertálja őket. A `True` és `False` logikai értékeket számokkal kombinálva 1-ként és 0-ként kezeli, így a tömb egészekből álló tömbbé válik.
 
-Second, the typical arithmetic operators, such as `+`, `-`, `*` and `/` have a different meaning for regular Python lists and `numpy` arrays.
+Másrészt a megszokott aritmetikai operátorok, mint például a `+`, `-`, `*` és `/`, mást jelentenek a hagyományos Python-listák és a `numpy` tömbök esetében.
 
-Select the code that results in the following output:
+Válaszd ki azt a kódot, amely a következő kimenetet eredményezi:
 
 ```
 np.array([True, 1, 2]) + np.array([3, 4, False])
 ```
 
-The `numpy` package is already imported as `np`. You can run each option in the IPython Shell to see the output. 
+A `numpy` csomag már importálva van `np` néven. Az egyes lehetőségeket az IPython Shellben futtatva megnézheted a kimenetet.
 
 `@possible_answers`
 - `np.array([True, 1, 2, 3, 4, False])`
@@ -230,7 +230,7 @@ The `numpy` package is already imported as `np`. You can run each option in the 
 - `np.array([0, 1, 2, 3, 4, 5])`
 
 `@hint`
-- Copy the different code chunks and paste them in the IPython Shell. Hit **enter** to run the code and see which output matches the one generated by `np.array([True, 1, 2]) + np.array([3, 4, False])`.
+- Másold ki a különböző kódrészleteket, és illeszd be őket az IPython Shellbe. Nyomj entert a kód futtatásához, és nézd meg, melyik kimenet egyezik a `np.array([True, 1, 2]) + np.array([3, 4, False])` által generálttal.
 
 `@pre_exercise_code`
 ```{python}
@@ -239,14 +239,14 @@ import numpy as np
 
 `@sct`
 ```{python}
-msg1 = msg3 = msg4 = "Incorrect. Try out the different code chunks and see which one matches the target code chunk."
-msg2 = "Great job! `True` is converted to 1, `False` is converted to 0."
+msg1 = msg3 = msg4 = "Helytelen. Próbálja ki a különböző kódrészleteket, és nézze meg, melyik egyezik a célként megadott kódrészlettel."
+msg2 = "Szép munka! A `True` 1-re, a `False` pedig 0-ra lesz konvertálva."
 Ex().has_chosen(2, [msg1, msg2, msg3, msg4])
 ```
 
 ---
 
-## Subsetting NumPy Arrays
+## NumPy tömbök részhalmazainak kiválasztása
 
 ```yaml
 type: NormalExercise
@@ -257,17 +257,17 @@ skills:
   - 2
 ```
 
-Subsetting (using the square bracket notation on lists or arrays) works exactly the same with both lists and arrays.
+A részhalmaz-kiválasztás (a szögletes zárójeles jelölés listákon vagy tömbökön) listák és tömbök esetén is pontosan ugyanúgy működik.
 
-This exercise already has two lists, `height_in` and `weight_lb`, loaded in the background for you. These contain the height and weight of the MLB players as regular lists. It also has two `numpy` array lists, `np_weight_lb` and `np_height_in` prepared for you.
+Ebben a gyakorlatban már be van töltve két lista, a `height_in` és a `weight_lb`, amelyek az MLB-játékosok magasságát és testsúlyát tartalmazzák hagyományos listaként. Emellett két `numpy` tömb, a `np_weight_lb` és a `np_height_in` is elő van készítve neked.
 
 `@instructions`
-- Subset `np_weight_lb` by printing out the element at index 50.
-- Print out a sub-array of `np_height_in` that contains the elements at index 100 up to **and including** index 110.
+- Válaszd ki a `np_weight_lb` 50. indexű elemét, és írasd ki.
+- Írasd ki a `np_height_in` egy résztömbjét, amely a 100. indextől a 110. indexig **(bezárólag)** tartalmazza az elemeket.
 
 `@hint`
-- Make sure to wrap a `print()` call around your subsetting operations.
-- Use `[100:111]` to get the elements from index 100 up to and including index 110.
+- Ügyelj arra, hogy a kiválasztási műveletek köré egy `print()` hívást illessz.
+- Használd a `[100:111]`-et, hogy megkapd a 100. indextől a 110. indexig (bezárólag) terjedő elemeket.
 
 `@pre_exercise_code`
 ```{python}
@@ -308,7 +308,7 @@ print(np_height_in[100:111])
 `@sct`
 ```{python}
 Ex().has_import("numpy", same_as=False)
-msg = "You don't have to change or remove the predefined variables."
+msg = "Nem szükséges megváltoztatnia vagy eltávolítania az előre definiált változókat."
 Ex().multi(
     check_object("np_height_in", missing_msg=msg).has_equal_value(incorrect_msg = msg),
     check_object("np_weight_lb", missing_msg=msg).has_equal_value(incorrect_msg = msg)
@@ -317,12 +317,12 @@ Ex().multi(
 Ex().has_printout(0)
 Ex().has_printout(1)
 
-success_msg("Nice! Time to learn something new: 2D NumPy arrays!")
+success_msg("Szép munka! Itt az ideje, hogy valami újat tanuljon: 2D NumPy tömbök!")
 ```
 
 ---
 
-## 2D NumPy Arrays
+## 2D NumPy-tömbök
 
 ```yaml
 type: VideoExercise
@@ -335,7 +335,7 @@ ae3238dcc7feb9adecfee0c395fc8dc8
 
 ---
 
-## Your First 2D NumPy Array
+## Az első 2D NumPy tömböd
 
 ```yaml
 type: NormalExercise
@@ -346,19 +346,19 @@ skills:
   - 2
 ```
 
-Before working on the actual MLB data, let's try to create a 2D `numpy` array from a small list of lists.
+Mielőtt nekikezdenénk a valódi MLB-adatoknak, próbáljunk meg létrehozni egy 2D `numpy` tömböt egy kis listákból álló listából.
 
-In this exercise, `baseball` is a list of lists. The main list contains 4 elements. Each of these elements is a list containing the height and the weight of 4 baseball players, in this order. `baseball` is already coded for you in the script.
+Ebben a gyakorlatban a `baseball` egy listákból álló lista. A fő lista 4 elemet tartalmaz. Ezek mindegyike egy-egy lista, amely 4 baseballjátékos magasságát és súlyát tartalmazza, ebben a sorrendben. A `baseball` már elő van készítve a szkriptben.
 
 `@instructions`
-- Use `np.array()` to create a 2D `numpy` array from `baseball`. Name it `np_baseball`.
-- Print out the type of `np_baseball`.
-- Print out the `shape` attribute of `np_baseball`. Use `np_baseball.shape`.
+- Használd a `np.array()` függvényt, hogy létrehozz egy 2D `numpy` tömböt a `baseball`-ból. Nevezd el `np_baseball`-nak.
+- Írasd ki az `np_baseball` típusát.
+- Írasd ki az `np_baseball` `shape` attribútumát. Használd az `np_baseball.shape`-et.
 
 `@hint`
-- `baseball` is already coded for you in the script. Call `np.array()` on it and store the resulting 2D `numpy` array in `np_baseball`.
-- Use `print()` in combination with `type()` for the second instruction.
-- `np_baseball.shape` will give you the dimensions of the `np_baseball`. Make sure to wrap a `print()` call around it.
+- A `baseball` már elő van készítve a szkriptben. Hívd meg rá a `np.array()` függvényt, és az eredményül kapott 2D `numpy` tömböt tárold az `np_baseball` változóban.
+- A második utasításhoz használd a `print()`-et a `type()`-pal együtt.
+- Az `np_baseball.shape` megadja az `np_baseball` dimenzióit. Ne felejtsd el `print()`-be csomagolni.
 
 `@pre_exercise_code`
 ```{python}
@@ -405,7 +405,7 @@ print(np_baseball.shape)
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Nem kell megváltoztatnia vagy eltávolítania az előre definiált változókat."
 Ex().check_object("baseball", missing_msg=msg).has_equal_value(incorrect_msg = msg)
 Ex().has_import("numpy", same_as = False)
 
@@ -420,12 +420,12 @@ Ex().check_correct(
     )
 )
 
-success_msg("Great! You're ready to convert the actual MLB data to a 2D `numpy` array now!")
+success_msg("Nagyszerű! Most már készen áll arra, hogy az MLB tényleges adatait egy 2D `numpy` tömbbé alakítsa!")
 ```
 
 ---
 
-## Baseball data in 2D form
+## Baseballadatok 2D formában
 
 ```yaml
 type: NormalExercise
@@ -436,19 +436,19 @@ skills:
   - 2
 ```
 
-You realize that it makes more sense to restructure all this information in a 2D `numpy` array.
+Rájössz, hogy jobban megéri ezt az információt egy 2D `numpy` tömbbé átalakítani.
 
-You have a Python list of lists. In this list of lists, each sublist represents the height and weight of a single baseball player. The name of this list is `baseball` and it has been loaded for you already (although you can't see it).
+Adott egy listákból álló Python-lista. Ebben a listák listájában minden egyes allista egy adott baseballjátékos magasságát és testsúlyát tartalmazza. Ennek a listának a neve `baseball`, és már be van töltve neked (bár nem látod).
 
-Store the data as a 2D array to unlock `numpy`'s extra functionality.
+Tárold az adatokat 2D tömbként, hogy kihasználhasd a `numpy` extra funkcióit.
 
 `@instructions`
-- Use `np.array()` to create a 2D `numpy` array from `baseball`. Name it `np_baseball`.
-- Print out the `shape` attribute of `np_baseball`.
+- Hozz létre egy 2D `numpy` tömböt a `baseball`-ból az `np.array()` használatával. Nevezd el `np_baseball`-nak.
+- Írasd ki az `np_baseball` `shape` attribútumát.
 
 `@hint`
-- `baseball` is already available in the Python environment. Call `np.array()` on it and store the resulting 2D `numpy` array in `np_baseball`.
-- `np_baseball.shape` will give the dimensions of the `np_baseball`. Make sure to wrap a `print()`call around it.
+- A `baseball` már elérhető a Python-környezetben. Hívd meg rá az `np.array()` függvényt, és tárold a kapott 2D `numpy` tömböt az `np_baseball` változóban.
+- Az `np_baseball.shape` megadja az `np_baseball` dimenzióit. Ne felejtsd el `print()`-be csomagolni.
 
 `@pre_exercise_code`
 ```{python}
@@ -491,12 +491,12 @@ Ex().check_correct(
     )
 )
 
-success_msg("Slick! Time to show off some killer features of multi-dimensional `numpy` arrays!")
+success_msg("Szuper! Itt az ideje megmutatni néhány ütős funkciót a többdimenziós `numpy` tömbökkel kapcsolatban!")
 ```
 
 ---
 
-## Subsetting 2D NumPy Arrays
+## Kétdimenziós NumPy tömbök részhalmazainak kiválasztása
 
 ```yaml
 type: NormalExercise
@@ -507,7 +507,7 @@ skills:
   - 2
 ```
 
-If your 2D `numpy` array has a regular structure, i.e. each row and column has a fixed number of values, complicated ways of subsetting become very easy. Have a look at the code below where the elements `"a"` and `"c"` are extracted from a list of lists.
+Ha a kétdimenziós `numpy` tömböd szabályos szerkezetű, vagyis minden sor és oszlop ugyanannyi értéket tartalmaz, akkor a bonyolultabb részhalmaz-kiválasztási módszerek is nagyon egyszerűvé válnak. Nézd meg az alábbi kódot, amelyben az `"a"` és `"c"` elemeket emeljük ki egy listákból álló listából.
 
 ```
 # numpy
@@ -516,17 +516,17 @@ np_x = np.array(x)
 np_x[:, 0]
 ```
 
-The indexes before the comma refer to the rows, while those after the comma refer to the columns. The `:` is for slicing; in this example, it tells Python to include all rows.
+A vessző előtti indexek a sorokra, a vessző utáni indexek pedig az oszlopokra vonatkoznak. A `:` jel a szeletelést jelöli; ebben a példában azt jelenti, hogy a Python az összes sort vegye figyelembe.
 
 `@instructions`
-- Print out the 50th row of `np_baseball`.
-- Make a new variable, `np_weight_lb`, containing the entire second column of `np_baseball`.
-- Select the height (first column) of the 124th baseball player in `np_baseball` and print it out.
+- Írasd ki a `np_baseball` 50. sorát.
+- Hozz létre egy új, `np_weight_lb` nevű változót, amely a `np_baseball` teljes második oszlopát tartalmazza.
+- Válaszd ki a 124. baseballjátékos magasságát (első oszlop) a `np_baseball`-ban, és írasd ki.
 
 `@hint`
-- You need row index 49 in the first instruction! More specifically, you'll want to use `[49, :]`.
-- To select the entire second column, you'll need `[:, 1]`.
-- For the last instruction, use `[123, 0]`; don't forget to wrap it all in a `print()` statement.
+- Az első feladatban a 49-es sorindexre lesz szükséged! Pontosabban a `[49, :]` kifejezést kell használnod.
+- A teljes második oszlop kiválasztásához a `[:, 1]` kifejezésre lesz szükséged.
+- Az utolsó feladatnál használd a `[123, 0]` kifejezést; és ne felejtsd el az egészet egy `print()` utasításba foglalni.
 
 `@pre_exercise_code`
 ```{python}
@@ -569,7 +569,7 @@ print(np_baseball[123, 0])
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Nem kell megváltoztatnia vagy eltávolítania az előre definiált változókat."
 Ex().multi(
     has_import("numpy", same_as = False),
     check_object("np_baseball", missing_msg=msg).has_equal_value(incorrect_msg = msg)
@@ -577,16 +577,16 @@ Ex().multi(
 
 Ex().has_printout(0)
 
-Ex().check_object('np_weight_lb').has_equal_value(incorrect_msg = "You can use `np_baseball[:,1]` to define `np_weight_lb`. This will select the entire first column.")
+Ex().check_object('np_weight_lb').has_equal_value(incorrect_msg = "A `np_baseball[:,1]` segítségével definiálhatja a `np_weight_lb` változót. Ez kiválasztja a teljes első oszlopot.")
 
 Ex().has_printout(1)
 
-success_msg("This is going well!")
+success_msg("Ez nagyon jól megy!")
 ```
 
 ---
 
-## 2D Arithmetic
+## 2D aritmetika
 
 ```yaml
 type: NormalExercise
@@ -597,19 +597,19 @@ skills:
   - 2
 ```
 
-2D `numpy` arrays can perform calculations element by element, like `numpy` arrays.
+A 2D `numpy` tömbök elemenként végzik a számításokat, csakúgy, mint a `numpy` tömbök.
 
-`np_baseball` is coded for you; it's again a 2D `numpy` array with 3 columns representing height (in inches), weight (in pounds) and age (in years). `baseball` is available as a regular list of lists and `updated` is available as 2D numpy array.
+Az `np_baseball` már meg van írva neked; ismét egy 2D `numpy` tömb, amely 3 oszlopot tartalmaz: testmagasság (hüvelykben), testsúly (fontban) és életkor (évben). A `baseball` normál listák listájaként érhető el, az `updated` pedig 2D `numpy` tömbként.
 
 `@instructions`
-- You managed to get hold of the changes in height, weight and age of all baseball players. It is available as a 2D `numpy` array, `updated`. Add `np_baseball` and `updated` and print out the result.
-- You want to convert the units of height and weight to metric (meters and kilograms, respectively). As a first step, create a `numpy` array with three values: `0.0254`, `0.453592` and `1`. Name this array `conversion`.
-- Multiply `np_baseball` with `conversion` and print out the result.
+- Sikerült megszerezned az összes baseballjátékos testmagasságában, testsúlyában és életkorában bekövetkezett változásokat. Ezek egy 2D `numpy` tömbként, `updated` néven érhetők el. Add össze az `np_baseball`-t és az `updated`-et, majd írasd ki az eredményt.
+- Szeretnéd a testmagasság és a testsúly mértékegységét metrikus rendszerre (méterre, illetve kilogrammra) átváltani. Első lépésként hozz létre egy `numpy` tömböt három értékkel: `0.0254`, `0.453592` és `1`. Nevezd el ezt a tömböt `conversion`-nek.
+- Szorozd meg az `np_baseball`-t a `conversion`-nel, majd írasd ki az eredményt.
 
 `@hint`
-- `np_baseball + updated` will do an element-wise summation of the two `numpy` arrays.
-- Create a `numpy` array with `np.array()`; the input is a regular Python list with three elements.
-- `np_baseball * conversion` will work, without extra work. Try out it! Make sure to wrap it in a `print()` call.
+- Az `np_baseball + updated` elemenkénti összeadást végez a két `numpy` tömbön.
+- Hozz létre egy `numpy` tömböt a `np.array()` segítségével; a bemenet egy normál Python lista három elemmel.
+- Az `np_baseball * conversion` minden további nélkül működni fog. Próbáld ki! Ne felejtsd el egy `print()` hívásba csomagolni.
 
 `@pre_exercise_code`
 ```{python}
@@ -657,7 +657,7 @@ print(np_baseball * conversion)
 ```{python}
 Ex().has_import("numpy")
 
-msg = "You don't have to change or remove the predefined variables."
+msg = "Nem kell megváltoztatnia vagy eltávolítania az előre definiált változókat."
 Ex().check_object("np_baseball", missing_msg=msg).has_equal_value(incorrect_msg = msg)
 
 Ex().has_printout(0)
@@ -670,12 +670,12 @@ Ex().check_correct(
     )    
 )
 
-success_msg("Great job! Notice how with very little code, you can change all values in your `numpy` data structure in a very specific way. This will be very useful in your future as a data scientist!")
+success_msg("Szép munka! Figyelje meg, hogy milyen kevés kóddal meg tudja változtatni az összes értéket a `numpy` adatszerkezetében egy nagyon specifikus módon. Ez nagyon hasznos lesz az Ön jövőbeli adatkutatói pályafutása során!")
 ```
 
 ---
 
-## NumPy: Basic Statistics
+## NumPy: alapstatisztika
 
 ```yaml
 type: VideoExercise
@@ -688,7 +688,7 @@ xp: 50
 
 ---
 
-## Average versus median
+## Átlag kontra medián
 
 ```yaml
 type: NormalExercise
@@ -699,19 +699,19 @@ skills:
   - 2
 ```
 
-You now know how to use `numpy` functions to get a better feeling for your data. 
+Most már tudod, hogyan használhatod a `numpy` függvényeit ahhoz, hogy jobban megismerd az adataidat.
 
-The baseball data is available as a 2D `numpy` array with 3 columns (height, weight, age) and 1015 rows. The name of this `numpy` array is `np_baseball`. After restructuring the data, however, you notice that some height values are abnormally high. Follow the instructions and discover which summary statistic is best suited if you're dealing with so-called _outliers_. `np_baseball` is available.
+A baseballos adatok egy 2D `numpy` tömbként állnak rendelkezésre, 3 oszloppal (magasság, testsúly, kor) és 1015 sorral. Ennek a `numpy` tömbnek a neve `np_baseball`. Az adatok átrendezése után azonban azt veszed észre, hogy néhány magasságérték szokatlanul magas. Kövesd az utasításokat, és derítsd ki, melyik összesítő statisztika a legalkalmasabb, ha úgynevezett _kiugró értékekkel_ van dolgod. Az `np_baseball` elérhető.
 
 `@instructions`
-- Create `numpy` array `np_height_in` that is equal to first column of `np_baseball`.
-- Print out the mean of `np_height_in`.
-- Print out the median of `np_height_in`.
+- Hozz létre egy `np_height_in` nevű `numpy` tömböt, amely megegyezik az `np_baseball` első oszlopával.
+- Írasd ki az `np_height_in` átlagát.
+- Írasd ki az `np_height_in` mediánját.
 
 `@hint`
-- Use 2D `numpy` subsetting: `[:,0]` is a part of the solution.
-- If `numpy` is imported as `np`, you can use `np.mean()` to get the mean of a NumPy array. Don't forget to throw in a `print()` call.
-- For the last instruction, use `np.median()`.
+- Használj 2D `numpy` részhalmaz-kijelölést: a `[:,0]` a megoldás egy része.
+- Ha a `numpy`-t `np` néven importáltad, a `np.mean()` függvénnyel kiszámíthatod egy NumPy-tömb átlagát. Ne felejts el egy `print()` hívást is beilleszteni.
+- Az utolsó utasításhoz használd a `np.median()` függvényt.
 
 `@pre_exercise_code`
 ```{python}
@@ -753,7 +753,7 @@ print(np.median(np_height_in))
 ```{python}
 Ex().has_import("numpy", same_as = False)
 
-Ex().check_object("np_height_in").has_equal_value(incorrect_msg = "You can use `np_baseball[:,0]` to select the first column from `np_baseball`"),
+Ex().check_object("np_height_in").has_equal_value(incorrect_msg = "A `np_baseball[:,0]` kifejezéssel kiválaszthatja az első oszlopot a(z) `np_baseball` tömbből"),
 
 Ex().check_correct(
     has_printout(0),
@@ -765,12 +765,12 @@ Ex().check_correct(
     check_function('numpy.median').has_equal_value()
 )
 
-success_msg("An average height of 1586 inches, that doesn't sound right, does it? However, the median does not seem affected by the outliers: 74 inches makes perfect sense. It's always a good idea to check both the median and the mean, to get an idea about the overall distribution of the entire dataset.")
+success_msg("Egy 1586 hüvelykes átlagos magasság nem hangzik túl helyesnek, igaz? A medián értéket azonban nem befolyásolják a kiugró értékek: a 74 hüvelyk tökéletesen logikus. Mindig jó ötlet megvizsgálni mind a mediánt, mind az átlagot, hogy képet kapjunk a teljes adathalmaz eloszlásáról.")
 ```
 
 ---
 
-## Explore the baseball data
+## Fedezd fel a baseballadatokat
 
 ```yaml
 type: NormalExercise
@@ -781,19 +781,19 @@ skills:
   - 2
 ```
 
-Because the mean and median are so far apart, you decide to complain to the MLB. They find the error and send the corrected data over to you. It's again available as a 2D NumPy array `np_baseball`, with three columns.
+Mivel az átlag és a medián annyira eltér egymástól, úgy döntesz, panaszt teszel az MLB-nél. Megtalálják a hibát, és elküldik neked a javított adatokat. Ezek ismét egy kétdimenziós NumPy-tömbként, `np_baseball` néven érhetők el, három oszloppal.
 
-The Python script in the editor already includes code to print out informative messages with the different summary statistics and `numpy` is already loaded as `np`. Can you finish the job? `np_baseball` is available.
+A szerkesztőben lévő Python-szkript már tartalmazza a kódot, amely a különböző összegző statisztikákról informatív üzeneteket ír ki, a `numpy` pedig már be van töltve `np` néven. Be tudod fejezni a feladatot? A(z) `np_baseball` elérhető.
 
 `@instructions`
-- The code to print out the mean height is already included. Complete the code for the median height.
-- Use `np.std()` on the first column of `np_baseball` to calculate `stddev`. 
-- Do big players tend to be heavier? Use `np.corrcoef()` to store the correlation between the first and second column of `np_baseball` in `corr`.
+- Az átlagos magasság kiíratásához szükséges kód már megtalálható. Egészítsd ki a kódot a medián magassághoz is.
+- Használd a(z) `np.std()` függvényt a(z) `np_baseball` első oszlopán, hogy kiszámold a(z) `stddev` értékét. 
+- Vajon a nagyobb termetű játékosok hajlamosak nehezebbnek lenni? Használd a(z) `np.corrcoef()` függvényt, hogy a(z) `np_baseball` első és második oszlopa közötti korrelációt a(z) `corr` változóban tárold.
 
 `@hint`
-- Use `np.median()` to calculate the median. Make sure to select to correct column first!
-- Subset the same column when calculating the standard deviation with `np.std()`.
-- Use `np_baseball[:, 0]` and `np_baseball[:, 1]` to select the first and second columns; these are the inputs to `np.corrcoef()`.
+- A medián kiszámításához használd a(z) `np.median()` függvényt. Ügyelj rá, hogy előbb a megfelelő oszlopot válaszd ki!
+- A szórás kiszámításakor a(z) `np.std()` függvénnyel ugyanazt az oszlopot vedd alapul.
+- Az első és második oszlop kiválasztásához használd a(z) `np_baseball[:, 0]` és `np_baseball[:, 1]` kifejezéseket; ezek lesznek a(z) `np.corrcoef()` bemenetei.
 
 `@pre_exercise_code`
 ```{python}
@@ -840,26 +840,26 @@ print("Correlation: " + str(corr))
 
 `@sct`
 ```{python}
-msg = "You shouldn't change or remove the predefined `avg` variable."
+msg = "Ne változtassa meg vagy távolítsa el az előre definiált `avg` változót."
 Ex().check_object("avg", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
-missing = "Have you used `np.median()` to calculate the median?"
-incorrect = "To calculate `med`, pass the first column of `np_baseball` to `numpy.median()`. The example of `np.mean()` shows how it's done."
+missing = "Használta a `np.median()` függvényt a medián kiszámításához?"
+incorrect = "A `med` kiszámításához adja át a `np_baseball` első oszlopát a `numpy.median()` függvénynek. A `np.mean()` példája megmutatja, hogyan kell ezt megtenni."
 Ex().check_correct(
   check_object("med").has_equal_value(),
   check_function("numpy.median", index=0, missing_msg=missing).check_args(0).has_equal_value(incorrect_msg=incorrect)
 )
 
-missing = "Have you used `np.std()` to calculate the standard deviation?"
-incorrect = "To calculate `stddev`, pass the first column of `np_baseball` to `numpy.std()`. The example of `np.mean()` shows how it's done."
+missing = "Használta a `np.std()` függvényt a szórás kiszámításához?"
+incorrect = "A `stddev` kiszámításához adja át a `np_baseball` első oszlopát a `numpy.std()` függvénynek. A `np.mean()` példája megmutatja, hogyan kell ezt megtenni."
 Ex().check_correct(
   check_object("stddev").has_equal_value(),
   check_function("numpy.std", index=0, missing_msg=missing).check_args(0).has_equal_value(incorrect_msg=incorrect)
 )
 
-missing = "Have you used `np.corrcoef()` to calculate the correlation?"
-incorrect1 = "To calculate `corr`, the first argument to `np.corrcoef()` should be the first column of `np_baseball`, similar to how did it before."
-incorrect2 = "To calculate `corr`, the second argument to `np.corrcoef()` should be the second column of `np_baseball`. Instead of `[:,0]`, use `[:,1]` this time."
+missing = "Használta a `np.corrcoef()` függvényt a korreláció kiszámításához?"
+incorrect1 = "A `corr` kiszámításához a `np.corrcoef()` első argumentumának a `np_baseball` első oszlopának kell lennie, hasonlóan ahhoz, ahogyan korábban is tette."
+incorrect2 = "A `corr` kiszámításához a `np.corrcoef()` második argumentumának a `np_baseball` második oszlopának kell lennie. A `[:,0]` helyett ezúttal használja a `[:,1]`-et."
 Ex().check_correct(
   check_object("corr").has_equal_value(),
   check_function("numpy.corrcoef", index=0, missing_msg=missing).multi(
@@ -868,5 +868,5 @@ Ex().check_correct(
   )
 )
 
-success_msg("Great work! You've built a solid foundation - now it's time to use all of your new data science skills to solve more challenges and make an impact.")
+success_msg("Szép munka! Szilárd alapokat rakott le – most itt az ideje, hogy minden újonnan megszerzett adattudományi készségét felhasználja további kihívások megoldásához, és hatást gyakoroljon.")
 ```
