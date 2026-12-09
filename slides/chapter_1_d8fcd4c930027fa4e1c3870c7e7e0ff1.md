@@ -2,16 +2,11 @@
 title: Insert title here
 key: d8fcd4c930027fa4e1c3870c7e7e0ff1
 video_link:
-  mp4: 'https://videos.datacamp.com/raw/735_intro_to_python/v8/735_ch1_1.mp4'
-  hls: >-
-    https://videos.datacamp.com/transcoded/735_intro_to_python/v8/hls-735_ch1_1.master.m3u8
-transformations:
-  translateX: 50
-  translateY: 0
-  scale: 1
+  mp3: >-
+    https://videos.datacamp.com/mp3/translations/course_735/hu-HU/26cf336d-4e2e-44e4-b02a-2451b44741ee-dd4d131e0c201d0518b01261084d1c54.mp3
 ---
 
-## Hello Python!
+## Helló, Python!
 
 ```yaml
 type: TitleSlide
@@ -23,13 +18,13 @@ name: Hugo Bowne-Anderson
 title: Data Scientist at DataCamp
 
 `@script`
-Hi, my name is Hugo and I'll be your host for Introduction to Python for Data Science.
+Szia, Hugo vagyok, én kísérlek végig a Python adattudományhoz bevezető kurzuson.
 
-I'm a data scientist and educator at DataCamp.
+Adattudósként és oktatóként dolgozom a DataCampnél.
 
 ---
 
-## How you will learn
+## Így tanulsz majd
 
 ```yaml
 type: FullSlide
@@ -38,10 +33,10 @@ disable_transition: true
 ```
 
 `@part1`
-![DataCamp Interface](https://assets.datacamp.com/production/repositories/288/datasets/729574d2168960686381caefe79baf5978e27d0d/liveexercise.gif)
+![DataCamp felület](https://assets.datacamp.com/img/translations/hu-HU/q1/production/repositories/288/datasets/729574d2168960686381caefe79baf5978e27d0d/liveexercise.jpg)
 
 `@script`
-In this course, you will learn Python for Data Science through video lessons, like this one, and interactive exercises. You get your own Python session where you can experiment and try to come up with the correct code to solve the instructions. You're learning by doing, while receiving customized and instant feedback on your work.
+Ezen a kurzuson videós leckékből, mint amilyet most is nézel, és interaktív gyakorlatokból tanulod meg a Pythont adattudományi célokra. Kapsz egy saját Python-munkamenetet, ahol kísérletezhetsz, és megpróbálhatod megírni a helyes kódot a feladatok megoldásához. Gyakorlat közben tanulsz, miközben személyre szabott és azonnali visszajelzést kapsz a munkádról.
 
 ---
 
@@ -53,20 +48,20 @@ key: 3f23b93572
 ```
 
 `@part1`
-![guido-hba.png](https://assets.datacamp.com/production/repositories/288/datasets/fb3e4b8dc114529dafffb37d33f2b2244210d40f/guido-hba.png = 38){{1}}
+![guido-hba.png](https://assets.datacamp.com/img/translations/hu-HU/production/repositories/288/datasets/fb3e4b8dc114529dafffb37d33f2b2244210d40f/guido-hba.jpg = 38){{1}}
 
-- General purpose: build anything{{2}}
+- Általános célú: bármit létrehozhatsz vele{{2}}
 
-- Open source! Free!{{3}}
+- Nyílt forráskódú! Ingyenes!{{3}}
 
-- Python packages, also for data science{{4}}
+- Python-csomagok, akár adattudományhoz is{{4}}
 
-	- Many applications and fields{{5}}
+	- Sokféle alkalmazási terület{{5}}
 
 `@script`
-Python was conceived by Guido Van Rossum. Here, you can see a photo of me with Guido. What started as a hobby project, soon became a general purpose programming language: nowadays, you can use Python to build practically any piece of software. But how did this happen? Well, first of all, Python is open source. It's free to use. Second, it's very easy to build packages in Python, which is code that you can share with other people to solve specific problems. Throughout time, more and more of these packages specifically built for data science have been developed. Suppose you want to make some fancy visualizations of your company's sales. There's a package for that. Or what about connecting to a database to analyze sensor measurements? There's also a package for that.
-People often refer to Python as the swiss army knife of programming languages as you can do almost anything with it.
-In this course, we'll start to build up your data science coding skills bit by bit, so make sure to stick around to see how powerful the language can be.
+A Pythont Guido Van Rossum álmodta meg. Itt egy fotót látsz rólam és Guidóról. Hobbiprojektként indult, ám hamarosan általános célú programozási nyelvvé nőtte ki magát: manapság gyakorlatilag bármilyen szoftvert megírhatsz Pythonban. Hogyan történhetett ez? Nos, először is, a Python nyílt forráskódú. Ingyenesen használható. Másodszor, nagyon könnyű csomagokat készíteni Pythonban, ezek olyan kódrészletek, amelyeket megoszthatsz másokkal, hogy konkrét problémákat oldjanak meg velük. Az idők során egyre több ilyen, kifejezetten adattudományi célra készült csomag jelent meg. Tegyük fel, hogy látványos vizualizációkat szeretnél készíteni a céged értékesítési adataiból. Erre is van csomag. Vagy mi a helyzet azzal, ha adatbázishoz kell kapcsolódnod szenzoradatok elemzéséhez? Erre is van csomag.
+A Pythont gyakran nevezik a programozási nyelvek svájci bicskájának, hiszen szinte bármire használhatod.
+Ezen a kurzuson fokozatosan építjük fel az adattudományi kódolási tudásodat, úgyhogy maradj velünk, és nézd meg, milyen erős ez a nyelv.
 
 ---
 
@@ -78,12 +73,12 @@ key: 43a91a7217
 ```
 
 `@part1`
-**Execute Python commands**
+**Futtass Python-parancsokat**
 
-![ipython_shell.png](https://assets.datacamp.com/production/repositories/288/datasets/a9e8440bb8fbd49e4a73e4c36ef1cd677c0dd55f/pyexercise.png = 95)
+![ipython_shell.png](https://assets.datacamp.com/img/translations/hu-HU/q1/production/repositories/288/datasets/a9e8440bb8fbd49e4a73e4c36ef1cd677c0dd55f/pyexercise.jpg = 95)
 
 `@script`
-Now that you're all eyes and ears for Python, let's start experimenting. I'll start with the
+Most, hogy már minden figyelmed a Pythoné, kezdjünk el kísérletezni! Elsőként ezzel ismerkedünk meg.
 
 ---
 
@@ -96,12 +91,12 @@ disable_transition: true
 ```
 
 `@part1`
-**Execute Python commands**
+**Futtass Python-parancsokat**
 
 ![ipython_shell_highlighted.png](https://assets.datacamp.com/production/repositories/288/datasets/dd43cc0183b15b43a072eb0fbab4caa72dee9250/pyexercise_shell.jpg = 95)
 
 `@script`
-Python shell, a place where you can type Python code and immediately see the results. In DataCamp's exercise interface, this shell is embedded here. Let's start off simple and use Python as a calculator.
+A Python shell egy olyan hely, ahol Python-kódot írhatsz, és azonnal megnézheted az eredményt. A DataCamp gyakorlófelületén ez a shell itt található. Kezdjünk egyszerűen, és használjuk a Pythont számológépként.
 
 ---
 
@@ -116,16 +111,16 @@ disable_transition: true
 `@part1`
 &nbsp;
 
-![Calculations in DataCamp's IPython shell](https://assets.datacamp.com/production/repositories/288/datasets/cee32b788a62e4b9a1234ccde56ac9ebb49cfa72/shelladdition.gif = 95)
+![Számítások a DataCamp IPython shelljében](https://assets.datacamp.com/img/translations/hu-HU/production/repositories/288/datasets/cee32b788a62e4b9a1234ccde56ac9ebb49cfa72/shelladdition.jpg = 95)
 
 `@script`
-Let me type 4 + 5, and hit Enter. Python interprets what you typed and prints the result of your calculation, 9. The Python shell that's used here is actually not the original one; we're using IPython, short for Interactive Python, which is some kind of juiced up version of regular Python that'll be useful later on.
+Írjuk be, hogy 4 + 5, majd nyomj Entert! A Python értelmezi, amit beírtál, és kiírja a számítás eredményét, kilencet. Az itt használt Python shell valójában nem az eredeti, hanem az IPython, ami az Interactive Python rövidítése, és a hagyományos Python egyfajta feldobott változata, ami később is hasznos lesz.
 
-IPython was created by Fernando Pérez and is part of the broader Jupyter ecosystem. Apart from interactively working with Python, you can also have Python run so called
+Az IPythont Fernando Pérez hozta létre, és a tágabb Jupyter ökoszisztéma része. Amellett, hogy interaktívan dolgozhatsz Pythonban, úgynevezett
 
 ---
 
-## Python Script
+## Python-szkript
 
 ```yaml
 type: FullSlide
@@ -133,20 +128,20 @@ key: 78ef256bc0
 ```
 
 `@part1`
-- Text files - `.py`{{1}}
+- Szövegfájlok - `.py`{{1}}
 
-- List of Python commands{{2}}
+- Python-parancsok listája{{2}}
 
-- Similar to typing in IPython Shell{{3}}
+- Olyan, mintha az IPython Shellbe gépelnél{{3}}
 
-![Python script in DataCamp](https://assets.datacamp.com/production/repositories/288/datasets/59f196e96536543a4fb8801228019fc4106f3791/pyexercise_script.jpg = 78){{3}}
+![Python-szkript a DataCampben](https://assets.datacamp.com/production/repositories/288/datasets/59f196e96536543a4fb8801228019fc4106f3791/pyexercise_script.jpg = 78){{3}}
 
 `@script`
-python scripts. These python scripts are simply text files with the extension (dot) py. It's basically a list of Python commands that are executed, almost as if you where typing the commands in the shell yourself, line by line.
+python szkripteket is futtathatsz. Ezek a python szkriptek egyszerű szövegfájlok, pont py kiterjesztéssel. Lényegében Python-parancsok listájáról van szó, amiket a program lefuttat, szinte mintha te magad gépelnéd be őket a shellbe, sorról sorra.
 
 ---
 
-## Python Script
+## Python-szkript
 
 ```yaml
 type: FullSlide
@@ -155,14 +150,14 @@ disable_transition: true
 ```
 
 `@part1`
-![GIF: typing 4 + 5 in the script and hitting submit answer. No output is shown.](https://assets.datacamp.com/production/repositories/288/datasets/2f96e979012e15329cc158d1e0f496aac3539f45/scriptnoprint.gif = 95)
+![GIF: a 4 + 5 begépelése a szkriptbe, majd kattintás a Válasz beküldése gombra. Nem jelenik meg kimenet.](https://assets.datacamp.com/img/translations/hu-HU/q1/production/repositories/288/datasets/2f96e979012e15329cc158d1e0f496aac3539f45/scriptnoprint.jpg = 95)
 
 `@script`
-Let's put the command from before in a script now, which can be found here in DataCamp's interface. The next step is executing the script, by clicking 'Submit Answer'. If you execute this script in the DataCamp interface, there's nothing in the output pane. That's because you have to explicitly use print inside scripts if you want to generate output during execution.
+Tegyük bele az előbbi parancsot egy szkriptbe, amit itt találsz a DataCamp felületén. A következő lépés a szkript futtatása, a Submit Answer gombra kattintva. Ha lefuttatod ezt a szkriptet a DataCamp felületén, az eredménypanelen nem jelenik meg semmi. Ez azért van, mert a szkriptekben kifejezetten a print parancsot kell használnod, ha szeretnéd, hogy valamilyen eredmény jelenjen meg a futtatás során.
 
 ---
 
-## Python Script
+## Python-szkript
 
 ```yaml
 type: FullSlide
@@ -172,16 +167,16 @@ code_zoom: 90
 ```
 
 `@part1`
-![python_script_print.gif](https://assets.datacamp.com/production/repositories/288/datasets/8b13d046bb54dcb11aa49f0da7363781129d1561/scriptwithprint.gif = 95)
+![python_script_print.gif](https://assets.datacamp.com/img/translations/hu-HU/production/repositories/288/datasets/8b13d046bb54dcb11aa49f0da7363781129d1561/scriptwithprint.jpg = 95)
 
-- Use `print()` to generate output from script
+- Használd a `print()`-et, hogy kimenetet kapj a szkriptből
 
 `@script`
-Let's wrap our previous calculation in a print call, and rerun the script. This time, the same output as before is generated, great! Putting your code in Python scripts instead of manually retyping every step interactively will help you to keep structure and avoid retyping everything over and over again if you want to make a change; you simply make the change in the script, and rerun the entire thing.
+Csomagoljuk be az előző számítást egy print hívásba, és futtassuk újra a szkriptet! Ez alkalommal ugyanaz az eredmény jelenik meg, mint korábban, remek! Ha a kódodat Python szkriptekbe írod, ahelyett hogy minden lépést újra begépelnél interaktívan, könnyebben tartod a struktúrát, és nem kell mindent újra beírnod, ha változtatni szeretnél. Egyszerűen csak megváltoztatod a szkriptet, és újra lefuttatod az egészet.
 
 ---
 
-## DataCamp Interface
+## DataCamp felület
 
 ```yaml
 type: FullSlide
@@ -189,14 +184,14 @@ key: 693ba1cd14
 ```
 
 `@part1`
-![Screenshot of DataCamp interface](https://assets.datacamp.com/production/repositories/288/datasets/a9e8440bb8fbd49e4a73e4c36ef1cd677c0dd55f/pyexercise.png)
+![Képernyőkép a DataCamp felületéről](https://assets.datacamp.com/img/translations/hu-HU/q1/production/repositories/288/datasets/a9e8440bb8fbd49e4a73e4c36ef1cd677c0dd55f/pyexercise.jpg)
 
 `@script`
-Now that you've got an idea about different ways of working with Python, I suggest you head over to the exercises. Use the IPython Shell for experimentation, and use the Python script editor to code the actual answer. If you click Submit Answer, your script will be executed and checked for correctness.
+Most, hogy már van fogalmad a Pythonnal való munka különböző módjairól, javaslom, hogy vágj bele a gyakorlatokba! Az IPython Shellt használd kísérletezésre, a Python szkriptszerkesztőt pedig a végleges megoldás megírására. Ha a Submit Answer gombra kattintasz, a szkripted lefut, és a rendszer ellenőrzi, hogy helyes-e.
 
 ---
 
-## Let's practice!
+## Gyakoroljunk!
 
 ```yaml
 type: FinalSlide
@@ -204,4 +199,4 @@ key: 7445cd202e
 ```
 
 `@script`
-Get coding and don't forget to have fun!
+Kezdj el kódolni, és közben jól érezd magad!

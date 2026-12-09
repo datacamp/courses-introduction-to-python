@@ -2,16 +2,11 @@
 title: Insert title here
 key: 433dcfcfedaee070cbf440491c402e3b
 video_link:
-  mp4: 'https://videos.datacamp.com/raw/735_intro_to_python/v6/735_ch1_2.mp4'
-  hls: >-
-    https://videos.datacamp.com/transcoded/735_intro_to_python/v6/hls-735_ch1_2.master.m3u8
-transformations:
-  translateX: 50
-  translateY: 0
-  scale: 1
+  mp3: >-
+    https://videos.datacamp.com/mp3/translations/course_735/hu-HU/19b358fc-d40b-4677-b7a2-c207646695b6-b75a3ccc18dca9fee82e3b8644701d7b.mp3
 ---
 
-## Variables and Types
+## Változók és típusok
 
 ```yaml
 type: TitleSlide
@@ -23,11 +18,11 @@ name: Hugo Bowne-Anderson
 title: Data Scientist at DataCamp
 
 `@script`
-Well done and welcome back! It's clear that Python is a great calculator. If you want to do more complex calculations though, you will want to "save" values while you're coding along.
+Szép munka, és jó, hogy újra itt vagy! Egyértelmű, hogy a Python kiváló számológép. Ha viszont bonyolultabb számításokat szeretnél végezni, érdemes "elmenteni" az értékeket kódolás közben.
 
 ---
 
-## Variable
+## Változó
 
 ```yaml
 type: FullSlide
@@ -35,9 +30,9 @@ key: 36ec318b41
 ```
 
 `@part1`
-- Specific, case-sensitive name
+- Egyedi, kis- és nagybetűre érzékeny név
 
-- Call up value through variable name{{1}}
+- Az érték elérése a változónéven keresztül{{1}}
 
 - 1.79 m - 68.7 kg{{2}}
 
@@ -54,17 +49,17 @@ height
 ```{{4}}
 
 `@script`
-You can do this by defining a variable, with a specific, case-sensitive name. Once you create (or declare) such a variable, you can later call up its value by typing the variable name.
+Ezt úgy teheted meg, hogy létrehozol egy változót, egy adott, kis- és nagybetűket megkülönböztető névvel. Ha egyszer létrehoztad, vagyis deklaráltad ezt a változót, később a nevének beírásával bármikor előhívhatod az értékét.
 
-Suppose you measure your height and weight, in metric units: you are 1.79 meters tall, and weigh 68.7 kilograms. You can assign these values to two variables, named height and weight, with an equals sign:
+Tegyük fel, hogy megméred a magasságodat és a testsúlyodat metrikus mértékegységben. A magasságod egy egész hetvenkilenc század méter, a súlyod pedig hatvannyolc egész hét tized kilogramm. Ezeket az értékeket egyenlőségjellel hozzárendelheted két változóhoz, amelyeket height és weight névre keresztelsz.
 
-If you now type the name of the variable, height,
+Ha most beírod a height változó nevét,
 
-Python looks for the variable name, retrieves its value, and prints it out.
+a Python megkeresi a változó nevét, előhívja az értékét, és kiírja.
 
 ---
 
-## Calculate BMI
+## BMI kiszámítása
 
 ```yaml
 type: TwoColumns
@@ -114,15 +109,15 @@ bmi
 ```{{4}}
 
 `@script`
-Let's now calculate the Body Mass Index, or BMI, which is calculated as follows, with weight in kilograms and height in meters. You can do this with the actual values, but you can just as well use the variables height and weight, like in here. Every time you type the variable's name, you are asking Python to change it with the actual value of the variable. weight corresponds to 68.7, and height to 1.79.
+Most számítsuk ki a testtömegindexet, vagyis a B-M-I mutatót, amelyet úgy kapunk meg, hogy a testsúlyt kilogrammban, a magasságot pedig méterben vesszük figyelembe. Ezt megteheted a tényleges értékekkel, de ugyanígy használhatod a height és weight változókat is, mint itt. Amikor beírod egy változó nevét, a Pythontól azt kéred, hogy cserélje ki a változó tényleges értékére. A weight hatvannyolc egész hét tizednek felel meg, a height pedig egy egész hetvenkilenc századnak.
 
-Finally, this version has Python store the result in a new variable, bmi. bmi now contains the same value as the one you calculated earlier.
+Ez a verzió végül eltárolja az eredményt egy új változóban, aminek a neve bmi. A bmi most ugyanazt az értéket tartalmazza, amit korábban kiszámoltál.
 
-In Python, variables are used all the time. They help to make your code reproducible.
+A Pythonban a változókat folyamatosan használod. Segítenek abban, hogy a kódod reprodukálható legyen.
 
 ---
 
-## Reproducibility
+## Reprodukálhatóság
 
 ```yaml
 type: FullSlide
@@ -142,11 +137,11 @@ print(bmi)
 ```
 
 `@script`
-Suppose the code to create the height, weight and bmi variable are in a script, like this. If you now want to recalculate the bmi for another weight,
+Tegyük fel, hogy a height, a weight és a bmi változót létrehozó kód egy szkriptben található, mint itt. Ha most egy másik testsúlyra szeretnéd újraszámolni a bmi-t,
 
 ---
 
-## Reproducibility
+## Reprodukálhatóság
 
 ```yaml
 type: FullSlide
@@ -167,13 +162,13 @@ print(bmi)
 ```
 
 `@script`
-you can simply change the declaration of the weight variable, and rerun the script. The bmi changes accordingly, because the value of the variable weight has changed as well.
+egyszerűen megváltoztathatod a weight változó deklarációját, majd újra lefuttathatod a szkriptet. A bmi ennek megfelelően megváltozik, hiszen a weight változó értéke is megváltozott.
 
-So far, we've only worked with numerical values, such as height and weight.
+Eddig csak számértékekkel dolgoztunk, mint amilyen a height és a weight.
 
 ---
 
-## Python Types
+## Python-típusok
 
 ```yaml
 type: FullSlide
@@ -199,13 +194,13 @@ int
 ```{{2}}
 
 `@script`
-In Python, these numbers all have a specific type. You can check out the type of a value with the type function. To see the type of our bmi value, simply write type and then bmi inside parentheses. You can see that it's a float, which is python's way of representing a real number, so a number which can have both an integer part and a fractional part. Python also has a type for integers: int, like this example.
+A Pythonban ezeknek a számoknak mindig van egy konkrét típusa. Egy érték típusát a type függvénnyel nézheted meg. Ahhoz, hogy lásd a bmi értékének típusát, egyszerűen írd be, hogy type, majd zárójelbe a bmi-t. Láthatod, hogy ez egy float, vagyis a Python így jelöli a valós számokat, tehát azokat, amelyeknek van egész és tört része is. A Pythonban az egész számoknak is van saját típusa, ez az int, ahogy ebben a példában is látható.
 
-To do data science, you'll need more than ints and floats, though.
+Az adattudományhoz azonban nem elég az int és a float típus.
 
 ---
 
-## Python Types (2)
+## Python-típusok (2)
 
 ```yaml
 type: FullSlide
@@ -235,17 +230,17 @@ bool
 ```{{3}}
 
 `@script`
-Python features tons of other data types. The most common ones are strings and booleans.
+A Python rengeteg más adattípust is kínál. A leggyakoribbak a stringek és a logikai értékek, vagyis a booleanek.
 
-A string is Python's way to represent text. You can use both double and single quotes to build a string, as you can see from these examples. If you print the type of the last variable here, you see that it's str, short for string.
+A string a Python módja arra, hogy szöveget jelenítsen meg. Egy string létrehozásához használhatsz dupla és egyes idézőjelet is, ahogy ezekben a példákban látod. Ha kiírod az utolsó itteni változó típusát, azt látod, hogy az str, ami a string rövidítése.
 
-The Boolean is a type that can either be True or False. You can think of it as 'Yes' and 'No' in everyday language. Booleans will be very useful in the future, to perform filtering operations on your data for example.
+A Boolean egy olyan típus, amely vagy True, vagy False lehet. Gondolhatsz rá úgy is, mint a hétköznapi "igen" és "nem" szavakra. A booleanek később nagyon hasznosak lesznek, például az adataid szűréséhez.
 
-There's something special about Python data types.
+A Python adattípusaiban van valami különleges.
 
 ---
 
-## Python Types (3)
+## Python-típusok (3)
 
 ```yaml
 type: FullSlide
@@ -269,18 +264,18 @@ key: 24601e2af0
 'abcd'
 ```{{2}}
 
-- Different type = different behavior!{{3}}
+- Más típus = más viselkedés!{{3}}
 
 `@script`
-Have a look at this line of code, that sums two integers, and then this line of code, that sums two strings.
+Nézd meg ezt a sort, amely két egész számot ad össze, majd ezt a másikat, amely két stringet fűz össze.
 
-For the integers, the values were summed, while for the strings, the strings were pasted together. The plus operator behaved differently for different data types. This is a general principle: how the code behaves depends on the types you're working with.
+Az egész számok esetén az értékek összeadódtak, a stringeknél viszont összefűződtek. A plusz operátor másként viselkedett a különböző adattípusoknál. Ez egy általános elv: a kód viselkedése attól függ, milyen típusokkal dolgozol.
 
-In the exercises that follow, you'll create your first variables and experiment with some of Python's data types. I'll see you in the next video to explain all about lists.
+A következő gyakorlatokban létrehozod az első változóidat, és kipróbálsz néhányat a Python adattípusai közül. A következő videóban találkozunk, ahol a listákról lesz szó.
 
 ---
 
-## Let's practice!
+## Gyakoroljunk!
 
 ```yaml
 type: FinalSlide
@@ -288,4 +283,4 @@ key: b7fc40db4d
 ```
 
 `@script`
-Let's get you coding and I can't wait to see you in the next chapter where you'll build even more awesome python charts.
+Vágj bele a kódolásba, és már alig várom, hogy a következő fejezetben találkozzunk, ahol még lenyűgözőbb Python-ábrákat készítesz majd.

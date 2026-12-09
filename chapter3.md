@@ -1,22 +1,22 @@
 ---
-title_meta: Chapter 3
-title: Functions and Packages
+title_meta: 3. fejezet
+title: Függvények és csomagok
 description: >-
-  You'll learn how to use functions, methods, and packages to efficiently
-  leverage the code that brilliant Python developers have written. The goal is
-  to reduce the amount of code you need to solve challenging problems!
+  Megtanulod, hogyan használj függvényeket, metódusokat és csomagokat, hogy
+  hatékonyan kiaknázhasd a kiváló Python-fejlesztők által megírt kódot. A cél
+  az, hogy kevesebb kóddal is megoldhasd a kihívást jelentő feladatokat!
 attachments:
   slides_link: 'https://projector-video-pdf-converter.datacamp.com/735/chapter3.pdf'
 lessons:
   - nb_of_exercises: 4
-    title: Functions
+    title: Függvények
   - nb_of_exercises: 4
-    title: Methods
+    title: Metódusok
   - nb_of_exercises: 4
-    title: Packages
+    title: Csomagok
 ---
 
-## Functions
+## Függvények
 
 ```yaml
 type: VideoExercise
@@ -29,7 +29,7 @@ xp: 50
 
 ---
 
-## Familiar functions
+## Ismerős függvények
 
 ```yaml
 type: NormalExercise
@@ -40,23 +40,23 @@ skills:
   - 2
 ```
 
-Out of the box, Python offers a bunch of built-in functions to make your life as a data scientist easier. You already know two such functions: `print()` and `type()`. There are also functions like `str()`, `int()`, `bool()` and `float()` to switch between data types. You can find out about them [here.](https://docs.python.org/3/library/functions.html) These are built-in functions as well.
+A Python eleve rengeteg beépített függvényt kínál, amelyek megkönnyítik az adatelemzők dolgát. Már két ilyen függvényt ismersz: a `print()` és a `type()` függvényt. Emellett léteznek olyan függvények is, mint a `str()`, az `int()`, a `bool()` és a `float()`, amelyekkel adattípusok között válthatsz. Ezekről [itt](https://docs.python.org/3/library/functions.html) olvashatsz bővebben. Ezek is beépített függvények.
 
-Calling a function is easy. To get the type of `3.0` and store the output as a new variable, `result`, you can use the following:
+Egy függvényt nagyon egyszerű meghívni. Ha szeretnéd lekérni a `3.0` típusát, és az eredményt egy új változóban, `result` néven eltárolni, ezt írhatod:
 
 ```
 result = type(3.0)
 ```
 
 `@instructions`
-- Use `print()` in combination with `type()` to print out the type of `var1`.
-- Use `len()` to get the [length of the list](https://docs.python.org/3/library/functions.html#len) `var1`. Wrap it in a `print()` call to directly print it out.
-- Use `int()` to convert `var2` to an [integer](https://docs.python.org/3/library/functions.html#int). Store the output as `out2`.
+- Használd a `print()` függvényt a `type()` függvénnyel együtt, hogy kiírasd a `var1` típusát.
+- Használd a `len()` függvényt, hogy lekérd a `var1` [lista hosszát](https://docs.python.org/3/library/functions.html#len). Csomagold a `print()` függvénybe, hogy rögtön ki is írasd.
+- Használd az `int()` függvényt, hogy [egész számmá](https://docs.python.org/3/library/functions.html#int) alakítsd a `var2`-t. Az eredményt tárold el `out2` néven.
 
 `@hint`
-- Call the `type()` function like this: `type(var1)`.
-- Call `print()` like you did so many times before. Simply put the variable you want to print in parentheses.
-- `int(x)` will convert `x` to an integer.
+- Hívd meg a `type()` függvényt így: `type(var1)`.
+- Hívd meg a `print()` függvényt úgy, ahogy már korábban is sokszor tetted. Egyszerűen tedd a kinyomtatni kívánt változót a zárójelbe.
+- Az `int(x)` egész számmá alakítja `x`-et.
 
 `@pre_exercise_code`
 ```{python}
@@ -97,26 +97,26 @@ out2 = int(var2)
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Az előre definiált változókat nem kell megváltoztatnia vagy eltávolítania."
 Ex().check_object("var1", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 Ex().check_object("var2", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
-patt = "__JINJA__:Make sure to print out the %s of `var1` with `{{sol_call}}`."
+patt = "__JINJA__:Ügyeljen arra, hogy a `{{sol_call}}` segítségével kiírja a `var1` %s értékét."
 Ex().has_printout(0, not_printed_msg = patt % 'type')
 Ex().has_printout(1, not_printed_msg = patt % 'length')
 
-int_miss_msg = "Have you used `int()` to make an integer of `var2`?"
-int_incorr_msg = "Have you passed `var2` to `int()`?"
+int_miss_msg = "Használta az `int()` függvényt, hogy egész számmá alakítsa a `var2`-t?"
+int_incorr_msg = "Átadta a `var2`-t az `int()` függvénynek?"
 Ex().check_correct(
-  check_object("out2").has_equal_value(incorrect_msg="You called `int()` correctly; now make sure to assign the result of this call to `out2`."),
+  check_object("out2").has_equal_value(incorrect_msg="Helyesen hívta meg az `int()` függvényt; most ügyeljen arra, hogy a hívás eredményét hozzárendelje az `out2` változóhoz."),
   check_function("int", missing_msg=int_miss_msg).has_equal_value(incorrect_msg=int_incorr_msg)
 )
-success_msg("Great job! The `len()` function is extremely useful; it also works on strings to count the number of characters!")
+success_msg("Szép munka! A `len()` függvény rendkívül hasznos; karakterláncokon is működik, hogy megszámolja a karakterek számát!")
 ```
 
 ---
 
-## Help!
+## Segítség!
 
 ```yaml
 type: MultipleChoiceExercise
@@ -127,27 +127,27 @@ skills:
   - 2
 ```
 
-Maybe you already know the name of a Python function, but you still have to figure out how to use it. Ironically, you have to ask for information about a function with another function: `help()`. In IPython specifically, you can also use `?` before the function name.
+Előfordulhat, hogy már ismered egy Python-függvény nevét, de még mindig ki kell derítened, hogyan kell használni. Elég ironikus, de egy függvényről egy másik függvény segítségével kérhetsz információt: a `help()` függvénnyel. IPython-ban kifejezetten használhatod a `?` jelet is a függvény neve előtt.
 
-To get help on the `max()` function, for example, you can use one of these calls:
+Ha például a `max()` függvényről szeretnél segítséget kapni, az alábbi hívások egyikét használhatod:
 
 ```
 help(max)
 ?max
 ```
 
-Use the IPython Shell to open up the [documentation](https://docs.python.org/3/library/functions.html#pow) on `pow()`. Do this by typing `?pow` or `help(pow)` and hitting **Enter**.
+Nyisd meg az IPython Shellben a `pow()` [dokumentációját](https://docs.python.org/3/library/functions.html#pow). Ehhez írd be, hogy `?pow` vagy `help(pow)`, majd nyomd meg az **Enter** billentyűt.
 
-Which of the following statements is true?
+Az alábbi állítások közül melyik igaz?
 
 `@possible_answers`
-- `pow()` takes three arguments: `base`, `exp`, and `mod`. Without `mod`, the function will return an error.
-- `pow()` takes three required arguments: `base`, `exp`, and `None`.
-- `pow()` requires `base` and `exp` arguments; `mod` is optional.
-- `pow()` takes two arguments: `exp` and `mod`. Missing `exp` results in an error.
+- A `pow()` három argumentumot vár: `base`, `exp` és `mod`. A `mod` nélkül a függvény hibát ad vissza.
+- A `pow()` három kötelező argumentumot vár: `base`, `exp` és `None`.
+- A `pow()`-hoz szükség van a `base` és az `exp` argumentumra; a `mod` opcionális.
+- A `pow()` két argumentumot vár: `exp` és `mod`. Az `exp` hiánya hibát eredményez.
 
 `@hint`
-- Optional arguments are set `=` to a default value, which the function will use if that argument is not specified.
+- Az opcionális argumentumokhoz `=` jellel egy alapértelmezett értéket rendelünk, amelyet a függvény akkor használ, ha az adott argumentumot nem adjuk meg.
 
 `@pre_exercise_code`
 ```{python}
@@ -156,16 +156,16 @@ Which of the following statements is true?
 
 `@sct`
 ```{python}
-msg1 = "Not quite. `mod` has a default value that will be used if you don't specify a value."
-msg2 = "Incorrect. `None` is the default value for the `mod` argument."
-msg3 = "Perfect! Using `help()` can help you understand how functions work, unleashing their full potential!"
-msg4 = "Incorrect. `pow()` takes three arguments, one of which has a default value."
+msg1 = "Nem egészen. A `mod` paraméternek van egy alapértelmezett értéke, amelyet akkor használ a rendszer, ha nem ad meg értéket."
+msg2 = "Helytelen. A `None` az alapértelmezett érték a `mod` argumentumhoz."
+msg3 = "Kiváló! A `help()` használata segíthet megérteni a függvények működését, kihasználva azok teljes potenciálját!"
+msg4 = "Helytelen. A `pow()` három argumentumot vár, amelyek közül az egyiknek van alapértelmezett értéke."
 Ex().has_chosen(3, [msg1, msg2, msg3, msg4])
 ```
 
 ---
 
-## Multiple arguments
+## Több argumentum
 
 ```yaml
 type: NormalExercise
@@ -176,25 +176,25 @@ skills:
   - 2
 ```
 
-In the previous exercise, you identified optional arguments by viewing the documentation with `help()`. You'll now apply this to change the behavior of the `sorted()` function.
+Az előző gyakorlatban a `help()` segítségével megnézted a dokumentációt, és azonosítottad az opcionális argumentumokat. Most ezt fogod felhasználni a `sorted()` függvény működésének megváltoztatására.
 
-Have a look at the [documentation](https://docs.python.org/3/library/functions.html#sorted) of `sorted()` by typing `help(sorted)` in the IPython Shell.
+Nézd meg a `sorted()` [dokumentációját](https://docs.python.org/3/library/functions.html#sorted) úgy, hogy az IPython Shellbe beírod a `help(sorted)` parancsot.
 
-You'll see that `sorted()` takes three arguments: `iterable`, `key`, and `reverse`. In this exercise, you'll only have to specify `iterable` and `reverse`, not `key`.
+Látni fogod, hogy a `sorted()` három argumentumot vár: `iterable`, `key` és `reverse`. Ebben a gyakorlatban csak az `iterable` és a `reverse` argumentumot kell megadnod, a `key`-t nem.
 
-Two lists have been created for you.
+Már létrehoztunk neked két listát.
 
-Can you paste them together and sort them in descending order?
+Össze tudod fűzni őket, és csökkenő sorrendbe tudod rendezni az eredményt?
 
 `@instructions`
-- Use `+` to merge the contents of `first` and `second` into a new list: `full`.
-- Call `sorted()` and on `full` and specify the `reverse` argument to be `True`. Save the sorted list as `full_sorted`.
-- Finish off by printing out `full_sorted`.
+- A `+` segítségével fűzd össze a `first` és a `second` tartalmát egy új listába: `full`.
+- Hívd meg a `sorted()` függvényt a `full`-on, és add meg a `reverse` argumentumot `True` értékkel. Mentsd el a rendezett listát `full_sorted` néven.
+- Zárd a feladatot a `full_sorted` kiírásával.
 
 `@hint`
-- Sum `first` and `second` as if they are two numbers and assign the result to `full`.
-- Use `sorted()` with two inputs: `full` and `reverse=True`.
-- To print out a variable, use `print()`.
+- Add össze a `first` és a `second` listát, mintha két szám lenne, és az eredményt mentsd el `full` néven.
+- Használd a `sorted()` függvényt két bemenettel: `full` és `reverse=True`.
+- Egy változó kiírásához használd a `print()` függvényt.
 
 `@pre_exercise_code`
 ```{python}
@@ -235,25 +235,25 @@ print(full_sorted)
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the already variables `first` and `second`."
+msg = "Nem kell megváltoztatnia vagy eltávolítania a már meglévő `first` és `second` változókat."
 Ex().multi(
   check_object("first", missing_msg=msg).has_equal_value(incorrect_msg=msg),
   check_object("second", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 )
 Ex().check_correct(
-  check_object("full_sorted").has_equal_value(incorrect_msg="Make sure you assign the result of calling `sorted()` to `full_sorted`."),
+  check_object("full_sorted").has_equal_value(incorrect_msg="Győződjön meg arról, hogy a `sorted()` hívás eredményét a `full_sorted` változóhoz rendeli."),
   check_function("sorted").multi(
     check_args(0).has_equal_value(),
     check_args('reverse').has_equal_value()
   )
 )
 
-success_msg("Cool! Head over to the video on Python methods.")
+success_msg("Remek! Nézze meg a Python metódusokról szóló videót.")
 ```
 
 ---
 
-## Methods
+## Metódusok
 
 ```yaml
 type: VideoExercise
@@ -266,7 +266,7 @@ xp: 50
 
 ---
 
-## String Methods
+## String metódusok
 
 ```yaml
 type: NormalExercise
@@ -277,19 +277,19 @@ skills:
   - 2
 ```
 
-Strings come with a bunch of methods. Follow the instructions closely to discover some of them. If you want to discover them in more detail, you can always type `help(str)` in the IPython Shell.
+A stringekhez rengeteg metódus tartozik. Kövesd figyelmesen az utasításokat, hogy felfedezz közülük néhányat! Ha részletesebben szeretnéd megismerni őket, bármikor beírhatod a `help(str)` parancsot az IPython Shellbe.
 
-A string `place` has already been created for you to experiment with.
+Már létrehoztunk neked egy `place` nevű stringet, amivel kísérletezhetsz.
 
 `@instructions`
-- Use the `.upper()` [method](https://docs.python.org/3/library/stdtypes.html#str.upper) on `place` and store the result in `place_up`. Use the syntax for calling methods that you learned in the previous video.
-- Print out `place` and `place_up`. Did both change?
-- Print out the number of o's on the variable `place` by calling `.count()` on `place` and passing the letter `'o'` as an input to the method. We're talking about the variable `place`, not the word `"place"`!
+- Alkalmazd a `.upper()` [metódust](https://docs.python.org/3/library/stdtypes.html#str.upper) a `place`-en, és az eredményt tárold a `place_up` változóban! Használd a metódushívás szintaxisát, amit az előző videóban tanultál.
+- Írasd ki a `place` és a `place_up` értékét! Mindkettő megváltozott?
+- Írasd ki, hány `o` betű van a `place` változóban: hívd meg a `.count()` metódust a `place`-en, és add át neki az `'o'` betűt bemenetként! A `place` változóról beszélünk, nem a `"place"` szóról!
 
 `@hint`
-- You can call the `.upper()` method on `place` without any additional inputs.
-- To print out a variable `x`, you can write `print(x)`.
-- Make sure to wrap your `place.count(____)` call in a `print()` function so that you print it out.
+- A `.upper()` metódust meghívhatod a `place`-en bármilyen további bemenet nélkül.
+- Egy `x` változó kiíratásához ezt írhatod: `print(x)`.
+- Ügyelj arra, hogy a `place.count(____)` hívást egy `print()` függvénybe ágyazd, hogy ki is írasd az eredményt!
 
 `@pre_exercise_code`
 ```{python}
@@ -330,31 +330,31 @@ print(place.count('o'))
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Nem kell megváltoztatnia vagy eltávolítania az előre definiált változókat."
 Ex().check_object("place", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
-patt = "Don't forget to print out `%s`."
+patt = "Ne felejtse el kiíratni a(z) `%s` értékét."
 Ex().has_printout(0, not_printed_msg=patt % "place")
 Ex().check_correct(
     has_printout(1, not_printed_msg=patt % "place_up"),
     check_correct(
-        check_object("place_up").has_equal_value(incorrect_msg="Assign the result of your `place.upper()` call to `place_up`."),
+        check_object("place_up").has_equal_value(incorrect_msg="Rendelje hozzá a `place.upper()` hívás eredményét a `place_up` változóhoz."),
         check_function("place.upper", signature=False)
     )
 )    
 
 # check count of place
 Ex().check_correct(
-  has_printout(2, not_printed_msg = "You have calculated the number of o's in `place` fine; now make sure to wrap `place.count('o')` call in a `print()` function to print out the result."),
+  has_printout(2, not_printed_msg = "Helyesen kiszámolta az 'o' betűk számát a `place` változóban; most ügyeljen arra, hogy a `place.count('o')` hívást egy `print()` függvénybe ágyazza, hogy kiírja az eredményt."),
   check_function("place.count", signature=False).check_args(0).has_equal_value()
 )
 
-success_msg("Nice! Notice from the printouts that the `upper()` method does not change the object it is called on. This will be different for lists in the next exercise!")
+success_msg("Szép munka! A kiírásokból látható, hogy az `upper()` metódus nem változtatja meg azt az objektumot, amelyen meghívásra kerül. Ez a következő gyakorlatban a listák esetében másképp lesz!")
 ```
 
 ---
 
-## List Methods
+## Listák metódusai
 
 ```yaml
 type: NormalExercise
@@ -365,20 +365,20 @@ skills:
   - 2
 ```
 
-Strings are not the only Python types that have methods associated with them. Lists, floats, integers and booleans are also types that come packaged with a bunch of useful methods. In this exercise, you'll be experimenting with:
+Nem csak a karakterláncokhoz (stringekhez) tartoznak metódusok a Pythonban. A listák, a lebegőpontos számok, az egész számok és a logikai értékek is számos hasznos metódussal rendelkeznek. Ebben a gyakorlatban a következőkkel fogsz kísérletezni:
 
-- `.index()`, to get the index of the first element of a list that matches its input and
-- `.count()`, to get the number of times an element appears in a list.
+- a `.index()`-szel, amely megadja a listában az első olyan elem indexét, amely megegyezik a bemenettel, és
+- a `.count()`-tal, amely megadja, hányszor fordul elő egy elem a listában.
 
-You'll be working on the list with the area of different parts of a house: `areas`.
+A ház különböző részeinek területét tartalmazó `areas` listával fogsz dolgozni.
 
 `@instructions`
-- Use the `.index()` method to get the index of the element in `areas` that is equal to `20.0`. Print out this index.
-- Call `.count()` on `areas` to find out how many times `9.50` appears in the list. Again, simply print out this number.
+- Használd a `.index()` metódust, hogy megkapd az `areas` listában a `20.0` értékkel egyenlő elem indexét. Írd ki ezt az indexet.
+- Hívd meg a `.count()` metódust az `areas` listán, hogy megtudd, hányszor fordul elő benne a `9.50` érték. Ezt a számot is egyszerűen írd ki.
 
 `@hint`
-- To print out the index, wrap the `areas.index(___)` call in a `print()` function.
-- To print out the number of times an element `x` occurs in the list, wrap the `areas.count(___)` call in a `print()` function.
+- Az index kiírásához csomagold be az `areas.index(___)` hívást egy `print()` függvénybe.
+- Ahhoz, hogy kiírd, hányszor fordul elő egy adott `x` elem a listában, csomagold be az `areas.count(___)` hívást egy `print()` függvénybe.
 
 `@pre_exercise_code`
 ```{python}
@@ -411,7 +411,7 @@ print(areas.count(9.50))
 
 `@sct`
 ```{python}
-predef_msg = "You don't have to change or remove the predefined list `areas`."
+predef_msg = "Nem kell megváltoztatnia vagy eltávolítania az előre definiált `areas` listát."
 
 Ex().check_object("areas", missing_msg=predef_msg).has_equal_value(incorrect_msg=predef_msg)
 
@@ -420,12 +420,12 @@ Ex().check_function("print", index=0).check_args(0).check_function('areas.index'
 
 Ex().check_function("print", index=1).check_args(0).check_function('areas.count', signature=False).has_equal_value()
 
-success_msg("Nice! These were examples of `list` methods that did not change the list they were called on.")
+success_msg("Szép munka! Ezek olyan `list` metódusokra voltak példák, amelyek nem változtatták meg azt a listát, amelyre meghívták őket.")
 ```
 
 ---
 
-## List Methods (2)
+## Lista metódusok (2)
 
 ```yaml
 type: NormalExercise
@@ -436,25 +436,25 @@ skills:
   - 2
 ```
 
-Most list methods will change the list they're called on. Examples are:
+A legtöbb listametódus megváltoztatja azt a listát, amelyen meghívod őket. Néhány példa:
 
-- `.append()`, that adds an element to the list it is called on,
-- `.remove()`, that [removes](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) the first element of a list that matches the input, and
-- `.reverse()`, that [reverses](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) the order of the elements in the list it is called on.
+- `.append()`, amely új elemet ad a listához, amelyen meghívod,
+- `.remove()`, amely [eltávolítja](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) a lista első olyan elemét, amely megegyezik a megadott bemenettel, és
+- `.reverse()`, amely [megfordítja](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) a lista elemeinek sorrendjét, amelyen meghívod.
 
-You'll be working on the list with the area of different parts of the house: `areas`.
+A ház különböző részeinek területét tartalmazó listával fogsz dolgozni: `areas`.
 
 `@instructions`
-- Use `.append()` twice to add the size of the poolhouse and the garage again: `24.5` and `15.45`, respectively. Make sure to add them in this order.
-- Print out `areas`
-- Use the `.reverse()` method to reverse the order of the elements in `areas`.
-- Print out `areas` once more.
+- Használd kétszer a `.append()` metódust, hogy újra hozzáadd a medenceház és a garázs méretét: `24.5`-öt és `15.45`-öt. Ügyelj arra, hogy ebben a sorrendben add hozzá őket.
+- Írasd ki az `areas`-t.
+- Használd a `.reverse()` metódust, hogy megfordítsd az `areas` elemeinek sorrendjét.
+- Írasd ki még egyszer az `areas`-t.
 
 `@hint`
-- For the first instruction, use the `areas.append(___)` call twice.
-- To print out a variable `x`, simply write `print(x)`.
-- The `.reverse()` method does not require additional inputs; just use the dot notation and empty parentheses: `.reverse()`.
-- To print out a variable `x`, simply write `print(x)`.
+- Az első feladathoz használd kétszer az `areas.append(___)` hívást.
+- Egy `x` változó kiíratásához egyszerűen írd be: `print(x)`.
+- A `.reverse()` metódushoz nincs szükség bemenetre, csak pontozott jelöléssel, üres zárójellel használd: `.reverse()`.
+- Egy `x` változó kiíratásához egyszerűen írd be: `print(x)`.
 
 `@pre_exercise_code`
 ```{python}
@@ -509,12 +509,12 @@ Ex().multi(
   check_function("print", index=1).check_args(0).has_equal_ast()
 )
 
-success_msg("Great!")
+success_msg("Szép munka!")
 ```
 
 ---
 
-## Packages
+## Csomagok
 
 ```yaml
 type: VideoExercise
@@ -527,7 +527,7 @@ cedcfb34350be8545599768f96695cdd
 
 ---
 
-## Import package
+## Csomag importálása
 
 ```yaml
 type: NormalExercise
@@ -538,24 +538,24 @@ skills:
   - 2
 ```
 
-Let's say you wanted to calculate the circumference and area of a circle. Here's what those formulas look like:
+Tegyük fel, hogy ki szeretnéd számítani egy kör kerületét és területét! Ezek a képletek:
 
 $$C = 2 \pi r$$
 $$A = \pi r^2 $$
 
-Rather than typing the number for `pi`, you can use the `math` package that contains the number
+Ahelyett, hogy beírnád a `pi` számértékét, használhatod a `math` csomagot, amely tartalmazza ezt a számot.
 
-For reference, `**` is the symbol for exponentiation. For example `3**4` is `3` to the power of `4` and will give `81`.
+Referenciaként: a `**` a hatványozás jele. Például a `3**4` a `3` negyedik hatványát jelenti, és az eredménye `81`.
 
 `@instructions`
-- Import the `math` package.
-- Use `math.pi` to calculate the circumference of the circle and store it in `C`.
-- Use `math.pi` to calculate the area of the circle and store it in `A`.
+- Importáld a `math` csomagot!
+- A `math.pi` segítségével számítsd ki a kör kerületét, és tárold a `C` változóban!
+- A `math.pi` segítségével számítsd ki a kör területét, és tárold az `A` változóban!
 
 `@hint`
-- You can simply use `import math`, and then refer to `pi` with `math.pi`.
-- Use the equation in the assignment text to find `C`. Use `*`
-- Use the equation in the assignment text to find `A`. Use `*` and `**`.
+- Egyszerűen használhatod az `import math` parancsot, majd a `math.pi` segítségével hivatkozhatsz a `pi`-re.
+- A `C` kiszámításához használd a feladat szövegében szereplő képletet. Használd a `*` jelet!
+- Az `A` kiszámításához használd a feladat szövegében szereplő képletet. Használd a `*` és a `**` jeleket!
 
 `@pre_exercise_code`
 ```{python}
@@ -594,7 +594,7 @@ print("Area: " + str(A))
 
 `@sct`
 ```{python}
-patt = "Your calculation of `%s` is not quite correct. Make sure to use `math.pi`."
+patt = "A(z) `%s` kiszámítása nem egészen helyes. Győződjön meg arról, hogy a `math.pi`-t használja."
 Ex().multi(
   has_import('math', same_as=False),
   check_object('C').has_equal_value(incorrect_msg=patt%'C'),
@@ -602,16 +602,16 @@ Ex().multi(
 )
 
 Ex().multi(
-  has_printout(0, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the circumference."),
-  has_printout(1, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the area.")
+  has_printout(0, not_printed_msg = "__JINJA__:Hagyja meg a(z) `{{sol_call}}` kódot, hogy kiírja a kerületet."),
+  has_printout(1, not_printed_msg = "__JINJA__:Hagyja meg a(z) `{{sol_call}}` kódot, hogy kiírja a területet.")
 )
 
-success_msg("Nice! If you know how to deal with functions from packages, the power of a lot of Python programmers is at your fingertips!")
+success_msg("Szép munka! Ha tudja, hogyan kell bánni a csomagokból származó függvényekkel, számos Python-programozó ereje áll majd a rendelkezésére!")
 ```
 
 ---
 
-## Selective import
+## Szelektív import
 
 ```yaml
 type: NormalExercise
@@ -622,22 +622,22 @@ skills:
   - 2
 ```
 
-General imports, like `import math`, make **all** functionality from the `math` package available to you. However, if you decide to only use a specific part of a package, you can always make your import more selective:
+Az általános importálás, mint például az `import math`, a `math` csomag **összes** funkcióját elérhetővé teszi számodra. Ha azonban úgy döntesz, hogy egy csomagnak csak egy bizonyos részét szeretnéd használni, az importálást mindig szelektívebbé teheted:
 
 ```
 from math import pi
 ```
 
-Try the same thing again, but this time only use `pi`.
+Próbáld ki ugyanezt újra, de ezúttal csak a `pi`-t használd.
 
 `@instructions`
-- Perform a selective import from the `math` package where you only import the `pi` function.
-- Use `pi` to calculate the circumference of the circle and store it in `C`.
-- Use `pi` to calculate the area of the circle and store it in `A`.
+- Végezz szelektív importálást a `math` csomagból úgy, hogy csak a `pi` függvényt importálod.
+- Számítsd ki a kör kerületét a `pi` segítségével, és tárold az eredményt a `C` változóban.
+- Számítsd ki a kör területét a `pi` segítségével, és tárold az eredményt az `A` változóban.
 
 `@hint`
-- Use `from math import pi` to do the selective import.
-- Now, you can use `pi` on it's own!
+- A `from math import pi` paranccsal végezheted el a szelektív importálást.
+- Ezután már önmagában is használhatod a `pi`-t!
 
 `@pre_exercise_code`
 ```{python}
@@ -676,9 +676,9 @@ print("Area: " + str(A))
 
 `@sct`
 ```{python}
-patt = "Your calculation of `%s` is not quite correct. Make sure to use only `pi`."
+patt = "A(z) `%s` kiszámítása nem egészen helyes. Győződjön meg róla, hogy csak a `pi`-t használja."
 
-Ex().has_import("math.pi", not_imported_msg = "Be sure to import `pi` from the `math` package. You should use the `from ___ import ___` notation.",)
+Ex().has_import("math.pi", not_imported_msg = "Ügyeljen arra, hogy importálja a `pi`-t a `math` csomagból. Használja a `from ___ import ___` jelölést.",)
 
 Ex().multi(
   check_object('C').has_equal_value(incorrect_msg=patt%'C'),
@@ -686,16 +686,16 @@ Ex().multi(
 )
 
 Ex().multi(
-  has_printout(0, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the circumference."),
-  has_printout(1, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the area.")
+  has_printout(0, not_printed_msg = "__JINJA__:Hagyja bent a `{{sol_call}}` kódot a kerület kiíratásához."),
+  has_printout(1, not_printed_msg = "__JINJA__:Hagyja bent a `{{sol_call}}` kódot a terület kiíratásához.")
 )
 
-success_msg("Nice! Head over to the next exercise.")
+success_msg("Szép munka! Lépjen tovább a következő gyakorlatra.")
 ```
 
 ---
 
-## Different ways of importing
+## A csomagimportálás különböző módjai
 
 ```yaml
 type: MultipleChoiceExercise
@@ -706,15 +706,15 @@ skills:
   - 2
 ```
 
-There are several ways to import packages and modules into Python. Depending on the import call, you'll have to use different Python code.
+Többféle módon is importálhatsz csomagokat és modulokat Pythonban. Az import módjától függően eltérő Python-kódra lesz szükséged.
 
-Suppose you want to use the [function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.inv.html) `inv()`, which is in the `linalg` subpackage of the `scipy` package. You want to be able to use this function as follows:
+Tegyük fel, hogy a `scipy` csomag `linalg` alcsomagjában található [függvényt](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.inv.html), az `inv()`-et szeretnéd használni. Ezt a következőképpen szeretnéd meghívni:
 
 ```
 my_inv([[1,2], [3,4]])
 ```
 
-Which `import` statement will you need in order to run the above code without an error?
+Melyik `import` utasításra lesz szükséged ahhoz, hogy a fenti kód hiba nélkül lefusson?
 
 `@possible_answers`
 - `import scipy`
@@ -723,7 +723,7 @@ Which `import` statement will you need in order to run the above code without an
 - `from scipy.linalg import inv as my_inv`
 
 `@hint`
-- Try the different import statements in the IPython shell and see which one causes the line `my_inv([[1, 2], [3, 4]])` to run without errors. Hit **enter** to run the code you have typed.
+- Próbáld ki a különböző `import` utasításokat az IPython-shellben, és nézd meg, melyikkel fut le hibátlanul a `my_inv([[1, 2], [3, 4]])` sor. Nyomd meg az **enter** billentyűt a beírt kód futtatásához.
 
 `@pre_exercise_code`
 ```{python}
@@ -732,7 +732,7 @@ Which `import` statement will you need in order to run the above code without an
 
 `@sct`
 ```{python}
-msg1 = msg2 = msg3 = "Incorrect, try again. Try the different import statements in the IPython shell and see which one causes the line `my_inv([[1, 2], [3, 4]])` to run without errors."
-msg4 = "Correct! The `as` word allows you to create a local name for the function you're importing: `inv()` is now available as `my_inv()`."
+msg1 = msg2 = msg3 = "Helytelen, próbálja újra. Próbálja ki a különböző import utasításokat az IPython shellben, és nézze meg, melyik teszi lehetővé, hogy a `my_inv([[1, 2], [3, 4]])` sor hiba nélkül fusson le."
+msg4 = "Helyes! Az `as` szó lehetővé teszi, hogy helyi nevet adjon az importált függvénynek: az `inv()` most már `my_inv()` néven érhető el."
 Ex().has_chosen(4, [msg1, msg2, msg3, msg4])
 ```
