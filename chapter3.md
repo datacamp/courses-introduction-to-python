@@ -1,22 +1,22 @@
 ---
-title_meta: Chapter 3
-title: Functions and Packages
+title_meta: 3. kapitola
+title: Funkcie a balíky
 description: >-
-  You'll learn how to use functions, methods, and packages to efficiently
-  leverage the code that brilliant Python developers have written. The goal is
-  to reduce the amount of code you need to solve challenging problems!
+  Naučíte sa používať funkcie, metódy a balíky a efektívne tak využívať kód,
+  ktorý napísali skvelí vývojári Pythonu. Cieľom je znížiť množstvo kódu, ktorý
+  potrebujete na riešenie náročných problémov!
 attachments:
   slides_link: 'https://projector-video-pdf-converter.datacamp.com/735/chapter3.pdf'
 lessons:
   - nb_of_exercises: 4
-    title: Functions
+    title: Funkcie
   - nb_of_exercises: 4
-    title: Methods
+    title: Metódy
   - nb_of_exercises: 4
-    title: Packages
+    title: Balíky
 ---
 
-## Functions
+## Funkcie
 
 ```yaml
 type: VideoExercise
@@ -29,7 +29,7 @@ xp: 50
 
 ---
 
-## Familiar functions
+## Známe funkcie
 
 ```yaml
 type: NormalExercise
@@ -40,23 +40,23 @@ skills:
   - 2
 ```
 
-Out of the box, Python offers a bunch of built-in functions to make your life as a data scientist easier. You already know two such functions: `print()` and `type()`. There are also functions like `str()`, `int()`, `bool()` and `float()` to switch between data types. You can find out about them [here.](https://docs.python.org/3/library/functions.html) These are built-in functions as well.
+Python ponúka hneď po nainštalovaní množstvo zabudovaných funkcií, ktoré vám ako dátovému vedcovi uľahčia prácu. Dve z nich už poznáte: `print()` a `type()`. Existujú aj funkcie ako `str()`, `int()`, `bool()` a `float()`, ktoré slúžia na prevod medzi dátovými typmi. Viac o nich nájdete [tu.](https://docs.python.org/3/library/functions.html) Aj tie patria medzi zabudované funkcie.
 
-Calling a function is easy. To get the type of `3.0` and store the output as a new variable, `result`, you can use the following:
+Volanie funkcie je jednoduché. Ak chcete zistiť typ `3.0` a uložiť výstup do novej premennej `result`, môžete použiť nasledujúci kód:
 
 ```
 result = type(3.0)
 ```
 
 `@instructions`
-- Use `print()` in combination with `type()` to print out the type of `var1`.
-- Use `len()` to get the [length of the list](https://docs.python.org/3/library/functions.html#len) `var1`. Wrap it in a `print()` call to directly print it out.
-- Use `int()` to convert `var2` to an [integer](https://docs.python.org/3/library/functions.html#int). Store the output as `out2`.
+- Pomocou `print()` v kombinácii s `type()` vypíšte typ `var1`.
+- Pomocou `len()` zistite [dĺžku zoznamu](https://docs.python.org/3/library/functions.html#len) `var1`. Zabaľte ju do volania `print()`, aby ste ju rovno vypísali.
+- Pomocou `int()` prevedte `var2` na [celé číslo](https://docs.python.org/3/library/functions.html#int). Výstup uložte do premennej `out2`.
 
 `@hint`
-- Call the `type()` function like this: `type(var1)`.
-- Call `print()` like you did so many times before. Simply put the variable you want to print in parentheses.
-- `int(x)` will convert `x` to an integer.
+- Zavolajte funkciu `type()` takto: `type(var1)`.
+- Zavolajte `print()` tak, ako ste to už mnohokrát urobili predtým. Premennú, ktorú chcete vypísať, jednoducho vložte do zátvoriek.
+- `int(x)` prevedie `x` na celé číslo.
 
 `@pre_exercise_code`
 ```{python}
@@ -97,26 +97,26 @@ out2 = int(var2)
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Preddefinované premenné nemusíte meniť ani odstraňovať."
 Ex().check_object("var1", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 Ex().check_object("var2", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
-patt = "__JINJA__:Make sure to print out the %s of `var1` with `{{sol_call}}`."
+patt = "__JINJA__:Uistite sa, že vypíšete %s premennej `var1` pomocou `{{sol_call}}`."
 Ex().has_printout(0, not_printed_msg = patt % 'type')
 Ex().has_printout(1, not_printed_msg = patt % 'length')
 
-int_miss_msg = "Have you used `int()` to make an integer of `var2`?"
-int_incorr_msg = "Have you passed `var2` to `int()`?"
+int_miss_msg = "Použili ste `int()` na vytvorenie celého čísla z `var2`?"
+int_incorr_msg = "Odovzdali ste `var2` funkcii `int()`?"
 Ex().check_correct(
-  check_object("out2").has_equal_value(incorrect_msg="You called `int()` correctly; now make sure to assign the result of this call to `out2`."),
+  check_object("out2").has_equal_value(incorrect_msg="Funkciu `int()` ste zavolali správne; teraz sa uistite, že výsledok tohto volania priradíte do `out2`."),
   check_function("int", missing_msg=int_miss_msg).has_equal_value(incorrect_msg=int_incorr_msg)
 )
-success_msg("Great job! The `len()` function is extremely useful; it also works on strings to count the number of characters!")
+success_msg("Výborne! Funkcia `len()` je mimoriadne užitočná; funguje aj na reťazcoch na počítanie počtu znakov!")
 ```
 
 ---
 
-## Help!
+## Pomoc!
 
 ```yaml
 type: MultipleChoiceExercise
@@ -127,27 +127,27 @@ skills:
   - 2
 ```
 
-Maybe you already know the name of a Python function, but you still have to figure out how to use it. Ironically, you have to ask for information about a function with another function: `help()`. In IPython specifically, you can also use `?` before the function name.
+Možno už poznáte názov nejakej funkcie v Pythone, no stále musíte zistiť, ako ju používať. Paradoxne, informácie o funkcii musíte získať pomocou inej funkcie: `help()`. Konkrétne v IPythone môžete pred názvom funkcie použiť aj `?`.
 
-To get help on the `max()` function, for example, you can use one of these calls:
+ak chcete získať pomoc k funkcii `max()`, môžete napríklad použiť jedno z týchto volaní:
 
 ```
 help(max)
 ?max
 ```
 
-Use the IPython Shell to open up the [documentation](https://docs.python.org/3/library/functions.html#pow) on `pow()`. Do this by typing `?pow` or `help(pow)` and hitting **Enter**.
+v IPython shelli otvorte [dokumentáciu](https://docs.python.org/3/library/functions.html#pow) k funkcii `pow()`. urobte to tak, že napíšete `?pow` alebo `help(pow)` a stlačíte **Enter**.
 
-Which of the following statements is true?
+ktoré z nasledujúcich tvrdení je pravdivé?
 
 `@possible_answers`
-- `pow()` takes three arguments: `base`, `exp`, and `mod`. Without `mod`, the function will return an error.
-- `pow()` takes three required arguments: `base`, `exp`, and `None`.
-- `pow()` requires `base` and `exp` arguments; `mod` is optional.
-- `pow()` takes two arguments: `exp` and `mod`. Missing `exp` results in an error.
+- `pow()` prijíma tri argumenty: `base`, `exp` a `mod`. bez `mod` funkcia vráti chybu.
+- `pow()` prijíma tri povinné argumenty: `base`, `exp` a `None`.
+- `pow()` vyžaduje argumenty `base` a `exp`; `mod` je nepovinný.
+- `pow()` prijíma dva argumenty: `exp` a `mod`. ak chýba `exp`, nastane chyba.
 
 `@hint`
-- Optional arguments are set `=` to a default value, which the function will use if that argument is not specified.
+- Nepovinné argumenty sa nastavujú pomocou `=` na predvolenú hodnotu, ktorú funkcia použije, ak tento argument nezadáte.
 
 `@pre_exercise_code`
 ```{python}
@@ -156,16 +156,16 @@ Which of the following statements is true?
 
 `@sct`
 ```{python}
-msg1 = "Not quite. `mod` has a default value that will be used if you don't specify a value."
-msg2 = "Incorrect. `None` is the default value for the `mod` argument."
-msg3 = "Perfect! Using `help()` can help you understand how functions work, unleashing their full potential!"
-msg4 = "Incorrect. `pow()` takes three arguments, one of which has a default value."
+msg1 = "Nie celkom. `mod` má predvolenú hodnotu, ktorá sa použije, ak nešpecifikujete inú hodnotu."
+msg2 = "Nesprávne. `None` je predvolená hodnota pre argument `mod`."
+msg3 = "Výborne! Používanie `help()` vám môže pomôcť pochopiť, ako funkcie fungujú, a naplno využiť ich potenciál!"
+msg4 = "Nesprávne. `pow()` prijíma tri argumenty, z ktorých jeden má predvolenú hodnotu."
 Ex().has_chosen(3, [msg1, msg2, msg3, msg4])
 ```
 
 ---
 
-## Multiple arguments
+## Viacero argumentov
 
 ```yaml
 type: NormalExercise
@@ -176,25 +176,25 @@ skills:
   - 2
 ```
 
-In the previous exercise, you identified optional arguments by viewing the documentation with `help()`. You'll now apply this to change the behavior of the `sorted()` function.
+V predchádzajúcom cvičení ste pomocou `help()` zistili voliteľné argumenty funkcie zobrazením jej dokumentácie. Teraz to využijete na zmenu správania funkcie `sorted()`.
 
-Have a look at the [documentation](https://docs.python.org/3/library/functions.html#sorted) of `sorted()` by typing `help(sorted)` in the IPython Shell.
+Pozrite sa na [dokumentáciu](https://docs.python.org/3/library/functions.html#sorted) funkcie `sorted()` – zadajte `help(sorted)` do konzoly IPython Shell.
 
-You'll see that `sorted()` takes three arguments: `iterable`, `key`, and `reverse`. In this exercise, you'll only have to specify `iterable` and `reverse`, not `key`.
+Uvidíte, že `sorted()` prijíma tri argumenty: `iterable`, `key` a `reverse`. V tomto cvičení budete špecifikovať iba `iterable` a `reverse`, nie `key`.
 
-Two lists have been created for you.
+Máte k dispozícii dva pripravené zoznamy.
 
-Can you paste them together and sort them in descending order?
+Dokážete ich spojiť a zoradiť zostupne?
 
 `@instructions`
-- Use `+` to merge the contents of `first` and `second` into a new list: `full`.
-- Call `sorted()` and on `full` and specify the `reverse` argument to be `True`. Save the sorted list as `full_sorted`.
-- Finish off by printing out `full_sorted`.
+- Pomocou `+` spojte obsah `first` a `second` do nového zoznamu `full`.
+- Zavolajte `sorted()` na `full` a nastavte argument `reverse` na `True`. Zoradený zoznam uložte ako `full_sorted`.
+- Nakoniec vypíšte `full_sorted`.
 
 `@hint`
-- Sum `first` and `second` as if they are two numbers and assign the result to `full`.
-- Use `sorted()` with two inputs: `full` and `reverse=True`.
-- To print out a variable, use `print()`.
+- Spočítajte `first` a `second`, akoby to boli dve čísla, a výsledok priraďte do `full`.
+- Použite `sorted()` s dvoma vstupmi: `full` a `reverse=True`.
+- Ak chcete vypísať premennú, použite `print()`.
 
 `@pre_exercise_code`
 ```{python}
@@ -235,25 +235,25 @@ print(full_sorted)
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the already variables `first` and `second`."
+msg = "Nemusíte meniť ani odstraňovať už existujúce premenné `first` a `second`."
 Ex().multi(
   check_object("first", missing_msg=msg).has_equal_value(incorrect_msg=msg),
   check_object("second", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 )
 Ex().check_correct(
-  check_object("full_sorted").has_equal_value(incorrect_msg="Make sure you assign the result of calling `sorted()` to `full_sorted`."),
+  check_object("full_sorted").has_equal_value(incorrect_msg="Uistite sa, že priraďujete výsledok volania `sorted()` do premennej `full_sorted`."),
   check_function("sorted").multi(
     check_args(0).has_equal_value(),
     check_args('reverse').has_equal_value()
   )
 )
 
-success_msg("Cool! Head over to the video on Python methods.")
+success_msg("Skvelé! Teraz prejdite na video o metódach v Pythone.")
 ```
 
 ---
 
-## Methods
+## Metódy
 
 ```yaml
 type: VideoExercise
@@ -266,7 +266,7 @@ xp: 50
 
 ---
 
-## String Methods
+## Metódy reťazcov
 
 ```yaml
 type: NormalExercise
@@ -277,19 +277,19 @@ skills:
   - 2
 ```
 
-Strings come with a bunch of methods. Follow the instructions closely to discover some of them. If you want to discover them in more detail, you can always type `help(str)` in the IPython Shell.
+Reťazce majú k dispozícii množstvo metód. Postupujte podľa pokynov a objavte niektoré z nich. Ak si ich chcete preštudovať podrobnejšie, môžete kedykoľvek zadať `help(str)` v shelli IPython.
 
-A string `place` has already been created for you to experiment with.
+Na experimentovanie máte už pripravenú reťazcovú premennú `place`.
 
 `@instructions`
-- Use the `.upper()` [method](https://docs.python.org/3/library/stdtypes.html#str.upper) on `place` and store the result in `place_up`. Use the syntax for calling methods that you learned in the previous video.
-- Print out `place` and `place_up`. Did both change?
-- Print out the number of o's on the variable `place` by calling `.count()` on `place` and passing the letter `'o'` as an input to the method. We're talking about the variable `place`, not the word `"place"`!
+- Na `place` použite [metódu](https://docs.python.org/3/library/stdtypes.html#str.upper) `.upper()` a výsledok uložte do `place_up`. Použite syntax na volanie metód, ktorú ste sa naučili v predchádzajúcom videu.
+- Vypíšte `place` a `place_up`. Zmenili sa obe?
+- Vypíšte počet písmen o v premennej `place` zavolaním `.count()` na `place` a odovzdaním písmena `'o'` ako vstupu metóde. Hovoríme o premennej `place`, nie o slove `"place"`!
 
 `@hint`
-- You can call the `.upper()` method on `place` without any additional inputs.
-- To print out a variable `x`, you can write `print(x)`.
-- Make sure to wrap your `place.count(____)` call in a `print()` function so that you print it out.
+- Metódu `.upper()` môžete na `place` zavolať bez akýchkoľvek ďalších vstupov.
+- Ak chcete vypísať premennú `x`, môžete napísať `print(x)`.
+- Nezabudnite zabaliť volanie `place.count(____)` do funkcie `print()`, aby ste výsledok vypísali.
 
 `@pre_exercise_code`
 ```{python}
@@ -330,31 +330,31 @@ print(place.count('o'))
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Preddefinované premenné nemusíte meniť ani odstraňovať."
 Ex().check_object("place", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
-patt = "Don't forget to print out `%s`."
+patt = "Nezabudnite vypísať `%s`."
 Ex().has_printout(0, not_printed_msg=patt % "place")
 Ex().check_correct(
     has_printout(1, not_printed_msg=patt % "place_up"),
     check_correct(
-        check_object("place_up").has_equal_value(incorrect_msg="Assign the result of your `place.upper()` call to `place_up`."),
+        check_object("place_up").has_equal_value(incorrect_msg="Priraďte výsledok volania `place.upper()` do `place_up`."),
         check_function("place.upper", signature=False)
     )
 )    
 
 # check count of place
 Ex().check_correct(
-  has_printout(2, not_printed_msg = "You have calculated the number of o's in `place` fine; now make sure to wrap `place.count('o')` call in a `print()` function to print out the result."),
+  has_printout(2, not_printed_msg = "Počet písmen o v `place` ste vypočítali správne; teraz sa uistite, že volanie `place.count('o')` zabalíte do funkcie `print()`, aby sa výsledok vypísal."),
   check_function("place.count", signature=False).check_args(0).has_equal_value()
 )
 
-success_msg("Nice! Notice from the printouts that the `upper()` method does not change the object it is called on. This will be different for lists in the next exercise!")
+success_msg("Výborne! Z výpisov si môžete všimnúť, že metóda `upper()` nemení objekt, na ktorom je volaná. V nasledujúcom cvičení to bude pri zoznamoch iné!")
 ```
 
 ---
 
-## List Methods
+## Metódy zoznamu
 
 ```yaml
 type: NormalExercise
@@ -365,20 +365,20 @@ skills:
   - 2
 ```
 
-Strings are not the only Python types that have methods associated with them. Lists, floats, integers and booleans are also types that come packaged with a bunch of useful methods. In this exercise, you'll be experimenting with:
+Reťazce nie sú jediným typom v Pythone, ktorý má priradené metódy. Zoznamy, desatinné čísla, celé čísla a booleovské hodnoty sú tiež typy, ktoré majú k dispozícii množstvo užitočných metód. V tomto cvičení si vyskúšate:
 
-- `.index()`, to get the index of the first element of a list that matches its input and
-- `.count()`, to get the number of times an element appears in a list.
+- `.index()`, na získanie indexu prvého prvku v zozname, ktorý sa zhoduje so zadanou hodnotou, a
+- `.count()`, na zistenie, koľkokrát sa daný prvok v zozname vyskytuje.
 
-You'll be working on the list with the area of different parts of a house: `areas`.
+Budete pracovať so zoznamom `areas`, ktorý obsahuje výmery jednotlivých častí domu.
 
 `@instructions`
 - Use the `.index()` method to get the index of the element in `areas` that is equal to `20.0`. Print out this index.
 - Call `.count()` on `areas` to find out how many times `9.50` appears in the list. Again, simply print out this number.
 
 `@hint`
-- To print out the index, wrap the `areas.index(___)` call in a `print()` function.
-- To print out the number of times an element `x` occurs in the list, wrap the `areas.count(___)` call in a `print()` function.
+- Ak chcete vypísať index, vložte volanie `areas.index(___)` do funkcie `print()`.
+- Ak chcete vypísať počet výskytov prvku `x` v zozname, vložte volanie `areas.count(___)` do funkcie `print()`.
 
 `@pre_exercise_code`
 ```{python}
@@ -411,7 +411,7 @@ print(areas.count(9.50))
 
 `@sct`
 ```{python}
-predef_msg = "You don't have to change or remove the predefined list `areas`."
+predef_msg = "Preddefinovaný zoznam `areas` nemusíte meniť ani odstraňovať."
 
 Ex().check_object("areas", missing_msg=predef_msg).has_equal_value(incorrect_msg=predef_msg)
 
@@ -420,12 +420,12 @@ Ex().check_function("print", index=0).check_args(0).check_function('areas.index'
 
 Ex().check_function("print", index=1).check_args(0).check_function('areas.count', signature=False).has_equal_value()
 
-success_msg("Nice! These were examples of `list` methods that did not change the list they were called on.")
+success_msg("Výborne! Toto boli príklady metód `list`, ktoré nezmenili zoznam, na ktorom boli volané.")
 ```
 
 ---
 
-## List Methods (2)
+## Metódy zoznamov (2)
 
 ```yaml
 type: NormalExercise
@@ -436,25 +436,25 @@ skills:
   - 2
 ```
 
-Most list methods will change the list they're called on. Examples are:
+Väčšina metód zoznamov zmení zoznam, na ktorom sú zavolané. Príklady:
 
-- `.append()`, that adds an element to the list it is called on,
-- `.remove()`, that [removes](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) the first element of a list that matches the input, and
-- `.reverse()`, that [reverses](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) the order of the elements in the list it is called on.
+- `.append()` pridá prvok do zoznamu, na ktorom je zavolaná,
+- `.remove()` [odstráni](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) prvý prvok zoznamu, ktorý sa zhoduje so zadanou hodnotou, a
+- `.reverse()` [obráti](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) poradie prvkov v zozname, na ktorom je zavolaná.
 
-You'll be working on the list with the area of different parts of the house: `areas`.
+Budete pracovať so zoznamom obsahujúcim výmery jednotlivých častí domu: `areas`.
 
 `@instructions`
-- Use `.append()` twice to add the size of the poolhouse and the garage again: `24.5` and `15.45`, respectively. Make sure to add them in this order.
-- Print out `areas`
-- Use the `.reverse()` method to reverse the order of the elements in `areas`.
-- Print out `areas` once more.
+- Pomocou `.append()` dvakrát pridajte veľkosť bazénového domčeka a garáže: `24.5` a `15.45`. Dbajte na to, aby ste ich pridali v tomto poradí.
+- Vypíšte `areas`.
+- Pomocou metódy `.reverse()` obráťte poradie prvkov v `areas`.
+- Ešte raz vypíšte `areas`.
 
 `@hint`
-- For the first instruction, use the `areas.append(___)` call twice.
-- To print out a variable `x`, simply write `print(x)`.
-- The `.reverse()` method does not require additional inputs; just use the dot notation and empty parentheses: `.reverse()`.
-- To print out a variable `x`, simply write `print(x)`.
+- Pri prvom pokyne použite dvakrát volanie `areas.append(___)`.
+- Ak chcete vypísať premennú `x`, jednoducho napíšte `print(x)`.
+- Metóda `.reverse()` nevyžaduje žiadne ďalšie vstupy; stačí použiť bodkovú notáciu s prázdnymi zátvorkami: `.reverse()`.
+- Ak chcete vypísať premennú `x`, jednoducho napíšte `print(x)`.
 
 `@pre_exercise_code`
 ```{python}
@@ -509,12 +509,12 @@ Ex().multi(
   check_function("print", index=1).check_args(0).has_equal_ast()
 )
 
-success_msg("Great!")
+success_msg("Výborne!")
 ```
 
 ---
 
-## Packages
+## Balíky
 
 ```yaml
 type: VideoExercise
@@ -527,7 +527,7 @@ cedcfb34350be8545599768f96695cdd
 
 ---
 
-## Import package
+## Import balíka
 
 ```yaml
 type: NormalExercise
@@ -538,24 +538,24 @@ skills:
   - 2
 ```
 
-Let's say you wanted to calculate the circumference and area of a circle. Here's what those formulas look like:
+Predstavte si, že chcete vypočítať obvod a obsah kruhu. Takto vyzerajú príslušné vzorce:
 
 $$C = 2 \pi r$$
 $$A = \pi r^2 $$
 
-Rather than typing the number for `pi`, you can use the `math` package that contains the number
+Namiesto zadávania čísla pre `pi` môžete použiť balík `math`, ktorý toto číslo obsahuje.
 
-For reference, `**` is the symbol for exponentiation. For example `3**4` is `3` to the power of `4` and will give `81`.
+Pre upresnenie, `**` je symbol pre umocňovanie. Napríklad `3**4` je `3` umocnené na `4` a výsledkom je `81`.
 
 `@instructions`
-- Import the `math` package.
-- Use `math.pi` to calculate the circumference of the circle and store it in `C`.
-- Use `math.pi` to calculate the area of the circle and store it in `A`.
+- Importujte balík `math`.
+- Pomocou `math.pi` vypočítajte obvod kruhu a uložte ho do `C`.
+- Pomocou `math.pi` vypočítajte obsah kruhu a uložte ho do `A`.
 
 `@hint`
-- You can simply use `import math`, and then refer to `pi` with `math.pi`.
-- Use the equation in the assignment text to find `C`. Use `*`
-- Use the equation in the assignment text to find `A`. Use `*` and `**`.
+- Stačí použiť `import math` a na `pi` sa odkázať pomocou `math.pi`.
+- Na výpočet `C` použite vzorec zo zadania. Použite `*`
+- Na výpočet `A` použite vzorec zo zadania. Použite `*` a `**`.
 
 `@pre_exercise_code`
 ```{python}
@@ -594,7 +594,7 @@ print("Area: " + str(A))
 
 `@sct`
 ```{python}
-patt = "Your calculation of `%s` is not quite correct. Make sure to use `math.pi`."
+patt = "Váš výpočet `%s` nie je úplne správny. Uistite sa, že používate `math.pi`."
 Ex().multi(
   has_import('math', same_as=False),
   check_object('C').has_equal_value(incorrect_msg=patt%'C'),
@@ -602,16 +602,16 @@ Ex().multi(
 )
 
 Ex().multi(
-  has_printout(0, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the circumference."),
-  has_printout(1, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the area.")
+  has_printout(0, not_printed_msg = "__JINJA__:Ponechajte `{{sol_call}}` tam, aby sa vypísal obvod."),
+  has_printout(1, not_printed_msg = "__JINJA__:Ponechajte `{{sol_call}}` tam, aby sa vypísal obsah.")
 )
 
-success_msg("Nice! If you know how to deal with functions from packages, the power of a lot of Python programmers is at your fingertips!")
+success_msg("Výborne! Ak viete, ako pracovať s funkciami z balíkov, máte na dosah ruky silu mnohých programátorov v Pythone!")
 ```
 
 ---
 
-## Selective import
+## Selektívny import
 
 ```yaml
 type: NormalExercise
@@ -622,22 +622,22 @@ skills:
   - 2
 ```
 
-General imports, like `import math`, make **all** functionality from the `math` package available to you. However, if you decide to only use a specific part of a package, you can always make your import more selective:
+Všeobecné importy, ako `import math`, vám sprístupnia **všetky** funkcionality z balíka `math`. Ak sa však rozhodnete použiť len konkrétnu časť balíka, import môžete urobiť selektívnejšie:
 
 ```
 from math import pi
 ```
 
-Try the same thing again, but this time only use `pi`.
+Skúste to isté znova, no tentoraz použite iba `pi`.
 
 `@instructions`
-- Perform a selective import from the `math` package where you only import the `pi` function.
-- Use `pi` to calculate the circumference of the circle and store it in `C`.
-- Use `pi` to calculate the area of the circle and store it in `A`.
+- Vykonajte selektívny import z balíka `math`, kde naimportujete iba funkciu `pi`.
+- Pomocou `pi` vypočítajte obvod kruhu a uložte ho do `C`.
+- Pomocou `pi` vypočítajte obsah kruhu a uložte ho do `A`.
 
 `@hint`
-- Use `from math import pi` to do the selective import.
-- Now, you can use `pi` on it's own!
+- Na selektívny import použite `from math import pi`.
+- Teraz môžete `pi` používať samostatne!
 
 `@pre_exercise_code`
 ```{python}
@@ -676,9 +676,9 @@ print("Area: " + str(A))
 
 `@sct`
 ```{python}
-patt = "Your calculation of `%s` is not quite correct. Make sure to use only `pi`."
+patt = "Váš výpočet `%s` nie je celkom správny. Uistite sa, že používate iba `pi`."
 
-Ex().has_import("math.pi", not_imported_msg = "Be sure to import `pi` from the `math` package. You should use the `from ___ import ___` notation.",)
+Ex().has_import("math.pi", not_imported_msg = "Uistite sa, že ste importovali `pi` z balíka `math`. Mali by ste použiť zápis `from ___ import ___`.",)
 
 Ex().multi(
   check_object('C').has_equal_value(incorrect_msg=patt%'C'),
@@ -686,16 +686,16 @@ Ex().multi(
 )
 
 Ex().multi(
-  has_printout(0, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the circumference."),
-  has_printout(1, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the area.")
+  has_printout(0, not_printed_msg = "__JINJA__:Ponechajte `{{sol_call}}`, aby sa vypísal obvod."),
+  has_printout(1, not_printed_msg = "__JINJA__:Ponechajte `{{sol_call}}`, aby sa vypísala plocha.")
 )
 
-success_msg("Nice! Head over to the next exercise.")
+success_msg("Výborne! Prejdite na ďalšie cvičenie.")
 ```
 
 ---
 
-## Different ways of importing
+## Rôzne spôsoby importovania
 
 ```yaml
 type: MultipleChoiceExercise
@@ -706,15 +706,15 @@ skills:
   - 2
 ```
 
-There are several ways to import packages and modules into Python. Depending on the import call, you'll have to use different Python code.
+Existuje viacero spôsobov, ako importovať balíky a moduly do Pythonu. V závislosti od spôsobu importu budete musieť použiť iný kód v jazyku Python.
 
-Suppose you want to use the [function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.inv.html) `inv()`, which is in the `linalg` subpackage of the `scipy` package. You want to be able to use this function as follows:
+Predpokladajme, že chcete použiť [funkciu](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.inv.html) `inv()`, ktorá sa nachádza v podbalíku `linalg` balíka `scipy`. Chcete túto funkciu použiť takto:
 
 ```
 my_inv([[1,2], [3,4]])
 ```
 
-Which `import` statement will you need in order to run the above code without an error?
+Ktorý príkaz `import` budete potrebovať, aby sa vyššie uvedený kód spustil bez chyby?
 
 `@possible_answers`
 - `import scipy`
@@ -723,7 +723,7 @@ Which `import` statement will you need in order to run the above code without an
 - `from scipy.linalg import inv as my_inv`
 
 `@hint`
-- Try the different import statements in the IPython shell and see which one causes the line `my_inv([[1, 2], [3, 4]])` to run without errors. Hit **enter** to run the code you have typed.
+- Vyskúšajte v shelli IPython rôzne príkazy import a zistite, ktorý z nich spôsobí, že riadok `my_inv([[1, 2], [3, 4]])` sa spustí bez chyby. Stlačením klávesu **enter** spustite kód, ktorý ste napísali.
 
 `@pre_exercise_code`
 ```{python}
@@ -732,7 +732,7 @@ Which `import` statement will you need in order to run the above code without an
 
 `@sct`
 ```{python}
-msg1 = msg2 = msg3 = "Incorrect, try again. Try the different import statements in the IPython shell and see which one causes the line `my_inv([[1, 2], [3, 4]])` to run without errors."
-msg4 = "Correct! The `as` word allows you to create a local name for the function you're importing: `inv()` is now available as `my_inv()`."
+msg1 = msg2 = msg3 = "Nesprávne, skúste to znova. Vyskúšajte rôzne importné príkazy v shelli IPython a zistite, ktorý z nich spôsobí, že riadok `my_inv([[1, 2], [3, 4]])` sa spustí bez chýb."
+msg4 = "Správne! Slovo `as` vám umožňuje vytvoriť lokálny názov pre funkciu, ktorú importujete: `inv()` je teraz dostupná ako `my_inv()`."
 Ex().has_chosen(4, [msg1, msg2, msg3, msg4])
 ```

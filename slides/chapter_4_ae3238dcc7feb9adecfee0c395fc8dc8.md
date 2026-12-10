@@ -2,16 +2,11 @@
 title: Insert title here
 key: ae3238dcc7feb9adecfee0c395fc8dc8
 video_link:
-  mp4: 'https://videos.datacamp.com/raw/735_intro_to_python/v6/735_ch4_2.mp4'
-  hls: >-
-    https://videos.datacamp.com/transcoded/735_intro_to_python/v6/hls-735_ch4_2.master.m3u8
-transformations:
-  translateX: 50
-  translateY: 0
-  scale: 1
+  mp3: >-
+    https://videos.datacamp.com/mp3/translations/course_735/sk-SK/43439701-452f-4f8b-ba0e-8b8469209bb8-097dafa9d88582ee33b9d044b05f5a92.mp3
 ---
 
-## 2D NumPy Arrays
+## 2D polia NumPy
 
 ```yaml
 type: TitleSlide
@@ -23,11 +18,11 @@ name: Hugo Bowne-Anderson
 title: Data Scientist at DataCamp
 
 `@script`
-Well done you legend! Let's now recreate the numpy arrays from the previous video.
+výborne, ste skutočná hviezda! poďme si teraz znova vytvoriť polia numpy z predchádzajúceho videa.
 
 ---
 
-## Type of NumPy Arrays
+## Typ polí NumPy
 
 ```yaml
 type: FullSlide
@@ -59,11 +54,11 @@ numpy.ndarray
 ```
 
 `@script`
-If you ask for the type of these arrays, Python tells you that they are numpy.ndarray. numpy dot tells you it's a type that was defined in the numpy package. ndarray stands for n-dimensional array. The arrays np_height and np_weight are one-dimensional arrays, but it's perfectly possible to create 2 dimensional, three dimensional, heck even seven dimensional arrays! Let's stick to 2 in this video though.
+ak si necháte vypísať typ týchto polí, Python vám povie, že ide o numpy.ndarray. numpy dot znamená, že ide o typ definovaný v balíku numpy. ndarray je skratka pre n-dimenzionálne pole. polia np_height a np_weight sú jednorozmerné, no je úplne možné vytvoriť aj dvojrozmerné, trojrozmerné, pokojne aj sedemrozmerné polia! v tomto videu sa však budeme držať dvoch rozmerov.
 
 ---
 
-## 2D NumPy Arrays
+## 2D polia NumPy
 
 ```yaml
 type: FullSlide
@@ -90,7 +85,7 @@ np_2d.shape
 ```{{3}}
 
 ```out
-(2, 5) # 2 rows, 5 columns
+(2, 5) # 2 riadky, 5 stĺpcov
 ```{{3}}
 
 ```py
@@ -104,17 +99,17 @@ array([['1.73', '1.68', '1.71', '1.89', '1.79'],
 ```{{4}}
 
 `@script`
-You can create a 2D numpy array from a regular Python list of lists. Let's try to create one numpy array for all height and weight data of your family, like this.
+2D pole numpy môžete vytvoriť z bežného Python zoznamu zoznamov. skúsme vytvoriť jedno pole numpy, ktoré bude obsahovať všetky údaje o výške a hmotnosti vašej rodiny, takto.
 
-If you print out np_2d now, you'll see that it is a rectangular data structure: Each sublist in the list, corresponds to a row in the two dimensional numpy array. From np_2d.shape, you can see that we indeed have 2 rows and 5 columns. shape is a so-called attribute of the np2d array, that can give you more information about what the data structure looks like.
+ak si teraz vypíšete np_2d, uvidíte, že ide o obdĺžnikovú dátovú štruktúru: každý vnorený zoznam v zozname zodpovedá jednému riadku v dvojrozmernom poli numpy. z np_2d.shape vidíte, že naozaj máme 2 riadky a 5 stĺpcov. shape je takzvaný atribút poľa np2d, ktorý vám poskytuje viac informácií o tom, ako dátová štruktúra vyzerá.
 
-Note that the syntax for accessing an attribute looks a bit like calling a method, but they are not the same! Remember that methods have round brackets after them, and, you can see here, attributes do not.
+všimnite si, že syntax na prístup k atribútu vyzerá trochu ako volanie metódy, no nie je to to isté! nezabudnite, že metódy majú za sebou okrúhle zátvorky, zatiaľ čo atribúty, ako vidíte, nie.
 
-Also for 2D arrays, the NumPy rule applies: an array can only contain a single type. If you change one float to be string, all the array elements will be coerced to strings, to end up with a homogeneous array.
+aj pre 2D polia platí pravidlo NumPy: pole môže obsahovať iba jeden typ. ak zmeníte jedno desatinné číslo na reťazec, všetky prvky poľa sa prevedú na reťazce, aby pole zostalo homogénne.
 
 ---
 
-## Subsetting
+## Výber podmnožín
 
 ```yaml
 type: FullSlide
@@ -139,15 +134,15 @@ array([1.73, 1.68, 1.71, 1.89, 1.79])
 ```
 
 `@script`
-You can think of the 2D numpy array as an improved list of lists: you can perform calculations on the arrays, like I showed before, and you can do more advanced ways of subsetting.
+2D pole numpy si môžete predstaviť ako vylepšený zoznam zoznamov: môžete na poliach vykonávať výpočty, ako som už ukázal, a zároveň môžete použiť pokročilejšie spôsoby výberu podmnožín.
 
-Suppose you want the first row, and then the third element in that row. To select the row, you need the index 0 in square brackets. Don't forget about zero indexing.
+predstavme si, že chcete prvý riadok a následne tretí prvok v tomto riadku. na výber riadku potrebujete index 0 v hranatých zátvorkách. nezabudnite, že indexovanie začína od nuly.
 
-To then select the third element, you can extend the same call with another pair of brackets, this time with the index 2,
+aby ste potom vybrali tretí prvok, môžete rovnaké volanie rozšíriť o ďalší pár zátvoriek, tentoraz s indexom 2,
 
 ---
 
-## Subsetting
+## Výber podmnožín
 
 ```yaml
 type: FullSlide
@@ -181,13 +176,13 @@ np_2d[0, 2]
 ```{{1}}
 
 `@script`
-like this. Basically you're selecting the row, and then from that row do another selection.
+takto. v podstate vyberiete riadok a potom z neho urobíte ďalší výber.
 
-There's also an alternative way of subsetting, using single square brackets and a comma. This call returns the exact same value as before. The value before the comma specifies the row, the value after the comma specifies the column. The intersection of the rows and columns you specified, are returned. Once you get used to it, this syntax is more intuitive and opens up more possibilities.
+existuje aj alternatívny spôsob výberu podmnožín, pomocou jednoduchých hranatých zátvoriek a čiarky. toto volanie vráti presne rovnakú hodnotu ako predtým. hodnota pred čiarkou určuje riadok, hodnota za čiarkou určuje stĺpec. vráti sa prienik riadkov a stĺpcov, ktoré ste zadali. keď si na túto syntax zvyknete, bude vám pripadať intuitívnejšia a otvorí vám viac možností.
 
 ---
 
-## Subsetting
+## Výber podmnožín
 
 ```yaml
 type: FullSlide
@@ -222,15 +217,15 @@ array([65.4, 59.2, 63.6, 88.4, 68.7])
 ```{{2}}
 
 `@script`
-Suppose you want to select the height and weight of the second and third family member. You want both rows, so you put in a colon before the comma. You only want the second and third column, so you put in the indices 1 to 3 after the comma. Remember that the third index is not included here. The intersection gives us a 2D array with 2 rows and 2 columns:
+predstavme si, že chcete vybrať výšku a hmotnosť druhého a tretieho člena rodiny. chcete oba riadky, takže pred čiarku dáte dvojbodku. chcete len druhý a tretí stĺpec, takže za čiarku zadáte indexy 1 až 3. nezabudnite, že tretí index sa sem nezapočítava. prienik nám dá 2D pole s 2 riadkami a 2 stĺpcami:
 
-Similarly, you can select the weight of all family members like this: you only want the second row, so put 1 before the comma. You want all columns, so you use a colon after the comma. The intersection gives us the entire second row.
+podobne môžete vybrať hmotnosť všetkých členov rodiny takto: chcete iba druhý riadok, takže pred čiarku dáte 1. chcete všetky stĺpce, takže za čiarku použijete dvojbodku. prienik nám dá celý druhý riadok.
 
-Finally, 2D numpy arrays enable you to do element-wise calculations, the same way you did it with 1D numpy arrays. That's something
+a napokon, 2D polia numpy vám umožňujú robiť výpočty prvok po prvku, rovnako ako ste to robili s 1D poľami numpy. to je niečo,
 
 ---
 
-## Let's practice!
+## Poďme si to precvičiť!
 
 ```yaml
 type: FinalSlide
@@ -238,4 +233,4 @@ key: 6047b27c09
 ```
 
 `@script`
-you can experiment with in the exercises, along with creating and subsetting 2D numpy arrays! Exciting
+s čím môžete experimentovať v cvičeniach, spolu s vytváraním a výberom podmnožín z 2D polí numpy! teším sa na to

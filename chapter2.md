@@ -1,18 +1,18 @@
 ---
-title_meta: Chapter 2
-title: Python Lists
+title_meta: 2. kapitola
+title: Zoznamy v Pythone
 description: >-
-  Learn to store, access, and manipulate data in lists: the first step toward
-  efficiently working with huge amounts of data.
+  Naučíte sa ukladať dáta do zoznamov, pristupovať k nim a upravovať ich — prvý
+  krok k efektívnej práci s obrovským množstvom dát.
 attachments:
   slides_link: 'https://projector-video-pdf-converter.datacamp.com/735/chapter2.pdf'
 lessons:
   - nb_of_exercises: 4
-    title: Python Lists
+    title: Zoznamy v Pythone
   - nb_of_exercises: 4
-    title: Subsetting Lists
+    title: Výber podmnožín zo zoznamov
   - nb_of_exercises: 5
-    title: Manipulating Lists
+    title: Manipulácia so zoznamami
 ---
 
 ## Python Lists
@@ -28,7 +28,7 @@ a0530c4542f10988847b2dbb91f717c3
 
 ---
 
-## Create a list
+## Vytvorte zoznam
 
 ```yaml
 type: NormalExercise
@@ -39,7 +39,7 @@ skills:
   - 2
 ```
 
-A list is a **compound data type**; you can group values together, like this:
+zoznam je **zložený dátový typ**; umožňuje zoskupiť hodnoty dokopy, napríklad takto:
 
 ```
 a = "is"
@@ -47,17 +47,17 @@ b = "nice"
 my_list = ["my", "list", a, b]
 ```
 
-After measuring the height of your family, you decide to collect some information on the house you're living in. The areas of the different parts of your house are stored in separate variables in the exercise.
+po zmeraní výšky členov svojej rodiny ste sa rozhodli zozbierať aj informácie o dome, v ktorom bývate. plochy jednotlivých častí domu sú v cvičení uložené v samostatných premenných.
 
 `@instructions`
-- Create a list, `areas`, that contains the area of the hallway (`hall`), kitchen (`kit`), living room (`liv`), bedroom (`bed`) and bathroom (`bath`), in this order. Use the predefined variables.
-- Print `areas` with the `print()` function.
+- Vytvorte zoznam `areas`, ktorý bude v tomto poradí obsahovať plochu chodby (`hall`), kuchyne (`kit`), obývačky (`liv`), spálne (`bed`) a kúpeľne (`bath`). Použite preddefinované premenné.
+- Vypíšte `areas` pomocou funkcie `print()`.
 
 `@hint`
-- You can use the variables that have already been created to build the list: `areas = [hall, kit, ...]`.
-- Make sure to use square brackets `[]` rather than parentheses `()`.
-- You don't need to use quotation marks when storing variables within a list.
-- Type `print(areas)` to print out the list when submitting.
+- Na vytvorenie zoznamu môžete použiť už vytvorené premenné: `areas = [hall, kit, ...]`.
+- Nezabudnite použiť hranaté zátvorky `[]`, nie okrúhle `()`.
+- Pri ukladaní premenných do zoznamu nepotrebujete úvodzovky.
+- Pri odosielaní odpovede napíšte `print(areas)`, aby sa zoznam vypísal.
 
 `@pre_exercise_code`
 ```{python}
@@ -96,11 +96,11 @@ print(areas)
 
 `@sct`
 ```{python}
-predef_msg = "Don't remove or edit the predefined variables!"
-areas_msg = "Define `areas` as the list containing all the area variables, in the correct order: `[hall, kit, liv, bed, bath]`. Watch out for typos. The list shouldn't contain anything else!"
+predef_msg = "Nemeňte ani neodstraňujte preddefinované premenné!"
+areas_msg = "Definujte `areas` ako zoznam obsahujúci všetky premenné plôch v správnom poradí: `[hall, kit, liv, bed, bath]`. Dávajte pozor na preklepy. Zoznam by nemal obsahovať nič iné!"
 
 Ex().check_correct(
-    has_printout(0, not_printed_msg = "__JINJA__:Have you used `{{sol_call}}` to print out the `areas` list at the end of your script?"),
+    has_printout(0, not_printed_msg = "__JINJA__:Použili ste `{{sol_call}}` na vypísanie zoznamu `areas` na konci skriptu?"),
     check_correct(
         check_object("areas").has_equal_value(incorrect_msg = areas_msg),
         multi(
@@ -113,12 +113,12 @@ Ex().check_correct(
     )
 )
 
-success_msg("Nice! A list is way better here, isn't it?")
+success_msg("Super! Zoznam je tu oveľa lepší, však?")
 ```
 
 ---
 
-## Create lists with different types
+## Vytvorte zoznamy s rôznymi typmi
 
 ```yaml
 type: NormalExercise
@@ -129,19 +129,19 @@ skills:
   - 2
 ```
 
-Although it's not really common, a list can also contain a mix of Python types including strings, floats, and booleans.
+Hoci to nie je bežné, zoznam môže obsahovať aj kombináciu rôznych typov Python, napríklad reťazce, desatinné čísla a booleovské hodnoty.
 
-You're now going to add the room names to your list, so you can easily see both the room name and size together.
+Teraz do zoznamu pridáte aj názvy miestností, aby ste pri každej veľkosti hneď videli aj to, o akú miestnosť ide.
 
-Some of the code has been provided for you to get you started. Pay attention here! `"bathroom"` is a string, while `bath` is a variable that represents the float `9.50` you specified earlier.
+Niektorý kód už máte pripravený, aby ste mohli jednoducho pokračovať. Dávajte pozor: `"bathroom"` je reťazec, zatiaľ čo `bath` je premenná, ktorá predstavuje desatinné číslo `9.50` zadané skôr.
 
 `@instructions`
-- Finish the code that creates the `areas` list. Build the list so that the list first contains the name of each room as a string and then its area. In other words, add the strings `"hallway"`, `"kitchen"` and `"bedroom"` at the appropriate locations.
-- Print `areas` again; is the printout more informative this time?
+- Dokončite kód, ktorý vytvára zoznam `areas`. Zostavte ho tak, aby obsahoval najprv názov každej miestnosti ako reťazec a hneď za ním jej veľkosť. Inými slovami, pridajte na správne miesta reťazce `"hallway"`, `"kitchen"` a `"bedroom"`.
+- Znova vypíšte `areas` – je výpis tentoraz výstižnejší?
 
 `@hint`
-- The first four elements of the list `areas` are coded as `["hallway", hall, "kitchen", kit, ...`.
-- A string will need to be in quotation marks `""`.
+- Prvé štyri prvky zoznamu `areas` sú zapísané ako `["hallway", hall, "kitchen", kit, ...`.
+- Reťazec musí byť v úvodzovkách `""`.
 
 `@pre_exercise_code`
 ```{python}
@@ -181,22 +181,22 @@ print(areas)
 `@sct`
 ```{python}
 objs = ["hall", "kit", "liv", "bed", "bath"]
-predef_msg = "Don't remove or edit the predefined variables!"
-areas_msg = "You didn't assign the correct value to `areas`. Have another look at the instructions. Make sure to place the room name before the variable containing the area each time. The order matters here! Watch out for typos."
+predef_msg = "Neodstraňujte ani needitujte preddefinované premenné!"
+areas_msg = "Nepriradili ste správnu hodnotu premennej `areas`. Pozrite sa znova na pokyny. Uistite sa, že vždy umiestnite názov miestnosti pred premennú obsahujúcu danú plochu. Na poradí tu záleží! Dávajte pozor na preklepy."
 
 Ex().check_correct(
   check_object("areas").has_equal_value(incorrect_msg = areas_msg),
   multi([ check_object(obj, missing_msg = predef_msg).has_equal_value(incorrect_msg = predef_msg) for obj in objs])
 )
 
-Ex().has_printout(0, not_printed_msg = "__JINJA__:Have you used `{{sol_call}}` to print out the `areas` list at the end of your script?")
+Ex().has_printout(0, not_printed_msg = "__JINJA__:Použili ste `{{sol_call}}` na vypísanie zoznamu `areas` na konci svojho skriptu?")
 
-success_msg("Nice! This list contains both strings and floats, but that's not a problem for Python!")
+success_msg("Výborne! Tento zoznam obsahuje reťazce aj desatinné čísla, no pre Python to nie je problém!")
 ```
 
 ---
 
-## List of lists
+## Zoznam zoznamov
 
 ```yaml
 type: NormalExercise
@@ -207,20 +207,20 @@ skills:
   - 2
 ```
 
-As a data scientist, you'll often be dealing with a lot of data, and it will make sense to group some of this data.
+V praxi dátovej vedy budete často pracovať s veľkým množstvom dát, a bude dávať zmysel niektoré z nich zoskupiť.
 
-Instead of creating a list containing strings and floats, representing the names and areas of the rooms in your house, you can create a list of lists.
+Namiesto vytvárania zoznamu obsahujúceho reťazce a desatinné čísla, ktoré predstavujú názvy a plochy miestností vo vašom dome, môžete vytvoriť zoznam zoznamov.
 
-Remember: `"hallway"` is a string, while `hall` is a variable that represents the float `11.25` you specified earlier.
+Pripomeňme si: `"hallway"` je reťazec, zatiaľ čo `hall` je premenná, ktorá predstavuje desatinné číslo `11.25`, ktoré ste zadali skôr.
 
 `@instructions`
-- Finish the list of lists so that it also contains the bedroom and bathroom data. Make sure you enter these in order!
-- Print out `house`; does this way of structuring your data make more sense?
+- Doplňte zoznam zoznamov tak, aby obsahoval aj údaje o spálni a kúpeľni. Dbajte na to, aby ste ich zadali v správnom poradí!
+- Vypíšte `house` – dáva vám tento spôsob štruktúrovania dát väčší zmysel?
 
 `@hint`
-- Add _sublists_ to the `house` list by adding `["bedroom", bed]` and `["bathroom", bath]` inside the square brackets.
-- Remember to include a comma `,` after each sublist.
-- To print a variable `x`, write `print(x)` on a new line.
+- Pridajte _podzoznamy_ do zoznamu `house` tak, že do hranatých zátvoriek vložíte `["bedroom", bed]` a `["bathroom", bath]`.
+- Nezabudnite za každý podzoznam pridať čiarku `,`.
+- Ak chcete vypísať premennú `x`, napíšte na nový riadok `print(x)`.
 
 `@pre_exercise_code`
 ```{python}
@@ -267,8 +267,8 @@ print(house)
 
 `@sct`
 ```{python}
-predef_msg = "Don't remove or edit the predefined variables!"
-house_msg = "You didn't assign the correct value to `house`. Have another look at the instructions. Extend the list of lists so it incorporates a list for each pair of room name and room area. Mind the order and typos!"
+predef_msg = "Neodstraňujte ani needitujte preddefinované premenné!"
+house_msg = "Nepriradili ste správnu hodnotu premennej `house`. Pozrite sa znova na zadanie. Rozšírte zoznam zoznamov tak, aby obsahoval zoznam pre každý pár názvu miestnosti a jej plochy. Dávajte pozor na poradie a preklepy!"
 
 Ex().check_correct(
     check_object("house").has_equal_value(incorrect_msg = house_msg),
@@ -281,14 +281,14 @@ Ex().check_correct(
     )
 )
 
-Ex().has_printout(0, not_printed_msg = "__JINJA__:Have you used `{{sol_call}}` to print out the contents of `house`?")
+Ex().has_printout(0, not_printed_msg = "__JINJA__:Použili ste `{{sol_call}}` na vypísanie obsahu premennej `house`?")
 
-success_msg("Great! Get ready to learn about list subsetting!")
+success_msg("Výborne! Pripravte sa naučiť sa o výbere prvkov zo zoznamu!")
 ```
 
 ---
 
-## Subsetting Lists
+## Podmnožiny zoznamov
 
 ```yaml
 type: VideoExercise
@@ -301,7 +301,7 @@ fc15ba5cb9485456df8589130b519ea3
 
 ---
 
-## Subset and conquer
+## Vyberte a zvíťazte
 
 ```yaml
 type: NormalExercise
@@ -312,26 +312,26 @@ skills:
   - 2
 ```
 
-Subsetting Python lists is a piece of cake. Take the code sample below, which creates a list `x` and then selects "b" from it. Remember that this is the second element, so it has index 1. You can also use negative indexing.
+Výber podmnožiny z python-ovských zoznamov je hračka. Pozrite sa na ukážku kódu nižšie, ktorá vytvorí zoznam `x` a následne z neho vyberie „b". Nezabudnite, že ide o druhý prvok, takže má index 1. Môžete použiť aj záporné indexovanie.
 
 ```
 x = ["a", "b", "c", "d"]
 x[1]
-x[-3] # same result!
+x[-3] # rovnaký výsledok!
 ```
 
-Remember the `areas` list from before, containing both strings and floats? Its definition is already in the script. Can you add the correct code to do some Python subsetting?
+Pamätáte si na zoznam `areas` z predchádzajúcej časti, ktorý obsahuje reťazce aj desatinné čísla? Jeho definícia je už v skripte. Dokážete doplniť správny kód na výber podmnožiny v Pythone?
 
 `@instructions`
-- Print out the second element from the `areas` list (it has the value `11.25`).
-- Subset and print out the last element of `areas`, being `9.50`. Using a negative index makes sense here!
-- Select the number representing the area of the living room (`20.0`) and print it out.
+- Vypíšte druhý prvok zoznamu `areas` (má hodnotu `11.25`).
+- Vyberte a vypíšte posledný prvok zoznamu `areas`, teda `9.50`. Tu sa oplatí použiť záporný index!
+- Vyberte číslo predstavujúce výmeru obývačky (`20.0`) a vypíšte ho.
 
 `@hint`
-- Use `x[1]` to select the second element of a list `x`.
-- Use `x[-1]` to select the last element of a list `x`.
-- Make sure to wrap your subsetting operations in a `print()` call.
-- The number representing the area of the living room is the 6th element in the list, so you'll need `[5]` here. `area[4]` would show the string!
+- Pomocou `x[1]` vyberiete druhý prvok zoznamu `x`.
+- Pomocou `x[-1]` vyberiete posledný prvok zoznamu `x`.
+- Nezabudnite operácie výberu podmnožiny obaliť volaním `print()`.
+- Číslo predstavujúce výmeru obývačky je 6. prvok zoznamu, takže tu budete potrebovať `[5]`. `area[4]` by zobrazilo reťazec!
 
 `@pre_exercise_code`
 ```{python}
@@ -370,17 +370,17 @@ print(areas[5])
 
 `@sct`
 ```{python}
-msg = "Don't remove or edit the predefined `areas` list."
+msg = "Neodstraňujte ani needitujte preddefinovaný zoznam `areas`."
 Ex().check_object("areas", missing_msg = msg).has_equal_value(incorrect_msg = msg)
-Ex().has_printout(0, not_printed_msg = "Have another look at your code to print out the second element in `areas`, which is at index `1`.")
-Ex().has_printout(1, not_printed_msg = "Have another look at your code to print out the last element in `areas`, which is at index `-1`.")
-Ex().has_printout(2, not_printed_msg = "Have another look at your code to print out the area of the living room. It's at index `5`.")
-success_msg("Good job!")
+Ex().has_printout(0, not_printed_msg = "Znovu sa pozrite na svoj kód a vypíšte druhý prvok v `areas`, ktorý sa nachádza na indexe `1`.")
+Ex().has_printout(1, not_printed_msg = "Znovu sa pozrite na svoj kód a vypíšte posledný prvok v `areas`, ktorý sa nachádza na indexe `-1`.")
+Ex().has_printout(2, not_printed_msg = "Znovu sa pozrite na svoj kód a vypíšte rozlohu obývačky. Nachádza sa na indexe `5`.")
+success_msg("Výborne!")
 ```
 
 ---
 
-## Slicing and dicing
+## Krájanie zoznamu
 
 ```yaml
 type: NormalExercise
@@ -391,23 +391,23 @@ skills:
   - 2
 ```
 
-Selecting single values from a list is just one part of the story. It's also possible to _slice_ your list, which means selecting multiple elements from your list. Use the following syntax:
+Výber jednej hodnoty zo zoznamu je len časť príbehu. Zoznam môžete aj _rozkrájať_ – teda vybrať z neho viacero prvkov naraz. Použite túto syntax:
 
 ```
 my_list[start:end]
 ```
 
-The `start` index will be included, while the `end` index is _not_. However, it's also possible not to specify these indexes. If you don't specify the `start` index, Python figures out that you want to start your slice at the beginning of your list.
+Index `start` sa do výberu zahrnie, index `end` _nie_. Tieto indexy však nemusíte uvádzať vždy. Ak nezadáte index `start`, Python usúdi, že chcete výrez začať od začiatku zoznamu.
 
 `@instructions`
-- Use slicing to create a list, `downstairs`, that contains the first 6 elements of `areas`.
-- Create `upstairs`, as the last `4` elements of `areas`. This time, simplify the slicing by omitting the `end` index.
-- Print both `downstairs` and `upstairs` using `print()`.
+- Pomocou krájania vytvorte zoznam `downstairs`, ktorý obsahuje prvých 6 prvkov zoznamu `areas`.
+- Vytvorte `upstairs` ako posledné `4` prvky zoznamu `areas`. Tentoraz si krájanie zjednodušte vynechaním indexu `end`.
+- Pomocou funkcie `print()` vypíšte `downstairs` aj `upstairs`.
 
 `@hint`
-- Use the brackets `[0:6]` to get the first six elements of a list.
-- To get everything except the first 5 elements of a list, `l`, you would use `l[5:]`.
-- Add two `print()` calls to print out `downstairs` and `upstairs`.
+- Pomocou hranatých zátvoriek `[0:6]` získate prvých šesť prvkov zoznamu.
+- Ak chcete zo zoznamu `l` získať všetko okrem prvých 5 prvkov, použite `l[5:]`.
+- Pridajte dve volania `print()`, ktoré vypíšu `downstairs` a `upstairs`.
 
 `@pre_exercise_code`
 ```{python}
@@ -448,22 +448,22 @@ print(upstairs)
 
 `@sct`
 ```{python}
-msg = "Don't remove or edit the predefined `areas` list."
+msg = "Neodstraňujte ani needitujte preddefinovaný zoznam `areas`."
 Ex().check_object("areas", missing_msg = msg).has_equal_value(incorrect_msg = msg)
 
-patt = "`%s` is incorrect. Use `areas[%s]` and slicing to select the elements you want, or something equivalent."
+patt = "`%s` je nesprávne. Použite `areas[%s]` a výber pomocou rezov (slicing) na výber požadovaných prvkov, prípadne niečo ekvivalentné."
 Ex().check_object("downstairs").has_equal_value(incorrect_msg = patt % ('downstairs', '0:6'))
 Ex().check_object("upstairs").has_equal_value(incorrect_msg = patt % ("upstairs",":6"))
 
-Ex().has_printout(0, not_printed_msg="Have you printed out `downstairs` after calculating it?")
-Ex().has_printout(1, not_printed_msg="Have you printed out `upstairs` after calculating it?")
+Ex().has_printout(0, not_printed_msg="Vypísali ste `downstairs` po jeho výpočte?")
+Ex().has_printout(1, not_printed_msg="Vypísali ste `upstairs` po jeho výpočte?")
 
-success_msg("Great!")
+success_msg("Výborne!")
 ```
 
 ---
 
-## Subsetting lists of lists
+## Vytváranie podmnožín zo zoznamov zoznamov
 
 ```yaml
 type: NormalExercise
@@ -471,20 +471,20 @@ key: dbbbd306cf
 xp: 100
 ```
 
-A Python list can also contain other lists.
+Python zoznam môže obsahovať aj iné zoznamy.
 
-To subset lists of lists, you can use the same technique as before: square brackets. This would look something like this for a list, `house`:
+Ak chcete vytvoriť podmnožinu zo zoznamu zoznamov, môžete použiť rovnakú techniku ako predtým: hranaté zátvorky. Pre zoznam `house` by to vyzeralo takto:
 
 ```
 house[2][0]
 ```
 
 `@instructions`
-- Subset the `house` list to get the float `9.5`.
+- Vytvorte podmnožinu zo zoznamu `house`, aby ste získali desatinné číslo `9.5`.
 
 `@hint`
-- Break this down step by step. First you want to get to the last element of the list, `["bathroom", 9.50]`. Recall the index of the last element is `-1`.
-- Next you want to get the second element of `["bathroom", 9.50]`, which is at index `1`.
+- Rozdeľte si to na jednotlivé kroky. Najprv potrebujete získať posledný prvok zoznamu, `["bathroom", 9.50]`. Pripomeňme si, že index posledného prvku je `-1`.
+- Potom potrebujete získať druhý prvok z `["bathroom", 9.50]`, ktorý má index `1`.
 
 `@pre_exercise_code`
 ```{python}
@@ -522,12 +522,12 @@ Ex().check_or(
   has_code("house[4][1]", pattern=False)
 )
 
-success_msg("Correctomundo! The last piece of the list puzzle is manipulation.")
+success_msg("Presne tak! Poslednou súčasťou skladačky zoznamov je manipulácia.")
 ```
 
 ---
 
-## Manipulating Lists
+## Manipulácia so zoznamami
 
 ```yaml
 type: VideoExercise
@@ -540,7 +540,7 @@ xp: 50
 
 ---
 
-## Replace list elements
+## Nahradenie prvkov zoznamu
 
 ```yaml
 type: NormalExercise
@@ -551,18 +551,18 @@ skills:
   - 2
 ```
 
-To replace list elements, you subset the list and assign new values to the subset. You can select single elements or you can change entire list slices at once.
+Ak chcete nahradiť prvky zoznamu, vytvorte jeho podmnožinu a priraďte jej nové hodnoty. Môžete vybrať jednotlivé prvky, alebo naraz zmeniť celé časti zoznamu (slices).
 
-For this and the following exercises, you'll continue working on the `areas` list that contains the names and areas of different rooms in a house.
+V tomto aj nasledujúcich cvičeniach budete ďalej pracovať so zoznamom `areas`, ktorý obsahuje názvy a plochy jednotlivých miestností v dome.
 
 `@instructions`
-- Update the area of the bathroom to be `10.50` square meters instead of `9.50` using negative indexing.
-- Make the `areas` list more trendy! Change `"living room"` to `"chill zone"`. Don't use negative indexing this time.
+- Pomocou záporného indexovania aktualizujte plochu kúpeľne z `9.50` na `10.50` štvorcových metrov.
+- Urobte zoznam `areas` trendovejším! Zmeňte `"living room"` na `"chill zone"`. Tentoraz nepoužívajte záporné indexovanie.
 
 `@hint`
-- To update the bathroom area, identify the subset of the bathroom area (it's the last item of the list!).
-- Then, replace the value with the new bathroom area by assigning it to this subset.
-- Do the same to update the `"living room"` name, which is at index 4.
+- Ak chcete aktualizovať plochu kúpeľne, nájdite podmnožinu zodpovedajúcu ploche kúpeľne (je to posledná položka zoznamu!).
+- Potom priraďte tejto podmnožine novú hodnotu plochy kúpeľne.
+- Rovnakým spôsobom aktualizujte aj názov `"living room"`, ktorý sa nachádza na indexe 4.
 
 `@pre_exercise_code`
 ```{python}
@@ -595,21 +595,21 @@ areas[4] = "chill zone"
 
 `@sct`
 ```{python}
-bathroom_msg = 'You can use `areas[-1] = 10.50` to update the bathroom area.'
-chillzone_msg = 'You can use `areas[4] = "chill zone"` to update the living room name.'
+bathroom_msg = 'Môžete použiť `areas[-1] = 10.50` na aktualizáciu plochy kúpeľne.'
+chillzone_msg = 'Môžete použiť `areas[4] = "chill zone"` na aktualizáciu názvu obývačky.'
 Ex().check_correct(
-  check_object('areas').has_equal_value(incorrect_msg = 'Your changes to `areas` did not result in the correct list. Are you sure you used the correct subset operations? When in doubt, you can use a hint!'),
+  check_object('areas').has_equal_value(incorrect_msg = 'Vaše úpravy premennej `areas` nepriniesli správny zoznam. Ste si istí, že ste použili správne operácie výberu podmnožiny? Ak si nie ste istí, môžete použiť pomôcku (hint)!'),
   multi(
     has_equal_value(expr_code='areas[-1]', override=10.50, incorrect_msg = bathroom_msg),
     has_equal_value(expr_code='areas[4]', override='chill zone', incorrect_msg = chillzone_msg),
   )
 )
-success_msg('Sweet! As the code sample showed, you can also slice a list and replace it with another list to update multiple elements in a single command.')
+success_msg('Výborne! Ako ukázala ukážka kódu, zoznam môžete aj rozdeliť na časti (slice) a nahradiť ho iným zoznamom, aby ste jedným príkazom aktualizovali viacero prvkov.')
 ```
 
 ---
 
-## Extend a list
+## Rozšírenie zoznamu
 
 ```yaml
 type: NormalExercise
@@ -620,22 +620,22 @@ skills:
   - 2
 ```
 
-If you can change elements in a list, you sure want to be able to add elements to it, right? You can use the `+` operator:
+Keď už viete meniť prvky v zozname, určite budete chcieť vedieť aj pridávať prvky doň, však? Na to môžete použiť operátor `+`:
 
 ```
 x = ["a", "b", "c", "d"]
 y = x + ["e", "f"]
 ```
 
-You just won the lottery, awesome! You decide to build a poolhouse and a garage. Can you add the information to the `areas` list?
+Vyhrali ste v lotérii, skvelé! Rozhodnete sa postaviť bazénový domček a garáž. Dokážete pridať tieto informácie do zoznamu `areas`?
 
 `@instructions`
-- Use the `+` operator to paste the list `["poolhouse", 24.5]` to the end of the `areas` list. Store the resulting list as `areas_1`.
-- Further extend `areas_1` by adding data on your garage. Add the string `"garage"` and float `15.45`. Name the resulting list `areas_2`.
+- Pomocou operátora `+` pripojte zoznam `["poolhouse", 24.5]` na koniec zoznamu `areas`. Výsledný zoznam uložte ako `areas_1`.
+- Zoznam `areas_1` ešte rozšírte o údaje o svojej garáži. Pridajte reťazec `"garage"` a desatinné číslo `15.45`. Výsledný zoznam pomenujte `areas_2`.
 
 `@hint`
-- Follow the code sample in the assignment. `x` is `areas` here, and `["e", "f"]` is `["poolhouse", 24.5]`.
-- To add more elements to `areas_1`, use `areas_1 + ["element", 123]`.
+- Postupujte podľa ukážky kódu v zadaní. `x` je tu `areas` a `["e", "f"]` zodpovedá `["poolhouse", 24.5]`.
+- Ak chcete pridať ďalšie prvky do `areas_1`, použite `areas_1 + ["element", 123]`.
 
 `@pre_exercise_code`
 ```{python}
@@ -670,16 +670,16 @@ areas_2 = areas_1 + ["garage", 15.45]
 
 `@sct`
 ```{python}
-msg = "Don't remove or edit the predefined `areas` list."
+msg = "Nemažte ani needitujte preddefinovaný zoznam `areas`."
 Ex().check_object("areas", missing_msg = msg).has_equal_value(incorrect_msg = msg)
-Ex().check_object("areas_1").has_equal_value(incorrect_msg = "Use `areas + [\"poolhouse\", 24.5]` to create `areas_1`. Watch out for typos!")
-Ex().check_object("areas_2").has_equal_value(incorrect_msg = "Use `areas_1 + [\"garage\", 15.45]` to create `areas_2`. Watch out for typos!")
-success_msg("Cool! The list is shaping up nicely!")
+Ex().check_object("areas_1").has_equal_value(incorrect_msg = "Použite `areas + [\"poolhouse\", 24.5]` na vytvorenie `areas_1`. Dajte si pozor na preklepy!")
+Ex().check_object("areas_2").has_equal_value(incorrect_msg = "Použite `areas_1 + [\"garage\", 15.45]` na vytvorenie `areas_2`. Dajte si pozor na preklepy!")
+success_msg("Skvelé! Zoznam sa pekne formuje!")
 ```
 
 ---
 
-## Delete list elements
+## odstránenie prvkov zoznamu
 
 ```yaml
 type: NormalExercise
@@ -687,23 +687,23 @@ key: 85f792356e
 xp: 100
 ```
 
-Finally, you can also remove elements from your list. You can do this with the `del` statement:
+prvky zo zoznamu môžete nakoniec aj odstrániť. môžete na to použiť príkaz `del`:
 
 ```
 x = ["a", "b", "c", "d"]
 del x[1]
 ```
 
-Pay attention here: as soon as you remove an element from a list, the indexes of the elements that come after the deleted element all change!
+pozor: hneď ako odstránite prvok zo zoznamu, zmenia sa indexy všetkých prvkov, ktoré po ňom nasledujú!
 
-Unfortunately, the amount you won with the lottery is not that big after all and it looks like the poolhouse isn't going to happen. You'll need to remove it from the list. You decide to remove the corresponding string and float from the `areas` list.
+suma, ktorú ste vyhrali v lotérii, bohužiaľ nie je taká vysoká, ako ste dúfali, a bazénový domček sa teda nekoná. budete ho musieť zo zoznamu odstrániť. rozhodnete sa odstrániť zodpovedajúci reťazec a desatinné číslo zo zoznamu `areas`.
 
 `@instructions`
-- Delete the string and float for the `"poolhouse"` from your `areas` list.
-- Print the updated `areas` list.
+- odstráňte reťazec a desatinné číslo pre `"poolhouse"` zo svojho zoznamu `areas`.
+- vypíšte aktualizovaný zoznam `areas`.
 
 `@hint`
-- You'll need to use `del` twice to delete two elements. Be careful about changing indexes though!
+- na vymazanie dvoch prvkov budete musieť dvakrát použiť `del`. dajte si však pozor na zmenu indexov!
 
 `@pre_exercise_code`
 ```{python}
@@ -764,13 +764,13 @@ Ex().check_or(
   )
 )
 
-Ex().has_printout(0, not_printed_msg="Have you printed out `areas` after removing the poolhouse string and float?")
-success_msg("Correct! You'll learn about easier ways to remove specific elements from Python lists later on.")
+Ex().has_printout(0, not_printed_msg="Vytlačili ste `areas` po odstránení reťazca poolhouse a desatinného čísla?")
+success_msg("Správne! Neskôr sa naučíte jednoduchšie spôsoby, ako odstrániť konkrétne prvky zo zoznamu v jazyku Python.")
 ```
 
 ---
 
-## Inner workings of lists
+## Vnútorné fungovanie zoznamov
 
 ```yaml
 type: NormalExercise
@@ -781,17 +781,17 @@ skills:
   - 2
 ```
 
-Some code has been provided for you in this exercise: a list with the name `areas` and a copy named `areas_copy`.
+V tomto cvičení je pre vás pripravený kód: zoznam s názvom `areas` a jeho kópia s názvom `areas_copy`.
 
-Currently, the first element in the `areas_copy` list is changed and the `areas` list is printed out. If you hit the run code button you'll see that, although you've changed `areas_copy`, the change also takes effect in the `areas` list. That's because `areas` and `areas_copy` point to the same list.
+v aktuálnom kóde sa zmení prvý prvok zoznamu `areas_copy` a následne sa vypíše zoznam `areas`. ak spustíte kód, uvidíte, že hoci ste zmenili `areas_copy`, zmena sa prejaví aj v zozname `areas`. je to preto, že `areas` a `areas_copy` odkazujú na ten istý zoznam.
 
-If you want to prevent changes in `areas_copy` from also taking effect in `areas`, you'll have to do a more explicit copy of the `areas` list with `list()` or by using `[:]`.
+ak chcete zabrániť tomu, aby sa zmeny v `areas_copy` prejavili aj v `areas`, musíte vytvoriť explicitnú kópiu zoznamu `areas` pomocou `list()` alebo pomocou `[:]`.
 
 `@instructions`
-- Change the second command, that creates the variable `areas_copy`, such that `areas_copy` is an explicit copy of `areas`. After your edit, changes made to `areas_copy` shouldn't affect `areas`. Submit the answer to check this.
+- upravte druhý príkaz, ktorý vytvára premennú `areas_copy`, tak, aby `areas_copy` bola explicitná kópia `areas`. po úprave by zmeny vykonané v `areas_copy` nemali ovplyvniť `areas`. overte to odoslaním odpovede.
 
 `@hint`
-- Change the `areas_copy = areas` call. Instead of assigning `areas`, you can assign `list(areas)` or `areas[:]`.
+- upravte príkaz `areas_copy = areas`. namiesto priradenia `areas` môžete priradiť `list(areas)` alebo `areas[:]`.
 
 `@pre_exercise_code`
 ```{python}
@@ -831,16 +831,16 @@ print(areas)
 `@sct`
 ```{python}
 Ex().check_correct(
-  check_object("areas_copy").has_equal_value(incorrect_msg = "It seems that `areas_copy` has not been updated correctly."),
-  check_function("list", missing_msg = "Make sure to use `list(areas)` to create an `areas_copy`.")
+  check_object("areas_copy").has_equal_value(incorrect_msg = "Zdá sa, že `areas_copy` nebol správne aktualizovaný."),
+  check_function("list", missing_msg = "Uistite sa, že na vytvorenie `areas_copy` používate `list(areas)`.")
 )
 
-mmsg = "Don't remove the predefined `areas` list."
-imsg = "Be sure to edit ONLY the copy, not the original `areas` list. Have another look at the exercise description if you're unsure how to create a copy."
+mmsg = "Neodstraňujte preddefinovaný zoznam `areas`."
+imsg = "Uistite sa, že upravujete IBA kópiu, nie pôvodný zoznam `areas`. Ak si nie ste istí, ako vytvoriť kópiu, pozrite sa znova na zadanie cvičenia."
 Ex().check_correct(
   check_object("areas", missing_msg = mmsg).has_equal_value(incorrect_msg = imsg),
-  check_function("list", missing_msg = "Make sure to use `list(areas)` to create an `areas_copy`.")
+  check_function("list", missing_msg = "Uistite sa, že na vytvorenie `areas_copy` používate `list(areas)`.")
 )
 
-success_msg("Nice! The difference between explicit and reference-based copies is subtle, but can be really important. Try to keep in mind how a list is stored in the computer's memory.")
+success_msg("Výborne! Rozdiel medzi explicitnými kópiami a kópiami založenými na referenciách je jemný, no môže byť naozaj dôležitý. Snažte sa mať na pamäti, ako je zoznam uložený v pamäti počítača.")
 ```

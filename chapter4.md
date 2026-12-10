@@ -1,19 +1,19 @@
 ---
-title_meta: Chapter 4
+title_meta: 4. kapitola
 title: NumPy
 description: >-
-  NumPy is a fundamental Python package to efficiently practice data science.
-  Learn to work with powerful tools in the NumPy array, and get started with
-  data exploration.
+  NumPy je kľúčový balík Pythonu na efektívnu prácu v dátovej vede. Naučíte sa
+  pracovať s výkonnými nástrojmi poľa NumPy a urobíte prvé kroky v prieskume
+  dát.
 attachments:
   slides_link: 'https://projector-video-pdf-converter.datacamp.com/735/chapter4.pdf'
 lessons:
   - nb_of_exercises: 5
-    title: Numpy
+    title: NumPy
   - nb_of_exercises: 5
-    title: 2D Numpy Arrays
+    title: 2D polia NumPy
   - nb_of_exercises: 3
-    title: 'Numpy: Basic Statistics'
+    title: 'NumPy: základná štatistika'
 ---
 
 ## NumPy
@@ -29,7 +29,7 @@ a0487c26210f6b71ea98f917734cea3a
 
 ---
 
-## Your First NumPy Array
+## Vaše prvé pole NumPy
 
 ```yaml
 type: NormalExercise
@@ -40,19 +40,19 @@ skills:
   - 2
 ```
 
-You're now going to dive into the world of baseball. Along the way, you'll get comfortable with the basics of `numpy`, a powerful package to do data science.
+teraz sa pustíte do sveta baseballu. popri tom sa oboznámite so základmi `numpy`, mocného balíka na prácu s dátovou vedou.
 
-A list `baseball` has already been defined in the Python script, representing the height of some baseball players in centimeters. Can you add some code to create a `numpy` array from it?
+v pythonovom skripte je už vytvorený zoznam `baseball`, ktorý predstavuje výšku niekoľkých baseballových hráčov v centimetroch. dokážete z neho pomocou pár riadkov kódu vytvoriť pole `numpy`?
 
 `@instructions`
-- Import the `numpy` package as `np`, so that you can refer to `numpy` with `np`.
-- Use `np.array()` to create a `numpy` array from `baseball`. Name this array `np_baseball`.
-- Print out the type of `np_baseball` to check that you got it right.
+- importujte balík `numpy` ako `np`, aby ste sa naň mohli odvolávať pomocou `np`.
+- pomocou `np.array()` vytvorte z `baseball` pole numpy. pomenujte ho `np_baseball`.
+- vypíšte typ `np_baseball`, aby ste si overili, že ste to urobili správne.
 
 `@hint`
-- `import numpy as np` will do the trick. Now, you have to use `np.fun_name()` whenever you want to use a `numpy` function.
-- `np.array()` should take on input `baseball`. Assign the result of the function call to `np_baseball`.
-- To print out the type of a variable `x`, simply type `print(type(x))`.
+- Pomôže vám `import numpy as np`. Potom stačí vždy, keď chcete použiť funkciu z `numpy`, napísať `np.fun_name()`.
+- Funkcia `np.array()` by mala na vstupe dostať `baseball`. Výsledok volania funkcie priraďte do `np_baseball`.
+- Ak chcete vypísať typ premennej `x`, jednoducho napíšte `print(type(x))`.
 
 `@pre_exercise_code`
 ```{python}
@@ -89,7 +89,7 @@ print(type(np_baseball))
 
 `@sct`
 ```{python}
-predef_msg = "You don't have to change or remove the predefined variables."
+predef_msg = "Preddefinované premenné nemusíte meniť ani odstraňovať."
 Ex().has_import("numpy")
 Ex().check_correct(
   check_object("np_baseball"),
@@ -100,12 +100,12 @@ Ex().check_correct(
 )
 
 Ex().has_printout(0)
-success_msg("Great job!")
+success_msg("Výborne!")
 ```
 
 ---
 
-## Baseball players' height
+## Výška hráčov bejzbalu
 
 ```yaml
 type: NormalExercise
@@ -116,21 +116,21 @@ skills:
   - 2
 ```
 
-You are a huge baseball fan. You decide to call the MLB (Major League Baseball) and ask around for some more statistics on the height of the main players. They pass along data on more than a thousand players, which is stored as a regular Python list: `height_in`. The height is expressed in inches. Can you make a `numpy` array out of it and convert the units to meters?
+Ste veľký fanúšik bejzbalu. Rozhodnete sa zavolať do MLB (Major League Baseball) a vypýtať si ďalšie štatistiky o výške hlavných hráčov. Pošlú vám údaje o viac než tisíc hráčoch, uložené v bežnom pythonovskom zozname: `height_in`. Výška je vyjadrená v palcoch. Dokážete z neho vytvoriť pole `numpy` a previesť jednotky na metre?
 
-`height_in` is already available and the `numpy` package is loaded, so you can start straight away (Source: stat.ucla.edu).
+`height_in` už máte k dispozícii a balík `numpy` je načítaný, takže môžete začať rovno (zdroj: stat.ucla.edu).
 
 `@instructions`
-- Create a `numpy` array from `height_in`. Name this new array `np_height_in`.
-- Print `np_height_in`.
-- Multiply `np_height_in` with `0.0254` to convert all height measurements from inches to meters. Store the new values in a new array, `np_height_m`.
-- Print out `np_height_m` and check if the output makes sense.
+- Vytvorte pole `numpy` z `height_in`. Toto nové pole pomenujte `np_height_in`.
+- Vypíšte `np_height_in`.
+- Vynásobte `np_height_in` číslom `0,0254`, čím prevediete všetky namerané výšky z palcov na metre. Nové hodnoty uložte do nového poľa `np_height_m`.
+- Vypíšte `np_height_m` a skontrolujte, či výstup dáva zmysel.
 
 `@hint`
-- Use `np.array()` and pass it `height`. Store the result in `np_height_in`.
-- To print out a variable `x`, type `print(x)` in the Python script.
-- Perform calculations as if `np_height_in` is a single number: `np_height_in * conversion_factor` is part of the answer.
-- To print out a variable `x`, type `print(x)` in the Python script.
+- Použite `np.array()` a odovzdajte mu `height`. Výsledok uložte do `np_height_in`.
+- Ak chcete vypísať premennú `x`, do python skriptu napíšte `print(x)`.
+- Počítajte s `np_height_in` tak, ako keby išlo o jedno číslo: `np_height_in * conversion_factor` je súčasťou odpovede.
+- Ak chcete vypísať premennú `x`, do python skriptu napíšte `print(x)`.
 
 `@pre_exercise_code`
 ```{python}
@@ -190,15 +190,15 @@ Ex().check_correct(
 
 Ex().check_correct(
   has_printout(1),
-  check_object("np_height_m").has_equal_value(incorrect_msg = "Use `np_height_in * 0.0254` to calculate `np_height_m`.")
+  check_object("np_height_m").has_equal_value(incorrect_msg = "Použite `np_height_in * 0.0254` na výpočet `np_height_m`.")
 )
 
-success_msg("Nice! In the blink of an eye, `numpy` performs multiplications on more than 1000 height measurements.")
+success_msg("Výborne! V okamihu `numpy` vykoná násobenie na viac ako 1000 meraniach výšky.")
 ```
 
 ---
 
-## NumPy Side Effects
+## zvláštnosti numpy
 
 ```yaml
 type: MultipleChoiceExercise
@@ -209,19 +209,19 @@ skills:
   - 2
 ```
 
-`numpy` is great for doing vector arithmetic. If you compare its functionality with regular Python lists, however, some things are different.
+`numpy` je skvelý na vektorovú aritmetiku. ak však jeho fungovanie porovnáte s bežnými python listami, niektoré veci sa líšia.
 
-First, `numpy` arrays cannot contain elements with different types. If you mix types, like booleans and integers, `numpy` automatically converts them to a common type. Booleans like `True` and `False` are treated as `1` and `0` when combined with numbers, so the array ends up as integers.
+po prvé, polia `numpy` nemôžu obsahovať prvky rôznych typov. ak skombinujete rôzne typy, napríklad booleovské hodnoty a celé čísla, `numpy` ich automaticky prevedie na spoločný typ. booleovské hodnoty `True` a `False` sa pri kombinácii s číslami považujú za `1` a `0`, takže výsledné pole bude obsahovať celé čísla.
 
-Second, the typical arithmetic operators, such as `+`, `-`, `*` and `/` have a different meaning for regular Python lists and `numpy` arrays.
+po druhé, bežné aritmetické operátory, ako `+`, `-`, `*` a `/`, majú pre obyčajné python listy a polia `numpy` odlišný význam.
 
-Select the code that results in the following output:
+vyberte kód, ktorý vedie k nasledujúcemu výstupu:
 
 ```
 np.array([True, 1, 2]) + np.array([3, 4, False])
 ```
 
-The `numpy` package is already imported as `np`. You can run each option in the IPython Shell to see the output. 
+balík `numpy` je už importovaný ako `np`. každú možnosť si môžete vyskúšať spustiť v IPython Shell a pozrieť si výstup.
 
 `@possible_answers`
 - `np.array([True, 1, 2, 3, 4, False])`
@@ -230,7 +230,7 @@ The `numpy` package is already imported as `np`. You can run each option in the 
 - `np.array([0, 1, 2, 3, 4, 5])`
 
 `@hint`
-- Copy the different code chunks and paste them in the IPython Shell. Hit **enter** to run the code and see which output matches the one generated by `np.array([True, 1, 2]) + np.array([3, 4, False])`.
+- skopírujte jednotlivé časti kódu a vložte ich do IPython Shell. stlačením klávesu **enter** kód spustite a zistite, ktorý výstup zodpovedá tomu, ktorý vygeneruje `np.array([True, 1, 2]) + np.array([3, 4, False])`.
 
 `@pre_exercise_code`
 ```{python}
@@ -239,14 +239,14 @@ import numpy as np
 
 `@sct`
 ```{python}
-msg1 = msg3 = msg4 = "Incorrect. Try out the different code chunks and see which one matches the target code chunk."
-msg2 = "Great job! `True` is converted to 1, `False` is converted to 0."
+msg1 = msg3 = msg4 = "Nesprávne. Vyskúšajte si rôzne úseky kódu a zistite, ktorý zodpovedá cieľovému úseku kódu."
+msg2 = "Výborne! `True` sa konvertuje na 1, `False` sa konvertuje na 0."
 Ex().has_chosen(2, [msg1, msg2, msg3, msg4])
 ```
 
 ---
 
-## Subsetting NumPy Arrays
+## Výber podmnožín z polí NumPy
 
 ```yaml
 type: NormalExercise
@@ -257,17 +257,17 @@ skills:
   - 2
 ```
 
-Subsetting (using the square bracket notation on lists or arrays) works exactly the same with both lists and arrays.
+Výber podmnožín (pomocou zápisu s hranatými zátvorkami na zoznamoch alebo poliach) funguje úplne rovnako pri zoznamoch aj poliach.
 
-This exercise already has two lists, `height_in` and `weight_lb`, loaded in the background for you. These contain the height and weight of the MLB players as regular lists. It also has two `numpy` array lists, `np_weight_lb` and `np_height_in` prepared for you.
+V tomto cvičení sú pre vás na pozadí už pripravené dva zoznamy, `height_in` a `weight_lb`. Obsahujú výšku a hmotnosť hráčov MLB ako bežné zoznamy. Okrem toho sú pripravené aj dve polia `numpy`, `np_weight_lb` a `np_height_in`.
 
 `@instructions`
-- Subset `np_weight_lb` by printing out the element at index 50.
-- Print out a sub-array of `np_height_in` that contains the elements at index 100 up to **and including** index 110.
+- Vyberte podmnožinu z `np_weight_lb` vypísaním prvku na indexe 50.
+- Vypíšte podpole z `np_height_in`, ktoré obsahuje prvky od indexu 100 až po index 110 **vrátane**.
 
 `@hint`
-- Make sure to wrap a `print()` call around your subsetting operations.
-- Use `[100:111]` to get the elements from index 100 up to and including index 110.
+- Nezabudnite výsledky podmnožín obaliť volaním funkcie `print()`.
+- Pomocou `[100:111]` získate prvky od indexu 100 až po index 110 vrátane.
 
 `@pre_exercise_code`
 ```{python}
@@ -308,7 +308,7 @@ print(np_height_in[100:111])
 `@sct`
 ```{python}
 Ex().has_import("numpy", same_as=False)
-msg = "You don't have to change or remove the predefined variables."
+msg = "Nemusíte meniť ani odstraňovať preddefinované premenné."
 Ex().multi(
     check_object("np_height_in", missing_msg=msg).has_equal_value(incorrect_msg = msg),
     check_object("np_weight_lb", missing_msg=msg).has_equal_value(incorrect_msg = msg)
@@ -317,12 +317,12 @@ Ex().multi(
 Ex().has_printout(0)
 Ex().has_printout(1)
 
-success_msg("Nice! Time to learn something new: 2D NumPy arrays!")
+success_msg("Výborne! Je čas naučiť sa niečo nové: 2D polia NumPy!")
 ```
 
 ---
 
-## 2D NumPy Arrays
+## 2D polia NumPy
 
 ```yaml
 type: VideoExercise
@@ -335,7 +335,7 @@ ae3238dcc7feb9adecfee0c395fc8dc8
 
 ---
 
-## Your First 2D NumPy Array
+## vaše prvé 2D pole NumPy
 
 ```yaml
 type: NormalExercise
@@ -346,19 +346,19 @@ skills:
   - 2
 ```
 
-Before working on the actual MLB data, let's try to create a 2D `numpy` array from a small list of lists.
+skôr než začnete pracovať so skutočnými dátami MLB, skúste vytvoriť 2D pole `numpy` z malého zoznamu zoznamov.
 
-In this exercise, `baseball` is a list of lists. The main list contains 4 elements. Each of these elements is a list containing the height and the weight of 4 baseball players, in this order. `baseball` is already coded for you in the script.
+v tomto cvičení je `baseball` zoznam zoznamov. hlavný zoznam obsahuje 4 prvky. každý z nich je zoznam obsahujúci výšku a hmotnosť 4 hráčov baseballu, v tomto poradí. premenná `baseball` je už pripravená v skripte.
 
 `@instructions`
-- Use `np.array()` to create a 2D `numpy` array from `baseball`. Name it `np_baseball`.
-- Print out the type of `np_baseball`.
-- Print out the `shape` attribute of `np_baseball`. Use `np_baseball.shape`.
+- pomocou `np.array()` vytvorte 2D pole `numpy` z `baseball`. nazvite ho `np_baseball`.
+- vypíšte typ `np_baseball`.
+- vypíšte atribút `shape` pre `np_baseball`. použite `np_baseball.shape`.
 
 `@hint`
-- `baseball` is already coded for you in the script. Call `np.array()` on it and store the resulting 2D `numpy` array in `np_baseball`.
-- Use `print()` in combination with `type()` for the second instruction.
-- `np_baseball.shape` will give you the dimensions of the `np_baseball`. Make sure to wrap a `print()` call around it.
+- premenná `baseball` je už pripravená v skripte. Zavolajte na ňu `np.array()` a výsledné 2D pole `numpy` uložte do `np_baseball`.
+- v druhej inštrukcii použite `print()` v kombinácii s `type()`.
+- `np_baseball.shape` vám dá rozmery `np_baseball`. Nezabudnite ho obaliť volaním `print()`.
 
 `@pre_exercise_code`
 ```{python}
@@ -405,7 +405,7 @@ print(np_baseball.shape)
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Nemusíte meniť ani odstraňovať preddefinované premenné."
 Ex().check_object("baseball", missing_msg=msg).has_equal_value(incorrect_msg = msg)
 Ex().has_import("numpy", same_as = False)
 
@@ -420,12 +420,12 @@ Ex().check_correct(
     )
 )
 
-success_msg("Great! You're ready to convert the actual MLB data to a 2D `numpy` array now!")
+success_msg("Výborne! Teraz ste pripravení previesť skutočné dáta MLB do 2D `numpy` poľa!")
 ```
 
 ---
 
-## Baseball data in 2D form
+## Baseballové dáta v 2D forme
 
 ```yaml
 type: NormalExercise
@@ -436,19 +436,19 @@ skills:
   - 2
 ```
 
-You realize that it makes more sense to restructure all this information in a 2D `numpy` array.
+Uvedomíte si, že má väčší zmysel preusporiadať všetky tieto informácie do 2D poľa `numpy`.
 
-You have a Python list of lists. In this list of lists, each sublist represents the height and weight of a single baseball player. The name of this list is `baseball` and it has been loaded for you already (although you can't see it).
+Máte python-ovský zoznam zoznamov. V tomto zozname zoznamov predstavuje každý podzoznam výšku a hmotnosť jedného baseballového hráča. Tento zoznam sa volá `baseball` a je už pre vás načítaný (hoci ho nevidíte).
 
-Store the data as a 2D array to unlock `numpy`'s extra functionality.
+Uložte dáta ako 2D pole, aby ste odomkli ďalšie možnosti knižnice `numpy`.
 
 `@instructions`
-- Use `np.array()` to create a 2D `numpy` array from `baseball`. Name it `np_baseball`.
-- Print out the `shape` attribute of `np_baseball`.
+- Pomocou `np.array()` vytvorte z `baseball` 2D pole `numpy`. Nazvite ho `np_baseball`.
+- Vypíšte atribút `shape` pre `np_baseball`.
 
 `@hint`
-- `baseball` is already available in the Python environment. Call `np.array()` on it and store the resulting 2D `numpy` array in `np_baseball`.
-- `np_baseball.shape` will give the dimensions of the `np_baseball`. Make sure to wrap a `print()`call around it.
+- `baseball` je už dostupný v pracovnom prostredí Pythonu. Zavolajte naň `np.array()` a výsledné 2D pole `numpy` uložte do `np_baseball`.
+- `np_baseball.shape` vám poskytne rozmery `np_baseball`. Nezabudnite ho obaliť volaním `print()`.
 
 `@pre_exercise_code`
 ```{python}
@@ -491,12 +491,12 @@ Ex().check_correct(
     )
 )
 
-success_msg("Slick! Time to show off some killer features of multi-dimensional `numpy` arrays!")
+success_msg("Výborne! Je čas predviesť niektoré skvelé funkcie viacrozmerných polí `numpy`!")
 ```
 
 ---
 
-## Subsetting 2D NumPy Arrays
+## Výber podmnožín z 2D polí NumPy
 
 ```yaml
 type: NormalExercise
@@ -507,7 +507,7 @@ skills:
   - 2
 ```
 
-If your 2D `numpy` array has a regular structure, i.e. each row and column has a fixed number of values, complicated ways of subsetting become very easy. Have a look at the code below where the elements `"a"` and `"c"` are extracted from a list of lists.
+Ak má vaše 2D pole `numpy` pravidelnú štruktúru, teda každý riadok a stĺpec obsahuje rovnaký počet hodnôt, aj zložitejšie spôsoby výberu podmnožín sa stávajú veľmi jednoduchými. Pozrite sa na kód nižšie, kde sa zo zoznamu zoznamov vyberajú prvky `"a"` a `"c"`.
 
 ```
 # numpy
@@ -516,17 +516,17 @@ np_x = np.array(x)
 np_x[:, 0]
 ```
 
-The indexes before the comma refer to the rows, while those after the comma refer to the columns. The `:` is for slicing; in this example, it tells Python to include all rows.
+Indexy pred čiarkou označujú riadky, zatiaľ čo tie za čiarkou označujú stĺpce. Znak `:` slúži na výrez (slicing); v tomto príklade hovorí Pythonu, aby zahrnul všetky riadky.
 
 `@instructions`
-- Print out the 50th row of `np_baseball`.
-- Make a new variable, `np_weight_lb`, containing the entire second column of `np_baseball`.
-- Select the height (first column) of the 124th baseball player in `np_baseball` and print it out.
+- Vypíšte 50. riadok poľa `np_baseball`.
+- Vytvorte novú premennú `np_weight_lb`, ktorá bude obsahovať celý druhý stĺpec poľa `np_baseball`.
+- Vyberte výšku (prvý stĺpec) 124. hráča baseballu v poli `np_baseball` a vypíšte ju.
 
 `@hint`
-- You need row index 49 in the first instruction! More specifically, you'll want to use `[49, :]`.
-- To select the entire second column, you'll need `[:, 1]`.
-- For the last instruction, use `[123, 0]`; don't forget to wrap it all in a `print()` statement.
+- V prvom pokyne potrebujete riadok s indexom 49! Konkrétnejšie použijete `[49, :]`.
+- Ak chcete vybrať celý druhý stĺpec, použite `[:, 1]`.
+- V poslednom pokyne použite `[123, 0]`; nezabudnite to celé vložiť do príkazu `print()`.
 
 `@pre_exercise_code`
 ```{python}
@@ -569,7 +569,7 @@ print(np_baseball[123, 0])
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Preddefinované premenné nemusíte meniť ani odstraňovať."
 Ex().multi(
     has_import("numpy", same_as = False),
     check_object("np_baseball", missing_msg=msg).has_equal_value(incorrect_msg = msg)
@@ -577,16 +577,16 @@ Ex().multi(
 
 Ex().has_printout(0)
 
-Ex().check_object('np_weight_lb').has_equal_value(incorrect_msg = "You can use `np_baseball[:,1]` to define `np_weight_lb`. This will select the entire first column.")
+Ex().check_object('np_weight_lb').has_equal_value(incorrect_msg = "Na definovanie `np_weight_lb` môžete použiť `np_baseball[:,1]`. Tým sa vyberie celý prvý stĺpec.")
 
 Ex().has_printout(1)
 
-success_msg("This is going well!")
+success_msg("Ide vám to dobre!")
 ```
 
 ---
 
-## 2D Arithmetic
+## 2D polia a aritmetika
 
 ```yaml
 type: NormalExercise
@@ -597,19 +597,19 @@ skills:
   - 2
 ```
 
-2D `numpy` arrays can perform calculations element by element, like `numpy` arrays.
+2D polia `numpy` dokážu vykonávať výpočty prvok po prvku, rovnako ako polia `numpy`.
 
-`np_baseball` is coded for you; it's again a 2D `numpy` array with 3 columns representing height (in inches), weight (in pounds) and age (in years). `baseball` is available as a regular list of lists and `updated` is available as 2D numpy array.
+`np_baseball` je už pripravené za vás; opäť ide o 2D pole `numpy` s tromi stĺpcami, ktoré predstavujú výšku (v palcoch), hmotnosť (v librách) a vek (v rokoch). `baseball` je dostupné ako bežný list listov a `updated` je dostupné ako 2D pole numpy.
 
 `@instructions`
-- You managed to get hold of the changes in height, weight and age of all baseball players. It is available as a 2D `numpy` array, `updated`. Add `np_baseball` and `updated` and print out the result.
-- You want to convert the units of height and weight to metric (meters and kilograms, respectively). As a first step, create a `numpy` array with three values: `0.0254`, `0.453592` and `1`. Name this array `conversion`.
-- Multiply `np_baseball` with `conversion` and print out the result.
+- Podarilo sa vám získať zmeny výšky, hmotnosti a veku všetkých hráčov baseballu. Sú dostupné ako 2D pole `numpy` s názvom `updated`. Sčítajte `np_baseball` a `updated` a výsledok vypíšte.
+- Chcete previesť jednotky výšky a hmotnosti na metrické (metre a kilogramy). Najprv vytvorte pole `numpy` s tromi hodnotami: `0.0254`, `0.453592` a `1`. Toto pole pomenujte `conversion`.
+- Vynásobte `np_baseball` poľom `conversion` a výsledok vypíšte.
 
 `@hint`
-- `np_baseball + updated` will do an element-wise summation of the two `numpy` arrays.
-- Create a `numpy` array with `np.array()`; the input is a regular Python list with three elements.
-- `np_baseball * conversion` will work, without extra work. Try out it! Make sure to wrap it in a `print()` call.
+- `np_baseball + updated` vykoná prvkové (element-wise) sčítanie oboch polí `numpy`.
+- Pole `numpy` vytvorte pomocou `np.array()`; vstupom je bežný python list s tromi prvkami.
+- `np_baseball * conversion` bude fungovať bez ďalšej úpravy. Vyskúšajte to! Nezabudnite to zabaliť do volania `print()`.
 
 `@pre_exercise_code`
 ```{python}
@@ -657,7 +657,7 @@ print(np_baseball * conversion)
 ```{python}
 Ex().has_import("numpy")
 
-msg = "You don't have to change or remove the predefined variables."
+msg = "Preddefinované premenné nemusíte meniť ani odstraňovať."
 Ex().check_object("np_baseball", missing_msg=msg).has_equal_value(incorrect_msg = msg)
 
 Ex().has_printout(0)
@@ -670,12 +670,12 @@ Ex().check_correct(
     )    
 )
 
-success_msg("Great job! Notice how with very little code, you can change all values in your `numpy` data structure in a very specific way. This will be very useful in your future as a data scientist!")
+success_msg("Výborne! Všimnite si, že s veľmi malým množstvom kódu môžete zmeniť všetky hodnoty vo svojej dátovej štruktúre `numpy` veľmi špecifickým spôsobom. Toto sa vám v budúcnosti ako dátovému vedcovi určite zíde!")
 ```
 
 ---
 
-## NumPy: Basic Statistics
+## NumPy: základná štatistika
 
 ```yaml
 type: VideoExercise
@@ -688,7 +688,7 @@ xp: 50
 
 ---
 
-## Average versus median
+## Priemer verzus medián
 
 ```yaml
 type: NormalExercise
@@ -699,19 +699,19 @@ skills:
   - 2
 ```
 
-You now know how to use `numpy` functions to get a better feeling for your data. 
+Teraz už viete, ako pomocou funkcií `numpy` lepšie preskúmať svoje dáta. 
 
-The baseball data is available as a 2D `numpy` array with 3 columns (height, weight, age) and 1015 rows. The name of this `numpy` array is `np_baseball`. After restructuring the data, however, you notice that some height values are abnormally high. Follow the instructions and discover which summary statistic is best suited if you're dealing with so-called _outliers_. `np_baseball` is available.
+Údaje o baseballe sú k dispozícii ako 2D pole `numpy` s 3 stĺpcami (výška, hmotnosť, vek) a 1015 riadkami. Toto pole `numpy` sa volá `np_baseball`. Po reštrukturalizácii dát si však všimnete, že niektoré hodnoty výšky sú nezvyčajne vysoké. Postupujte podľa pokynov a zistite, ktorá súhrnná štatistika je najvhodnejšia, ak pracujete s takzvanými _odľahlými hodnotami_. `np_baseball` je k dispozícii.
 
 `@instructions`
-- Create `numpy` array `np_height_in` that is equal to first column of `np_baseball`.
-- Print out the mean of `np_height_in`.
-- Print out the median of `np_height_in`.
+- Vytvorte pole `numpy` s názvom `np_height_in`, ktoré bude rovné prvému stĺpcu `np_baseball`.
+- Vypíšte priemer `np_height_in`.
+- Vypíšte medián `np_height_in`.
 
 `@hint`
-- Use 2D `numpy` subsetting: `[:,0]` is a part of the solution.
-- If `numpy` is imported as `np`, you can use `np.mean()` to get the mean of a NumPy array. Don't forget to throw in a `print()` call.
-- For the last instruction, use `np.median()`.
+- Použite 2D výber z poľa `numpy`: `[:,0]` je súčasťou riešenia.
+- Ak je `numpy` importovaný ako `np`, pomocou `np.mean()` získate priemer poľa NumPy. Nezabudnite pridať aj volanie `print()`.
+- V poslednom pokyne použite `np.median()`.
 
 `@pre_exercise_code`
 ```{python}
@@ -753,7 +753,7 @@ print(np.median(np_height_in))
 ```{python}
 Ex().has_import("numpy", same_as = False)
 
-Ex().check_object("np_height_in").has_equal_value(incorrect_msg = "You can use `np_baseball[:,0]` to select the first column from `np_baseball`"),
+Ex().check_object("np_height_in").has_equal_value(incorrect_msg = "Na výber prvého stĺpca z `np_baseball` môžete použiť `np_baseball[:,0]`"),
 
 Ex().check_correct(
     has_printout(0),
@@ -765,12 +765,12 @@ Ex().check_correct(
     check_function('numpy.median').has_equal_value()
 )
 
-success_msg("An average height of 1586 inches, that doesn't sound right, does it? However, the median does not seem affected by the outliers: 74 inches makes perfect sense. It's always a good idea to check both the median and the mean, to get an idea about the overall distribution of the entire dataset.")
+success_msg("Priemerná výška 1586 palcov, to neznie správne, však? Medián však nie je ovplyvnený odľahlými hodnotami: 74 palcov dáva dokonalý zmysel. Vždy je dobré skontrolovať medián aj priemer, aby ste získali predstavu o celkovom rozdelení celého datasetu.")
 ```
 
 ---
 
-## Explore the baseball data
+## Preskúmajte dáta o baseballe
 
 ```yaml
 type: NormalExercise
@@ -781,19 +781,19 @@ skills:
   - 2
 ```
 
-Because the mean and median are so far apart, you decide to complain to the MLB. They find the error and send the corrected data over to you. It's again available as a 2D NumPy array `np_baseball`, with three columns.
+keďže priemer a medián sú od seba tak vzdialené, rozhodnete sa podať sťažnosť MLB. Nájdu chybu a pošlú vám opravené dáta. Opäť sú dostupné ako 2D pole NumPy s názvom `np_baseball`, ktoré má tri stĺpce.
 
-The Python script in the editor already includes code to print out informative messages with the different summary statistics and `numpy` is already loaded as `np`. Can you finish the job? `np_baseball` is available.
+Python skript v editore už obsahuje kód, ktorý vypisuje informatívne správy s rôznymi súhrnnými štatistikami, a `numpy` je už načítaný ako `np`. Dokončíte túto úlohu? `np_baseball` je k dispozícii.
 
 `@instructions`
-- The code to print out the mean height is already included. Complete the code for the median height.
-- Use `np.std()` on the first column of `np_baseball` to calculate `stddev`. 
-- Do big players tend to be heavier? Use `np.corrcoef()` to store the correlation between the first and second column of `np_baseball` in `corr`.
+- Kód na vypísanie priemernej výšky je už hotový. Doplňte kód pre medián výšky.
+- Na výpočet `stddev` použite `np.std()` na prvom stĺpci `np_baseball`.
+- Majú väčší hráči tendenciu byť ťažší? Pomocou `np.corrcoef()` uložte koreláciu medzi prvým a druhým stĺpcom `np_baseball` do `corr`.
 
 `@hint`
-- Use `np.median()` to calculate the median. Make sure to select to correct column first!
-- Subset the same column when calculating the standard deviation with `np.std()`.
-- Use `np_baseball[:, 0]` and `np_baseball[:, 1]` to select the first and second columns; these are the inputs to `np.corrcoef()`.
+- Na výpočet mediánu použite `np.median()`. Najskôr nezabudnite vybrať správny stĺpec!
+- Pri výpočte smerodajnej odchýlky pomocou `np.std()` vyberte rovnaký stĺpec.
+- Na výber prvého a druhého stĺpca použite `np_baseball[:, 0]` a `np_baseball[:, 1]`; tieto hodnoty sú vstupom pre `np.corrcoef()`.
 
 `@pre_exercise_code`
 ```{python}
@@ -840,26 +840,26 @@ print("Correlation: " + str(corr))
 
 `@sct`
 ```{python}
-msg = "You shouldn't change or remove the predefined `avg` variable."
+msg = "Nemali by ste meniť alebo odstraňovať preddefinovanú premennú `avg`."
 Ex().check_object("avg", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
-missing = "Have you used `np.median()` to calculate the median?"
-incorrect = "To calculate `med`, pass the first column of `np_baseball` to `numpy.median()`. The example of `np.mean()` shows how it's done."
+missing = "Použili ste `np.median()` na výpočet mediánu?"
+incorrect = "Na výpočet `med` odovzdajte prvý stĺpec `np_baseball` funkcii `numpy.median()`. Príklad s `np.mean()` ukazuje, ako na to."
 Ex().check_correct(
   check_object("med").has_equal_value(),
   check_function("numpy.median", index=0, missing_msg=missing).check_args(0).has_equal_value(incorrect_msg=incorrect)
 )
 
-missing = "Have you used `np.std()` to calculate the standard deviation?"
-incorrect = "To calculate `stddev`, pass the first column of `np_baseball` to `numpy.std()`. The example of `np.mean()` shows how it's done."
+missing = "Použili ste `np.std()` na výpočet smerodajnej odchýlky?"
+incorrect = "Na výpočet `stddev` odovzdajte prvý stĺpec `np_baseball` funkcii `numpy.std()`. Príklad s `np.mean()` ukazuje, ako na to."
 Ex().check_correct(
   check_object("stddev").has_equal_value(),
   check_function("numpy.std", index=0, missing_msg=missing).check_args(0).has_equal_value(incorrect_msg=incorrect)
 )
 
-missing = "Have you used `np.corrcoef()` to calculate the correlation?"
-incorrect1 = "To calculate `corr`, the first argument to `np.corrcoef()` should be the first column of `np_baseball`, similar to how did it before."
-incorrect2 = "To calculate `corr`, the second argument to `np.corrcoef()` should be the second column of `np_baseball`. Instead of `[:,0]`, use `[:,1]` this time."
+missing = "Použili ste `np.corrcoef()` na výpočet korelácie?"
+incorrect1 = "Na výpočet `corr` by mal byť prvým argumentom funkcie `np.corrcoef()` prvý stĺpec `np_baseball`, podobne ako predtým."
+incorrect2 = "Na výpočet `corr` by mal byť druhým argumentom funkcie `np.corrcoef()` druhý stĺpec `np_baseball`. Namiesto `[:,0]` tentokrát použite `[:,1]`."
 Ex().check_correct(
   check_object("corr").has_equal_value(),
   check_function("numpy.corrcoef", index=0, missing_msg=missing).multi(
@@ -868,5 +868,5 @@ Ex().check_correct(
   )
 )
 
-success_msg("Great work! You've built a solid foundation - now it's time to use all of your new data science skills to solve more challenges and make an impact.")
+success_msg("Výborná práca! Vybudovali ste si pevné základy - teraz je čas využiť všetky svoje nové zručnosti v oblasti dátovej vedy na riešenie ďalších výziev a dosiahnutie reálneho vplyvu.")
 ```
