@@ -1,21 +1,22 @@
 ---
-title_meta: Chapter 2
-title: Python Lists
+title_meta: 2-bob
+title: Python ro'yxatlari
 description: >-
-  Learn to store, access, and manipulate data in lists: the first step toward
-  efficiently working with huge amounts of data.
+  Maʼlumotlarni ro'yxatlarda saqlash, ulardan foydalanish va ularni
+  o'zgartirishni o'rganing: bu katta hajmdagi maʼlumotlar bilan samarali ishlash
+  sari ilk qadamdir.
 attachments:
   slides_link: 'https://projector-video-pdf-converter.datacamp.com/735/chapter2.pdf'
 lessons:
   - nb_of_exercises: 4
-    title: Python Lists
+    title: Python ro'yxatlari
   - nb_of_exercises: 4
-    title: Subsetting Lists
+    title: Ro'yxatlardan qismlar ajratish
   - nb_of_exercises: 5
-    title: Manipulating Lists
+    title: Ro'yxatlarni o'zgartirish
 ---
 
-## Python Lists
+## Python roʻyxatlari
 
 ```yaml
 type: VideoExercise
@@ -28,7 +29,7 @@ a0530c4542f10988847b2dbb91f717c3
 
 ---
 
-## Create a list
+## Röyxat yaratiş
 
 ```yaml
 type: NormalExercise
@@ -39,7 +40,7 @@ skills:
   - 2
 ```
 
-A list is a **compound data type**; you can group values together, like this:
+Röyxat – **murakkab maʼlumot turi** bölib, qiymatlarni quyidagiça birga guruhlaş imkonini beradi:
 
 ```
 a = "is"
@@ -47,17 +48,17 @@ b = "nice"
 my_list = ["my", "list", a, b]
 ```
 
-After measuring the height of your family, you decide to collect some information on the house you're living in. The areas of the different parts of your house are stored in separate variables in the exercise.
+Oila aʼzolaringizning böyini ölçagandan söng, siz yağayotgan uyingiz haqida ham maʼlumot töplaşga qaror qildingiz. Maşqda uyingizdagi turli xonalarning maydonlari alohida özgaruvçilarda saqlangan.
 
 `@instructions`
-- Create a list, `areas`, that contains the area of the hallway (`hall`), kitchen (`kit`), living room (`liv`), bedroom (`bed`) and bathroom (`bath`), in this order. Use the predefined variables.
-- Print `areas` with the `print()` function.
+- `areas` nomli röyxat yarating. Unda dahliz (`hall`), oşxona (`kit`), mehmonxona (`liv`), yotoqxona (`bed`) va vanna xonasi (`bath`) maydonlari şu tartibda bölsin. Avvaldan belgilangan özgaruvçilardan foydalaning.
+- `print()` funksiyasi yordamida `areas` röyxatini çap eting.
 
 `@hint`
-- You can use the variables that have already been created to build the list: `areas = [hall, kit, ...]`.
-- Make sure to use square brackets `[]` rather than parentheses `()`.
-- You don't need to use quotation marks when storing variables within a list.
-- Type `print(areas)` to print out the list when submitting.
+- Röyxat tuziş uçun avval yaratilgan özgaruvçilardan foydalaning: `areas = [hall, kit, ...]`.
+- Oddiy qavslar `()` örniga kvadrat qavslar `[]` işlatilganiga işonç hosil qiling.
+- Özgaruvçilarni röyxatda saqlaşda qöştirnoq işlatiş şart emas.
+- Topşirişni yuborişda röyxatni çap etiş uçun `print(areas)` deb yozing.
 
 `@pre_exercise_code`
 ```{python}
@@ -96,11 +97,11 @@ print(areas)
 
 `@sct`
 ```{python}
-predef_msg = "Don't remove or edit the predefined variables!"
-areas_msg = "Define `areas` as the list containing all the area variables, in the correct order: `[hall, kit, liv, bed, bath]`. Watch out for typos. The list shouldn't contain anything else!"
+predef_msg = "Не тайинланган ўзгарувчиларни олиб ташламанг ёки таҳрирламанг!"
+areas_msg = "`areas` ни барча майдон ўзгарувчиларини тўғри тартибда ўз ичига олган рўйхат сифатида белгиланг: `[hall, kit, liv, bed, bath]`. Имло хатоларига эътибор беринг. Рўйхатда бошқа ҳеч нарса бўлмаслиги керак!"
 
 Ex().check_correct(
-    has_printout(0, not_printed_msg = "__JINJA__:Have you used `{{sol_call}}` to print out the `areas` list at the end of your script?"),
+    has_printout(0, not_printed_msg = "__JINJA__:Скриптингиз охирида `areas` рўйхатини чоп этиш учун `{{sol_call}}` дан фойдаландингизми?"),
     check_correct(
         check_object("areas").has_equal_value(incorrect_msg = areas_msg),
         multi(
@@ -113,12 +114,12 @@ Ex().check_correct(
     )
 )
 
-success_msg("Nice! A list is way better here, isn't it?")
+success_msg("Жуда яхши! Бу ерда рўйхатдан фойдаланиш анча маъқул, шундай эмасми?")
 ```
 
 ---
 
-## Create lists with different types
+## Turli tiplardan iborat röyxatlar yaratish
 
 ```yaml
 type: NormalExercise
@@ -129,19 +130,19 @@ skills:
   - 2
 ```
 
-Although it's not really common, a list can also contain a mix of Python types including strings, floats, and booleans.
+Bu unçalik keng tarqalgan bölmasa-da, röyxatda satrlar, haqiqiy sonlar va mantiqiy qiymatlar kabi turli Python tiplari birga bölişi mumkin.
 
-You're now going to add the room names to your list, so you can easily see both the room name and size together.
+Endi röyxatga xonalar nomini qöşasiz. Şunda har bir xonaning nomi va maydonini birgalikda körishingiz oson böladi.
 
-Some of the code has been provided for you to get you started. Pay attention here! `"bathroom"` is a string, while `bath` is a variable that represents the float `9.50` you specified earlier.
+Boşlaşingiz uçun kodning bir qismi berilgan. Eʼtibor bering! `"bathroom"` – satr, `bath` esa avval kiritgan `9.50` haqiqiy sonini ifodalovçi özgaruvçi.
 
 `@instructions`
-- Finish the code that creates the `areas` list. Build the list so that the list first contains the name of each room as a string and then its area. In other words, add the strings `"hallway"`, `"kitchen"` and `"bedroom"` at the appropriate locations.
-- Print `areas` again; is the printout more informative this time?
+- `areas` röyxatini yaratuvçi kodni tugating. Röyxatda har bir xonaning avval nomi satr sifatida, söng maydoni kelsin. Yaʼni tegışli joylarga `"hallway"`, `"kitchen"` va `"bedroom"` satrlarini qöşing.
+- `areas` röyxatini yana çap eting; bu safar natija köproq maʼlumot beryaptimi?
 
 `@hint`
-- The first four elements of the list `areas` are coded as `["hallway", hall, "kitchen", kit, ...`.
-- A string will need to be in quotation marks `""`.
+- `areas` röyxatining dastlabki tört elementi şöyle yoziladi: `["hallway", hall, "kitchen", kit, ...`.
+- Satr qöş tirnoq iҫida bölişi kerak: `""`.
 
 `@pre_exercise_code`
 ```{python}
@@ -181,22 +182,22 @@ print(areas)
 `@sct`
 ```{python}
 objs = ["hall", "kit", "liv", "bed", "bath"]
-predef_msg = "Don't remove or edit the predefined variables!"
-areas_msg = "You didn't assign the correct value to `areas`. Have another look at the instructions. Make sure to place the room name before the variable containing the area each time. The order matters here! Watch out for typos."
+predef_msg = "Oldindan belgilangan o‘zgaruvchilarni o‘chirmang yoki tahrirlamang!"
+areas_msg = "`areas` uchun to‘g‘ri qiymatni tayinlamadingiz. Ko‘rsatmalarni yana bir bor ko‘rib chiqing. Har safar xona nomini maydon qiymati saqlangan o‘zgaruvchidan oldin yozing. Bu yerda tartib muhim! Imlo xatolariga e’tibor bering."
 
 Ex().check_correct(
   check_object("areas").has_equal_value(incorrect_msg = areas_msg),
   multi([ check_object(obj, missing_msg = predef_msg).has_equal_value(incorrect_msg = predef_msg) for obj in objs])
 )
 
-Ex().has_printout(0, not_printed_msg = "__JINJA__:Have you used `{{sol_call}}` to print out the `areas` list at the end of your script?")
+Ex().has_printout(0, not_printed_msg = "__JINJA__:Skriptingiz oxirida `areas` ro‘yxatini chiqarish uchun `{{sol_call}}` dan foydalandingizmi?")
 
-success_msg("Nice! This list contains both strings and floats, but that's not a problem for Python!")
+success_msg("Ajoyib! Bu ro‘yxatda satrlar ham, haqiqiy sonlar ham bor, ammo Python uchun bu muammo emas!")
 ```
 
 ---
 
-## List of lists
+## Röyxatlar röyxati
 
 ```yaml
 type: NormalExercise
@@ -207,20 +208,20 @@ skills:
   - 2
 ```
 
-As a data scientist, you'll often be dealing with a lot of data, and it will make sense to group some of this data.
+Maʼlumotlar olimi sifatida siz köp maʼlumotlar bilan işlaysiz va ularning ayrimlarini guruhlaş foydali böladi.
 
-Instead of creating a list containing strings and floats, representing the names and areas of the rooms in your house, you can create a list of lists.
+Uyingizdagi xonalar nomlari va maydonlarini ifodalovçi satrlar va float qiymatlardan iborat röyxat örniga röyxatlar röyxatini yaratişingiz mumkin.
 
-Remember: `"hallway"` is a string, while `hall` is a variable that represents the float `11.25` you specified earlier.
+Eslab qoling: `"hallway"` – satr, `hall` esa siz avval belgilagan `11.25` float qiymatini ifodalovçi özgaruvçi.
 
 `@instructions`
-- Finish the list of lists so that it also contains the bedroom and bathroom data. Make sure you enter these in order!
-- Print out `house`; does this way of structuring your data make more sense?
+- Röyxatlar röyxatini yotoqxona va hammom maʼlumotlarini ham öz içiga oladigan qilib töldiring. Ularni tartib bilan kiriting!
+- `house` ni çop eting; maʼlumotlarni bunday tuzilmalaş sizga tuşunarlimi?
 
 `@hint`
-- Add _sublists_ to the `house` list by adding `["bedroom", bed]` and `["bathroom", bath]` inside the square brackets.
-- Remember to include a comma `,` after each sublist.
-- To print a variable `x`, write `print(x)` on a new line.
+- `house` röyxatiga _içki röyxatlar_ qöşiş uçun kvadrat qavslar içiga `["bedroom", bed]` va `["bathroom", bath]` ni qöşing.
+- Har bir içki röyxatdan söng vergul `,` qöyişni unutmang.
+- `x` özgaruvçisini çop etiş uçun yangi qatorga `print(x)` deb yozing.
 
 `@pre_exercise_code`
 ```{python}
@@ -267,8 +268,8 @@ print(house)
 
 `@sct`
 ```{python}
-predef_msg = "Don't remove or edit the predefined variables!"
-house_msg = "You didn't assign the correct value to `house`. Have another look at the instructions. Extend the list of lists so it incorporates a list for each pair of room name and room area. Mind the order and typos!"
+predef_msg = "Oldindan belgilangan o‘zgaruvchilarni o‘chirmang yoki tahrirlamang!"
+house_msg = "`house` ga to‘g‘ri qiymat tayinlamadingiz. Ko‘rsatmalarni yana bir ko‘rib chiqing. Ro‘yxatga xona nomi va xona maydonining har bir juftligi uchun bittadan ro‘yxat qo‘shing. Tartibga va imlo xatolariga e’tibor bering!"
 
 Ex().check_correct(
     check_object("house").has_equal_value(incorrect_msg = house_msg),
@@ -281,14 +282,14 @@ Ex().check_correct(
     )
 )
 
-Ex().has_printout(0, not_printed_msg = "__JINJA__:Have you used `{{sol_call}}` to print out the contents of `house`?")
+Ex().has_printout(0, not_printed_msg = "__JINJA__: `house` tarkibini chop etish uchun `{{sol_call}}` dan foydalandingizmi?")
 
-success_msg("Great! Get ready to learn about list subsetting!")
+success_msg("Ajoyib! Endi ro‘yxatning quyi to‘plamlarini o‘rganishga tayyorlaning!")
 ```
 
 ---
 
-## Subsetting Lists
+## Röyxat elementlarini ajratib oliş
 
 ```yaml
 type: VideoExercise
@@ -301,7 +302,7 @@ fc15ba5cb9485456df8589130b519ea3
 
 ---
 
-## Subset and conquer
+## Röyxat elementlarini tanlaş
 
 ```yaml
 type: NormalExercise
@@ -312,7 +313,7 @@ skills:
   - 2
 ```
 
-Subsetting Python lists is a piece of cake. Take the code sample below, which creates a list `x` and then selects "b" from it. Remember that this is the second element, so it has index 1. You can also use negative indexing.
+Python röyxatlaridan elementlarni tanlaş juda oson. Quyidagi kod namunasida `x` röyxati yaratiladi va undan "b" tanlanadi. Bu ikkinçi element ekani uçun uning indeksi 1 ekanini unutmang. Manfiy indekslardan ham foydalanlişingiz mumkin.
 
 ```
 x = ["a", "b", "c", "d"]
@@ -320,18 +321,18 @@ x[1]
 x[-3] # same result!
 ```
 
-Remember the `areas` list from before, containing both strings and floats? Its definition is already in the script. Can you add the correct code to do some Python subsetting?
+Satrlar va haqiqiy sonlardan iborat `areas` röyxati yodingizdami? U skriptda allaqaçon yaratilgan. Pythonʼda uning elementlarini tanlaş uçun kerakli kodni qöşa olasizmi?
 
 `@instructions`
-- Print out the second element from the `areas` list (it has the value `11.25`).
-- Subset and print out the last element of `areas`, being `9.50`. Using a negative index makes sense here!
-- Select the number representing the area of the living room (`20.0`) and print it out.
+- `areas` röyxatining ikkinçi elementini çiqarib bering (uning qiymati `11.25`).
+- `areas` röyxatining oxirgi elementi `9.50` ni tanlab, çiqarib bering. Bu yerda manfiy indeksdan foydalanğan maʼqul!
+- Mehmonxona maydonini bildiruvçi sonni (`20.0`) tanlab, çiqarib bering.
 
 `@hint`
-- Use `x[1]` to select the second element of a list `x`.
-- Use `x[-1]` to select the last element of a list `x`.
-- Make sure to wrap your subsetting operations in a `print()` call.
-- The number representing the area of the living room is the 6th element in the list, so you'll need `[5]` here. `area[4]` would show the string!
+- `x` röyxatining ikkinçi elementini tanlaş uçun `x[1]` dan foydalaning.
+- `x` röyxatining oxirgi elementini tanlaş uçun `x[-1]` dan foydalaning.
+- Elementlarni tanlaş amallarini `print()` çaqiruvi içiga oling.
+- Mehmonxona maydonini bildiruvçi son röyxatning 6-elementi, şuning uçun `[5]` kerak b öladi. `area[4]` esa satrni körsatadi!
 
 `@pre_exercise_code`
 ```{python}
@@ -370,17 +371,17 @@ print(areas[5])
 
 `@sct`
 ```{python}
-msg = "Don't remove or edit the predefined `areas` list."
+msg = "`areas` oldindan belgilangan roʻyxatini oʻchirmang yoki tahrirlamang."
 Ex().check_object("areas", missing_msg = msg).has_equal_value(incorrect_msg = msg)
-Ex().has_printout(0, not_printed_msg = "Have another look at your code to print out the second element in `areas`, which is at index `1`.")
-Ex().has_printout(1, not_printed_msg = "Have another look at your code to print out the last element in `areas`, which is at index `-1`.")
-Ex().has_printout(2, not_printed_msg = "Have another look at your code to print out the area of the living room. It's at index `5`.")
-success_msg("Good job!")
+Ex().has_printout(0, not_printed_msg = "`areas` roʻyxatining `1` indeksdagi ikkinchi elementini chiqarish uchun kodingizni yana bir bor tekshiring.")
+Ex().has_printout(1, not_printed_msg = "`areas` roʻyxatining `-1` indeksdagi oxirgi elementini chiqarish uchun kodingizni yana bir bor tekshiring.")
+Ex().has_printout(2, not_printed_msg = "Yashash xonasining maydonini chiqarish uchun kodingizni yana bir bor tekshiring. U `5` indeksida joylashgan.")
+success_msg("Barakalla!")
 ```
 
 ---
 
-## Slicing and dicing
+## Rüyxatni kesiş
 
 ```yaml
 type: NormalExercise
@@ -391,23 +392,23 @@ skills:
   - 2
 ```
 
-Selecting single values from a list is just one part of the story. It's also possible to _slice_ your list, which means selecting multiple elements from your list. Use the following syntax:
+Rüyxatdan alohida qiymatlarni tanlaş imkoniyatlarning faqat biridir. Rüyxatni _kesiş_, yaʼni undan bir neçta elementni tanlaş ham mumkin. Buning uçun quyidagi sintaksisdan foydalaning:
 
 ```
 my_list[start:end]
 ```
 
-The `start` index will be included, while the `end` index is _not_. However, it's also possible not to specify these indexes. If you don't specify the `start` index, Python figures out that you want to start your slice at the beginning of your list.
+Bunda `start` indeksidagi element kesmaga kiritiladi, `end` indeksidagi element esa _kiritilmaydi_. Bu indekslarni körsatmaslik ham mumkin. Agar `start` indeksini körsatmasangiz, Python kesmani rüyxat boşidan boşlaş kerakligini tuşunadi.
 
 `@instructions`
-- Use slicing to create a list, `downstairs`, that contains the first 6 elements of `areas`.
-- Create `upstairs`, as the last `4` elements of `areas`. This time, simplify the slicing by omitting the `end` index.
-- Print both `downstairs` and `upstairs` using `print()`.
+- Kesiş yordamida `areas` ning dastlabki 6 ta elementidan iborat `downstairs` rüyxatini yarating.
+- `areas` ning oxirgi `4` ta elementidan iborat `upstairs` rüyxatini yarating. Bu safar `end` indeksini körsatmay, kesişni soddalaştiring.
+- `print()` yordamida `downstairs` va `upstairs` ni çiqaring.
 
 `@hint`
-- Use the brackets `[0:6]` to get the first six elements of a list.
-- To get everything except the first 5 elements of a list, `l`, you would use `l[5:]`.
-- Add two `print()` calls to print out `downstairs` and `upstairs`.
+- Rüyxatning dastlabki oltita elementini oliş uçun `[0:6]` qavslaridan foydalaning.
+- `l` rüyxatining dastlabki 5 ta elementidan boşqa barçasini oliş uçun `l[5:]` dan foydalanasiz.
+- `downstairs` va `upstairs` ni çiqariş uçun `print()` ni ikki marta çaqiring.
 
 `@pre_exercise_code`
 ```{python}
@@ -448,22 +449,22 @@ print(upstairs)
 
 `@sct`
 ```{python}
-msg = "Don't remove or edit the predefined `areas` list."
+msg = "`areas` oldindan belgilangan ro‘yxatini o‘chirmang yoki tahrirlamang."
 Ex().check_object("areas", missing_msg = msg).has_equal_value(incorrect_msg = msg)
 
-patt = "`%s` is incorrect. Use `areas[%s]` and slicing to select the elements you want, or something equivalent."
+patt = "`%s` noto‘g‘ri. Kerakli elementlarni tanlash uchun `areas[%s]` va kesishdan yoki shunga o‘xshash usuldan foydalaning."
 Ex().check_object("downstairs").has_equal_value(incorrect_msg = patt % ('downstairs', '0:6'))
 Ex().check_object("upstairs").has_equal_value(incorrect_msg = patt % ("upstairs",":6"))
 
-Ex().has_printout(0, not_printed_msg="Have you printed out `downstairs` after calculating it?")
-Ex().has_printout(1, not_printed_msg="Have you printed out `upstairs` after calculating it?")
+Ex().has_printout(0, not_printed_msg="`downstairs`ni hisoblab bo‘lgach, chop etdingizmi?")
+Ex().has_printout(1, not_printed_msg="`upstairs`ni hisoblab bo‘lgach, chop etdingizmi?")
 
-success_msg("Great!")
+success_msg("Ajoyib!")
 ```
 
 ---
 
-## Subsetting lists of lists
+## Içma-iç röyxatlardan elementlarni ajratib oliş
 
 ```yaml
 type: NormalExercise
@@ -471,20 +472,20 @@ key: dbbbd306cf
 xp: 100
 ```
 
-A Python list can also contain other lists.
+Python röyxati boşqa röyxatlarni ham öz içiga olişi mumkin.
 
-To subset lists of lists, you can use the same technique as before: square brackets. This would look something like this for a list, `house`:
+Içma-iç röyxatlardan elementlarni ajratib oliş uçun avvalgi kabi kvadrat qavslardan foydalanishingiz mumkin. `house` röyxati uçun bu taxminan şunday körinadi:
 
 ```
 house[2][0]
 ```
 
 `@instructions`
-- Subset the `house` list to get the float `9.5`.
+- `house` röyxatidan `9.5` haqiqiy sonini ajratib oling.
 
 `@hint`
-- Break this down step by step. First you want to get to the last element of the list, `["bathroom", 9.50]`. Recall the index of the last element is `-1`.
-- Next you want to get the second element of `["bathroom", 9.50]`, which is at index `1`.
+- Buni bosqıçma-bosqıç bajaring. Avval röyxatning oxirgi elementi `["bathroom", 9.50]` ni oling. Oxirgi elementning indeksi `-1` ekanini eslang.
+- Söng `["bathroom", 9.50]` röyxatining ikkinçi elementini oling. Uning indeksi `1`.
 
 `@pre_exercise_code`
 ```{python}
@@ -522,12 +523,12 @@ Ex().check_or(
   has_code("house[4][1]", pattern=False)
 )
 
-success_msg("Correctomundo! The last piece of the list puzzle is manipulation.")
+success_msg("To‘ppa-to‘g‘ri! Ro‘yxat boshqotirmasining oxirgi qismi — manipulyatsiya.")
 ```
 
 ---
 
-## Manipulating Lists
+## Röyxatlar bilan işlaş
 
 ```yaml
 type: VideoExercise
@@ -540,7 +541,7 @@ xp: 50
 
 ---
 
-## Replace list elements
+## Röyxat elementlarini almaştiriş
 
 ```yaml
 type: NormalExercise
@@ -551,18 +552,18 @@ skills:
   - 2
 ```
 
-To replace list elements, you subset the list and assign new values to the subset. You can select single elements or you can change entire list slices at once.
+Röyxat elementlarini almaştiriş uçun ularni tanlab, yangi qiymatlarni oʼzlaştirasiz. Bitta elementni tanlaşingiz yoki röyxatning butun bir qismini birdaniga özgartirişingiz mumkin.
 
-For this and the following exercises, you'll continue working on the `areas` list that contains the names and areas of different rooms in a house.
+Bu va keyingi maşqlarda uydagi turli xonalarning nomlari va maydonlarini saqlovçi `areas` röyxati bilan işlaşni davom ettirasiz.
 
 `@instructions`
-- Update the area of the bathroom to be `10.50` square meters instead of `9.50` using negative indexing.
-- Make the `areas` list more trendy! Change `"living room"` to `"chill zone"`. Don't use negative indexing this time.
+- Manfiy indekslaş yordamida hammom maydonini `9.50` kvadrat metrdan `10.50` kvadrat metrga özgartiring.
+- `areas` röyxatini zamonaviyroq qiling! `"living room"` nomini `"chill zone"` ga özgartiring. Bu safar manfiy indekslaşdan foydalanmang.
 
 `@hint`
-- To update the bathroom area, identify the subset of the bathroom area (it's the last item of the list!).
-- Then, replace the value with the new bathroom area by assigning it to this subset.
-- Do the same to update the `"living room"` name, which is at index 4.
+- Hammom maydonini yangilaş uçun röyxatdagi uning elementini aniqlang (u röyxatning oxirgi elementi!).
+- Söng bu elementga hammom maydonining yangi qiymatini oʼzlaştiring.
+- 4-indeksdagi `"living room"` nomini yangilaş uçun ham xuddi şunday qiling.
 
 `@pre_exercise_code`
 ```{python}
@@ -595,21 +596,21 @@ areas[4] = "chill zone"
 
 `@sct`
 ```{python}
-bathroom_msg = 'You can use `areas[-1] = 10.50` to update the bathroom area.'
-chillzone_msg = 'You can use `areas[4] = "chill zone"` to update the living room name.'
+bathroom_msg = '`areas[-1] = 10.50` yordamida hammom maydonini yangilashingiz mumkin.'
+chillzone_msg = '`areas[4] = "chill zone"` yordamida yashash xonasi nomini yangilashingiz mumkin.'
 Ex().check_correct(
-  check_object('areas').has_equal_value(incorrect_msg = 'Your changes to `areas` did not result in the correct list. Are you sure you used the correct subset operations? When in doubt, you can use a hint!'),
+  check_object('areas').has_equal_value(incorrect_msg = '`areas`ga kiritgan o‘zgarishlaringiz natijasida to‘g‘ri ro‘yxat hosil bo‘lmadi. To‘g‘ri indekslash amallaridan foydalanganingizga ishonchingiz komilmi? Ishonchingiz komil bo‘lmasa, maslahatdan foydalanishingiz mumkin!'),
   multi(
     has_equal_value(expr_code='areas[-1]', override=10.50, incorrect_msg = bathroom_msg),
     has_equal_value(expr_code='areas[4]', override='chill zone', incorrect_msg = chillzone_msg),
   )
 )
-success_msg('Sweet! As the code sample showed, you can also slice a list and replace it with another list to update multiple elements in a single command.')
+success_msg('Ajoyib! Kod namunasida ko‘rsatilganidek, ro‘yxatni kesib olib, uni boshqa ro‘yxat bilan almashtirish orqali bitta buyruqda bir nechta elementni ham yangilashingiz mumkin.')
 ```
 
 ---
 
-## Extend a list
+## Röyxatni kengaytiriş
 
 ```yaml
 type: NormalExercise
@@ -620,22 +621,22 @@ skills:
   - 2
 ```
 
-If you can change elements in a list, you sure want to be able to add elements to it, right? You can use the `+` operator:
+Röyxat elementlarini özgartira olsangiz, unga elementlar ham qöşmoqçi bölasiz, şundaymi? Buning uçun `+` operatoridan foydalaning:
 
 ```
 x = ["a", "b", "c", "d"]
 y = x + ["e", "f"]
 ```
 
-You just won the lottery, awesome! You decide to build a poolhouse and a garage. Can you add the information to the `areas` list?
+Siz lotereyada yutdingiz, ajoyib! Endi hovuz uyi va garaj qurişga qaror qildingiz. Bu maʼlumotlarni `areas` röyxatiga qöşa olasizmi?
 
 `@instructions`
-- Use the `+` operator to paste the list `["poolhouse", 24.5]` to the end of the `areas` list. Store the resulting list as `areas_1`.
-- Further extend `areas_1` by adding data on your garage. Add the string `"garage"` and float `15.45`. Name the resulting list `areas_2`.
+- `+` operatori yordamida `["poolhouse", 24.5]` röyxatini `areas` röyxati oxiriga qöşing. Hosil bölgan röyxatni `areas_1` nomi bilan saqlang.
+- Garajingiz haqidagi maʼlumotlarni qöşib, `areas_1` röyxatini yanada kengaytiring. `"garage"` satri va `15.45` haqiqiy sonini qöşing. Hosil bölgan röyxatni `areas_2` deb nomlang.
 
 `@hint`
-- Follow the code sample in the assignment. `x` is `areas` here, and `["e", "f"]` is `["poolhouse", 24.5]`.
-- To add more elements to `areas_1`, use `areas_1 + ["element", 123]`.
+- Topşiriqdagi kod namunasiga amal qiling. Bu yerda `x` – `areas`, `["e", "f"]` esa `["poolhouse", 24.5]`.
+- `areas_1` röyxatiga köproq element qöşiş uçun `areas_1 + ["element", 123]` dan foydalaning.
 
 `@pre_exercise_code`
 ```{python}
@@ -670,16 +671,16 @@ areas_2 = areas_1 + ["garage", 15.45]
 
 `@sct`
 ```{python}
-msg = "Don't remove or edit the predefined `areas` list."
+msg = "Oldindan belgilangan `areas` ro‘yxatini olib tashlamang yoki tahrirlamang."
 Ex().check_object("areas", missing_msg = msg).has_equal_value(incorrect_msg = msg)
-Ex().check_object("areas_1").has_equal_value(incorrect_msg = "Use `areas + [\"poolhouse\", 24.5]` to create `areas_1`. Watch out for typos!")
-Ex().check_object("areas_2").has_equal_value(incorrect_msg = "Use `areas_1 + [\"garage\", 15.45]` to create `areas_2`. Watch out for typos!")
-success_msg("Cool! The list is shaping up nicely!")
+Ex().check_object("areas_1").has_equal_value(incorrect_msg = "`areas_1`ni yaratish uchun `areas + [\"poolhouse\", 24.5]`dan foydalaning. Imlo xatolariga e’tibor bering!")
+Ex().check_object("areas_2").has_equal_value(incorrect_msg = "`areas_2`ni yaratish uchun `areas_1 + [\"garage\", 15.45]`dan foydalaning. Imlo xatolariga e’tibor bering!")
+success_msg("Ajoyib! Ro‘yxat tobora yaxshilanmoqda!")
 ```
 
 ---
 
-## Delete list elements
+## Röyxat elementlarini öçiriş
 
 ```yaml
 type: NormalExercise
@@ -687,23 +688,23 @@ key: 85f792356e
 xp: 100
 ```
 
-Finally, you can also remove elements from your list. You can do this with the `del` statement:
+Nihoyat, röyxatingizdan elementlarni ham öçiriş mumkin. Buni `del` operatori yordamida bajarasiz:
 
 ```
 x = ["a", "b", "c", "d"]
 del x[1]
 ```
 
-Pay attention here: as soon as you remove an element from a list, the indexes of the elements that come after the deleted element all change!
+Diqqat qiling: röyxatdan biror elementni öçirişingiz bilan undan keyingi barça elementlarning indekslari özgaradi!
 
-Unfortunately, the amount you won with the lottery is not that big after all and it looks like the poolhouse isn't going to happen. You'll need to remove it from the list. You decide to remove the corresponding string and float from the `areas` list.
+Afsuski, lotereyada yutgan pulingiz unçalik katta emas va hovuz uyi qurilmaydiganga öxşayapti. Uni röyxatdan öçiriş kerak. Siz `areas` röyxatidan unga tegişli matn va float qiymatini öçirişga qaror qildingiz.
 
 `@instructions`
-- Delete the string and float for the `"poolhouse"` from your `areas` list.
-- Print the updated `areas` list.
+- `areas` röyxatidan `"poolhouse"` uçun matn va float qiymatini öçiring.
+- Yangilangan `areas` röyxatini çiqarib bering.
 
 `@hint`
-- You'll need to use `del` twice to delete two elements. Be careful about changing indexes though!
+- Ikki elementni öçiriş uçun `del` dan ikki marta foydalaning. Indekslar özgarişiga eʼtibor bering!
 
 `@pre_exercise_code`
 ```{python}
@@ -764,13 +765,13 @@ Ex().check_or(
   )
 )
 
-Ex().has_printout(0, not_printed_msg="Have you printed out `areas` after removing the poolhouse string and float?")
-success_msg("Correct! You'll learn about easier ways to remove specific elements from Python lists later on.")
+Ex().has_printout(0, not_printed_msg="Hovuzcha satri va float sonini olib tashlaganingizdan so‘ng `areas` ni chop etdingizmi?")
+success_msg("To‘g‘ri! Keyinroq Python ro‘yxatlaridan muayyan elementlarni olib tashlashning osonroq usullarini o‘rganasiz.")
 ```
 
 ---
 
-## Inner workings of lists
+## Röyxatlar qanday işlaydi
 
 ```yaml
 type: NormalExercise
@@ -781,17 +782,17 @@ skills:
   - 2
 ```
 
-Some code has been provided for you in this exercise: a list with the name `areas` and a copy named `areas_copy`.
+Bu maşqda sizga kod berilgan: `areas` nomli röyxat va uning `areas_copy` nomli nusxasi.
 
-Currently, the first element in the `areas_copy` list is changed and the `areas` list is printed out. If you hit the run code button you'll see that, although you've changed `areas_copy`, the change also takes effect in the `areas` list. That's because `areas` and `areas_copy` point to the same list.
+Hozir kod `areas_copy` röyxatining birinçi elementini özgartirib, `areas` röyxatini çiqaradi. Kodni işga tuşiriş tugmasini bossangiz, `areas_copy` ni özgartirgan bölsangiz ham, özgariş `areas` röyxatida ham aks etganini körasiz. Çunki `areas` va `areas_copy` ayni bir röyxatga işora qiladi.
 
-If you want to prevent changes in `areas_copy` from also taking effect in `areas`, you'll have to do a more explicit copy of the `areas` list with `list()` or by using `[:]`.
+`areas_copy` dagi özgarişlar `areas` ga ham taʼsir qilişini istamasangiz, `list()` yoki `[:]` yordamida `areas` röyxatining alohida nusxasini yaratişingiz kerak.
 
 `@instructions`
-- Change the second command, that creates the variable `areas_copy`, such that `areas_copy` is an explicit copy of `areas`. After your edit, changes made to `areas_copy` shouldn't affect `areas`. Submit the answer to check this.
+- `areas_copy` özgaruvçisini yaratuvçi ikkinçi buyruqni özgartirib, `areas` röyxatining alohida nusxasini yarating. Bundan söng `areas_copy` dagi özgarişlar `areas` ga taʼsir qilmasligi kerak. Buni tekşiriş uçun javobni yuboring.
 
 `@hint`
-- Change the `areas_copy = areas` call. Instead of assigning `areas`, you can assign `list(areas)` or `areas[:]`.
+- `areas_copy = areas` buyrüğini özgartiring. `areas` örniga `list(areas)` yoki `areas[:]` ni taqdimlaşingiz mumkin.
 
 `@pre_exercise_code`
 ```{python}
@@ -831,16 +832,16 @@ print(areas)
 `@sct`
 ```{python}
 Ex().check_correct(
-  check_object("areas_copy").has_equal_value(incorrect_msg = "It seems that `areas_copy` has not been updated correctly."),
-  check_function("list", missing_msg = "Make sure to use `list(areas)` to create an `areas_copy`.")
+  check_object("areas_copy").has_equal_value(incorrect_msg = "`areas_copy` to‘g‘ri yangilanmaganga o‘xshaydi."),
+  check_function("list", missing_msg = "`areas_copy` yaratish uchun `list(areas)`dan foydalaning.")
 )
 
-mmsg = "Don't remove the predefined `areas` list."
-imsg = "Be sure to edit ONLY the copy, not the original `areas` list. Have another look at the exercise description if you're unsure how to create a copy."
+mmsg = "Oldindan belgilangan `areas` ro‘yxatini o‘chirmang."
+imsg = "Asl `areas` ro‘yxatini emas, FAQAT nusxasini tahrirlang. Nusxa qanday yaratilishini aniq bilmasangiz, mashq tavsifini yana bir bor ko‘rib chiqing."
 Ex().check_correct(
   check_object("areas", missing_msg = mmsg).has_equal_value(incorrect_msg = imsg),
-  check_function("list", missing_msg = "Make sure to use `list(areas)` to create an `areas_copy`.")
+  check_function("list", missing_msg = "`areas_copy` yaratish uchun `list(areas)`dan foydalaning.")
 )
 
-success_msg("Nice! The difference between explicit and reference-based copies is subtle, but can be really important. Try to keep in mind how a list is stored in the computer's memory.")
+success_msg("Ajoyib! Aniq nusxa va havolaga asoslangan nusxa o‘rtasidagi farq nozik, ammo juda muhim bo‘lishi mumkin. Ro‘yxat kompyuter xotirasida qanday saqlanishini yodda tutishga harakat qiling.")
 ```

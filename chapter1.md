@@ -1,21 +1,21 @@
 ---
-title_meta: Chapter 1
-title: Python Basics
+title_meta: 1-bob
+title: Python asoslari
 description: >-
-  An introduction to the basic concepts of Python. Learn how to use Python
-  interactively and by using a script. Create your first variables and acquaint
-  yourself with Python's basic data types.
+  Pythonʼning asosiy tushunchalari bilan tanishing. Pythonʼdan interaktiv tarzda
+  va skript yordamida foydalanishni o'rganing. Ilk o'zgaruvchilaringizni
+  yarating va Pythonʼning asosiy maʼlumot turlari bilan tanishing.
 attachments:
   slides_link: 'https://projector-video-pdf-converter.datacamp.com/735/chapter1.pdf'
 free_preview: true
 lessons:
   - nb_of_exercises: 3
-    title: Hello Python!
+    title: 'Salom, Python!'
   - nb_of_exercises: 5
-    title: Variables and Types
+    title: O'zgaruvchilar va turlar
 ---
 
-## Hello Python!
+## Salom, Python!
 
 ```yaml
 type: VideoExercise
@@ -28,7 +28,7 @@ d8fcd4c930027fa4e1c3870c7e7e0ff1
 
 ---
 
-## Your first Python code
+## Ilk Python kodingiz
 
 ```yaml
 type: NormalExercise
@@ -39,15 +39,15 @@ skills:
   - 2
 ```
 
-It's time to run your first Python code!
+Ilk Python kodingizni işga tuşiriş vaqti keldi!
 
-Head to the code and hit the run code button to see the output.
+Kodga öting va natijani köriş uçun kodni işga tuşiriş tugmasini bosing.
 
 `@instructions`
-- Hit the run code button to see the output of `print(5 / 8)`.
+- `print(5 / 8)` natijasini köriş uçun kodni işga tuşiriş tugmasini bosing.
 
 `@hint`
-- Run the code first before submitting your answer so you have time to explore the output.
+- Natijani körib çiqişga vaqtingiz bölişi uçun javobni yuborişdan oldin kodni işga tuşiring.
 
 `@pre_exercise_code`
 ```{python}
@@ -68,13 +68,13 @@ print(5 / 8)
 
 `@sct`
 ```{python}
-Ex().has_printout(0, not_printed_msg = "__JINJA__:Have you used `{{sol_call}}` to print out `5 / 8`?")
-success_msg("Great! On to the next one!")
+Ex().has_printout(0, not_printed_msg = "__JINJA__: `{{sol_call}}`dan `5 / 8`ni chiqarish uchun foydalandingizmi?")
+success_msg("Ajoyib! Keyingisiga o‘ting!")
 ```
 
 ---
 
-## Python as a calculator
+## Python kalkulyator sifatida
 
 ```yaml
 type: NormalExercise
@@ -85,19 +85,19 @@ skills:
   - 2
 ```
 
-Python is perfectly suited to do basic calculations. It can do addition, subtraction, multiplication and division.
+Python oddiy hisob-kitoblarni bajariş uçun juda qulay. Unda qöşiş, ayiriş, köpaytiriş va böliş amallarini bajariş mumkin.
 
-The code in the script gives some examples.
+Skriptdagi kodda bir neçta misol berilgan.
 
-Now it's your turn to practice by writing some code yourself.
+Endi özingiz kod yozib, maşq qiliş navbati sizda.
 
 `@instructions`
-- Print the result of subtracting `5` from `5` under `# Subtraction` using `print()`.
-- Print the result of multiplying `3` by `5` under `# Multiplication`.
+- `# Subtraction` ostida `5` dan `5` ni ayiriş natijasini `print()` yordamida ekranga chiqaring.
+- `# Multiplication` ostida `3` ni `5` ga köpaytiriş natijasini ekranga chiqaring.
 
 `@hint`
-- You'll need to use `print()` to generate an output.
-- You can subtract with `-` and multiply with `*`.
+- Natijani ekranga çiqariş uçun `print()` funksiyasidan foydalaning.
+- Ayiriş uçun `-`, köpaytiriş uçun esa `*` belgisidan foydalaning.
 
 `@pre_exercise_code`
 ```{python}
@@ -132,20 +132,20 @@ print(3 * 5)
 
 `@sct`
 ```{python}
-Ex().has_printout(0, not_printed_msg = "Have you used `print(4 + 5)` to print out the result of your sum?")
+Ex().has_printout(0, not_printed_msg = "`print(4 + 5)` yordamida yig‘indining natijasini chop etdingizmi?")
 
-Ex().has_printout(1, not_printed_msg = "Have you used `print(5 - 5)` to print out the result of your subtration?")
+Ex().has_printout(1, not_printed_msg = "`print(5 - 5)` yordamida ayirish natijasini chop etdingizmi?")
 
-Ex().has_printout(2, not_printed_msg = "Have you used `print(3 * 5)` to print out the result of your multiplication?")
+Ex().has_printout(2, not_printed_msg = "`print(3 * 5)` yordamida ko‘paytirish natijasini chop etdingizmi?")
 
-Ex().has_printout(3, not_printed_msg = "Have you used `print(10 / 2)` to print out the result of your division?")
+Ex().has_printout(3, not_printed_msg = "`print(10 / 2)` yordamida bo‘lish natijasini chop etdingizmi?")
 
-success_msg("That's correct! Python can help you do the math, a characteristic that will be helpful for analysis as we grow our data skills.")
+success_msg("To‘g‘ri! Python hisob-kitoblarni bajarishda yordam beradi, bu esa ma’lumotlar bilan ishlash ko‘nikmalarimizni rivojlantirib borganimizda tahlil uchun foydali bo‘ladi.")
 ```
 
 ---
 
-## Variables and Types
+## Özgaruvçilar va turlar
 
 ```yaml
 type: VideoExercise
@@ -158,7 +158,7 @@ xp: 50
 
 ---
 
-## Variable Assignment
+## Özgaruvçiga qiymat özlaş
 
 ```yaml
 type: NormalExercise
@@ -169,24 +169,24 @@ skills:
   - 2
 ```
 
-In Python, a variable allows you to refer to a value with a name. To create a variable `x` with a value of `5`, you use `=`, like this example:
+Pythonʼda özgaruvçi qiymatga nom orqali murojaat qiliş imkonini beradi. Qiymati `5` bölgan `x` özgaruvçisini yaratiş uçun quyidagi kabi `=` belgisidan foydalanasiz:
 
 ```
 x = 5
 ```
 
-You can now use the name of this variable, `x`, instead of the actual value, `5`.
+Endi `5` qiymatining örniga özgaruvçi nomi `x` dan foydalanishingiz mumkin.
 
-Remember, `=` in Python means _assignment_, it doesn't test equality! Try it in the exercise by replacing `____` with your code.
+Unutmang, Pythonʼda `=` _özlaş_ maʼnosini bildiradi, u tenglikni tekşirmaydi! Maşqda `____` örniga öz kodingizni yozib, buni sinab köring.
 
 `@instructions`
-- Create a variable `savings` with the value of `100`.
-- Check out this variable by typing `print(savings)` in the script.
+- Qiymati `100` bölgan `savings` özgaruvçisini yarating.
+- Skriptga `print(savings)` deb yozib, bu özgaruvçini tekşiring.
 
 `@hint`
-- Type `savings = 100` to create the variable `savings`.
-- After creating the variable `savings`, you can type `print(savings)`.
-- Your final code should not include any `____`.
+- `savings` özgaruvçisini yaratiş uçun `savings = 100` deb yozing.
+- `savings` özgaruvçisini yaratganingizdan söng `print(savings)` deb yozişingiz mumkin.
+- Yakuniy kodingizda birorta ham `____` qolmasligi kerak.
 
 `@pre_exercise_code`
 ```{python}
@@ -213,14 +213,14 @@ print(savings)
 
 `@sct`
 ```{python}
-Ex().check_object("savings").has_equal_value(incorrect_msg="Assign `100` to the variable `savings`.")
-Ex().has_printout(0, not_printed_msg = "Print out `savings`, the variable you created, with `print(savings)`.")
-success_msg("Great! Let's try to do some calculations with this variable now!")
+Ex().check_object("savings").has_equal_value(incorrect_msg="`savings` o‘zgaruvchisiga `100` qiymatini bering.")
+Ex().has_printout(0, not_printed_msg = "Yaratgan `savings` o‘zgaruvchingizni `print(savings)` yordamida ekranga chiqaring.")
+success_msg("Ajoyib! Endi bu o‘zgaruvchi bilan hisob-kitob qilib ko‘ramiz!")
 ```
 
 ---
 
-## Calculations with variables
+## Özgaruvçilar bilan hisoblaş
 
 ```yaml
 type: NormalExercise
@@ -231,21 +231,21 @@ skills:
   - 2
 ```
 
-You've now created a savings variable, so let's start saving!
+Endi jamğarma uçun özgaruvçi yaratdingiz, keling, pul yiğişni boşlaymiz!
 
-Instead of calculating with the actual values, you can use variables instead.
+Hisob-kitoblarda qiymatlarning özi örniga özgaruvçilardan foydalanishingiz mumkin.
 
-How much money would you have saved four months from now, if you saved $10 each month?
+Har oy $10 yiğsangiz, tört oydan keyin qança pulingiz böladi?
 
 `@instructions`
-- Create a variable `monthly_savings`, equal to `10` and `num_months`, equal to `4`.
-- Multiply `monthly_savings` by `num_months` and assign it to `new_savings`.
-- Print the value of `new_savings`.
+- Qiymati `10` ga teng `monthly_savings` va qiymati `4` ga teng `num_months` özgaruvçilarini yarating.
+- `monthly_savings` ni `num_months` ga köp AYTIRING va natijani `new_savings` ga belgilang.
+- `new_savings` qiymatini çap eting.
 
 `@hint`
-- You can do calculations with variables the same way as with numbers so instead of `10 * 4`, replace the numbers with the variables!
-- Use `print()` to see the amount in `new_savings`.
-- Take care to spell the variables correctly!
+- Özgaruvçilar bilan sonlar kabi hisoblaş mumkin, şuning uçun `10 * 4` ifodasidagi sonlarni özgaruvçilar bilan almaştiring!
+- `new_savings` miqdorini körş uçun `print()` dan foydalaning.
+- Özgaruvçi nomlarini töğri yozişga eʼtibor bering!
 
 `@pre_exercise_code`
 ```{python}
@@ -280,19 +280,19 @@ print(new_savings)
 
 `@sct`
 ```{python}
-Ex().check_object("monthly_savings").has_equal_value(incorrect_msg = "Did you save `10` to `monthly_savings` using `monthly_savings = 10`?")
-Ex().check_object("num_months").has_equal_value(incorrect_msg = "Did you save `4` to `num_months` using `num_months = 4`?")
-Ex().check_object("new_savings").has_equal_value(incorrect_msg = "Did you use the correct variables and symbols to multiply? Expected `monthly_savings * num_months` but got something else.")
-# Ex().check_object("total_savings").has_equal_value(incorrect_msg = "Did you use the correct variables and symbols to add? Expected `savings + new_savings` but got something else.")
+Ex().check_object("monthly_savings").has_equal_value(incorrect_msg = "`monthly_savings = 10` yordamida `monthly_savings` ga `10` qiymatini saqladingizmi?")
+Ex().check_object("num_months").has_equal_value(incorrect_msg = "`num_months = 4` yordamida `num_months` ga `4` qiymatini saqladingizmi?")
+Ex().check_object("new_savings").has_equal_value(incorrect_msg = "Ko‘paytirish uchun to‘g‘ri o‘zgaruvchilar va belgilarni ishlatdingizmi? `monthly_savings * num_months` kutilgan edi, ammo boshqa qiymat olindi.")
+# Ex().check_object("total_savings").has_equal_value(incorrect_msg = "Qo‘shish uchun to‘g‘ri o‘zgaruvchilar va belgilarni ishlatdingizmi? `savings + new_savings` kutilgan edi, ammo boshqa qiymat olindi.")
 
-Ex().has_printout(0, not_printed_msg="Remember to print out `new_savings` at the end of your script.")
+Ex().has_printout(0, not_printed_msg="Skript oxirida `new_savings` ni chiqarishni unutmang.")
 
-success_msg("You have $40 in new savings!")
+success_msg("Sizda yangi jamg‘armada $40 bor!")
 ```
 
 ---
 
-## Other variable types
+## Boşqa özgaruvçi turlari
 
 ```yaml
 type: NormalExercise
@@ -303,24 +303,24 @@ skills:
   - 2
 ```
 
-In the previous exercise, you worked with the integer Python data type:
+Oldingi maşqda siz Pythonʼning butun son maʼlumot turi bilan işladingiz:
 
-- `int`, or integer: a number without a fractional part. `savings`, with the value `100`, is an example of an integer.
+- `int`, yaʼni butun son: kasr qismi bölmagan son. Qiymati `100` bölgan `savings` butun songa misol böladi.
 
-Next to numerical data types, there are three other very common data types:
+Sonli maʼlumot turlaridan taşqari, yana üçta keng tarqalgan maʼlumot turi bor:
 
-- `float`, or floating point: a number that has both an integer and fractional part, separated by a point. `1.1`, is an example of a float.
-- `str`, or string: a type to represent text. You can use single or double quotes to build a string.
-- `bool`, or boolean: a type to represent logical values. It can only be `True` or `False` (the capitalization is important!).
+- `float`, yaʼni suzuvçi nuqtali son: butun va kasr qismlari nuqta bilan ajratilgan son. `1.1` suzuvçi nuqtali songa misol böladi.
+- `str`, yaʼni satr: matnni ifodalovçi tur. Satr yaratiş uçun bir yoki ikkitalik tirnoqdan foydalanishingiz mumkin.
+- `bool`, yaʼni mantiqiy tur: mantiqiy qiymatlarni ifodalaydi. U faqat `True` yoki `False` bölişi mumkin (katta-kiçik harflar muhim!).
 
 `@instructions`
-- Create a new float, `half`, with the value `0.5`.
-- Create a new string, `intro`, with the value `"Hello! How are you?"`.
-- Create a new boolean, `is_good`, with the value `True`.
+- `0.5` qiymatiga ega `half` nomli suzuvçi nuqtali son yarating.
+- `"Hello! How are you?"` qiymatiga ega `intro` nomli satr yarating.
+- `True` qiymatiga ega `is_good` nomli mantiqiy özgaruvçi yarating.
 
 `@hint`
-- To create a variable in Python, use `=`. Make sure to wrap your string in single or double quotes.
-- Only two boolean values exist in Python: `True` and `False`. `TRUE`, `true`, `FALSE`, `false` and other versions will not be accepted.
+- Pythonʼda özgaruvçi yaratiş uçun `=` belgisidan foydalaning. Satrni bir yoki ikkitalik tirnoqqa olişni unutmang.
+- Pythonʼda faqat ikkita mantiqiy qiymat bor: `True` va `False`. `TRUE`, `true`, `FALSE`, `false` va boşqa variantlar qabul qilinmaydi.
 
 `@pre_exercise_code`
 ```{python}
@@ -353,18 +353,18 @@ is_good = True
 
 `@sct`
 ```{python}
-Ex().check_object("half").has_equal_value(incorrect_msg = "Did you save the float, `0.5` to `half`?")
+Ex().check_object("half").has_equal_value(incorrect_msg = "`0.5` float sonini `half` o‘zgaruvchisiga saqladingizmi?")
 
-Ex().check_object("intro").has_equal_value(incorrect_msg = "Hmm, something is incorrect in your `intro` variable. Double check the spelling and make sure you've used quotation marks.")
+Ex().check_object("intro").has_equal_value(incorrect_msg = "Hmm, `intro` o‘zgaruvchingizda nimadir noto‘g‘ri. Imlo xatolarini qayta tekshiring va qo‘shtirnoqlardan foydalanganingizga ishonch hosil qiling.")
 
-Ex().check_object("is_good").has_equal_value(incorrect_msg = "Did you capitalize the boolean value? Remember you don't need to use quotation marks here.")
+Ex().check_object("is_good").has_equal_value(incorrect_msg = "Mantiqiy qiymatni bosh harf bilan yozdingizmi? Bu yerda qo‘shtirnoqlardan foydalanish shart emasligini unutmang.")
 
-success_msg("Nice!")
+success_msg("Ajoyib!")
 ```
 
 ---
 
-## Operations with other types
+## Boşqa turlar bilan amallar
 
 ```yaml
 type: BulletExercise
@@ -372,11 +372,11 @@ key: 4d0d83cc02
 xp: 100
 ```
 
-Variables come in different types in Python. You can see the type of a variable by using `type()`. For example, to see type of `a`, execute: `type(a)`.
+Pythonʼda özgaruvçilar turli turlarga ega böladi. Özgaruvçi turini `type()` yordamida körişingiz mumkin. Masalan, `a` turini köriş uçun `type(a)` ni bajaring.
 
-Different types behave differently in Python. When you sum two strings, for example, you'll get different behavior than when you sum two integers or two booleans.
+Pythonʼda turli turlar özini turliça tutadi. Masalan, ikkita satrni qöşsangiz, natija ikkita butun son yoki ikkita mantiqiy qiymatni qöşişdan farq qiladi.
 
-Time for you to test this out.
+Endi buni özingiz sinab köring.
 
 `@pre_exercise_code`
 ```{python}
@@ -392,12 +392,12 @@ xp: 50
 ```
 
 `@instructions`
-- Add `savings` and `new_savings` and assign it to `total_savings`.
-- Use `type()` to print the resulting type of `total_savings`.
+- `savings` va `new_savings` ni qöşib, natijani `total_savings` özgaruvçisiga bering.
+- `type()` yordamida `total_savings` özgaruvçisining hosil bölgan turini çiqaring.
 
 `@hint`
-- Assign `savings + new_savings` to a new variable, `total_savings`.
-- To print the type of a variable `x`, use `print(type(x))`.
+- `savings + new_savings` natijasini yangi `total_savings` özgaruvçisiga bering.
+- `x` özgaruvçisi turini çiqariş uçun `print(type(x))` dan foydalaning.
 
 `@sample_code`
 ```{python}
@@ -428,7 +428,7 @@ print(type(total_savings))
 `@sct`
 ```{python}
 # predefined
-msg = "You don't have to change or remove the predefined variables."
+msg = "Oldindan belgilangan o‘zgaruvchilarni o‘zgartirishingiz yoki o‘chirishingiz shart emas."
 
 Ex().multi(
     check_object('savings', missing_msg=msg).has_equal_value(incorrect_msg=msg),
@@ -436,8 +436,8 @@ Ex().multi(
 )
 
 Ex().multi(
-    check_object("total_savings").has_equal_value(incorrect_msg="Add `savings` and `new_savings` to create the `total_savings` variable."),
-    has_printout(1, not_printed_msg = "__JINJA__:Use `{{sol_call}}` to print out the type of `total_savings`.")
+    check_object("total_savings").has_equal_value(incorrect_msg="`total_savings` o‘zgaruvchisini yaratish uchun `savings` va `new_savings` ni qo‘shing."),
+    has_printout(1, not_printed_msg = "__JINJA__: `total_savings` turini chiqarish uchun `{{sol_call}}` dan foydalaning.")
 )
 ```
 
@@ -450,12 +450,12 @@ xp: 50
 ```
 
 `@instructions`
-- Calculate the sum of `intro` and `intro` and assign the result to `doubleintro`.
-- Print out `doubleintro`. Did you expect this?
+- `intro` va `intro` yiğindisini hisoblab, natijani `doubleintro` özgaruvçisiga bering.
+- `doubleintro` qiymatini çiqaring. Şunday natija kutişingizmi?
 
 `@hint`
-- Assign `intro + intro` to a new variable, `doubleintro`.
-- To print a variable `x`, write `print(x)` in the script.
+- `intro + intro` natijasini yangi `doubleintro` özgaruvçisiga bering.
+- `x` özgaruvçisini çiqariş uçun skriptda `print(x)` deb yozing.
 
 `@sample_code`
 ```{python}
@@ -482,14 +482,14 @@ print(doubleintro)
 `@sct`
 ```{python}
 # predefined
-msg = "You don't have to change or remove the predefined variables."
+msg = "Siz oldindan belgilangan o‘zgaruvchilarni o‘zgartirishingiz yoki olib tashlashingiz shart emas."
 
 Ex().check_object('intro', missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
 Ex().multi(
-    check_object("doubleintro").has_equal_value(incorrect_msg  = "Have you stored the result of `intro + intro` in `doubleintro`?"),
-    has_printout(0, not_printed_msg = "Don't forget to print out `doubleintro`.")
+    check_object("doubleintro").has_equal_value(incorrect_msg  = "`intro + intro` natijasini `doubleintro` ga saqladingizmi?"),
+    has_printout(0, not_printed_msg = "`doubleintro` ni chiqarishni unutmang.")
 )
 
-success_msg("Nice. Notice how `intro + intro` causes `\"Hello! How are you?\"` and `\"Hello! How are you?\"` to be pasted together.")
+success_msg("Yaxshi. `intro + intro` natijasida `\"Hello! How are you?\"` va `\"Hello! How are you?\"` bir-biriga qo‘shilishini ko‘ring.")
 ```

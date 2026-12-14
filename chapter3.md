@@ -1,22 +1,22 @@
 ---
-title_meta: Chapter 3
-title: Functions and Packages
+title_meta: 3-bob
+title: Funksiyalar va paketlar
 description: >-
-  You'll learn how to use functions, methods, and packages to efficiently
-  leverage the code that brilliant Python developers have written. The goal is
-  to reduce the amount of code you need to solve challenging problems!
+  Mohir Python dasturchilari yozgan koddan samarali foydalanish uchun
+  funksiyalar, metodlar va paketlarni ishlatishni o'rganasiz. Maqsad – murakkab
+  masalalarni yechish uchun yoziladigan kod hajmini kamaytirish!
 attachments:
   slides_link: 'https://projector-video-pdf-converter.datacamp.com/735/chapter3.pdf'
 lessons:
   - nb_of_exercises: 4
-    title: Functions
+    title: Funksiyalar
   - nb_of_exercises: 4
-    title: Methods
+    title: Metodlar
   - nb_of_exercises: 4
-    title: Packages
+    title: Paketlar
 ---
 
-## Functions
+## Funksiyalar
 
 ```yaml
 type: VideoExercise
@@ -29,7 +29,7 @@ xp: 50
 
 ---
 
-## Familiar functions
+## Taniş funksiyalar
 
 ```yaml
 type: NormalExercise
@@ -40,23 +40,23 @@ skills:
   - 2
 ```
 
-Out of the box, Python offers a bunch of built-in functions to make your life as a data scientist easier. You already know two such functions: `print()` and `type()`. There are also functions like `str()`, `int()`, `bool()` and `float()` to switch between data types. You can find out about them [here.](https://docs.python.org/3/library/functions.html) These are built-in functions as well.
+Python maʼlumotlar olimi sifatidagi işingizni osonlaştirovi uçun köplab içki funksiyalarni taqdim etadi. Siz ulardan ikkitasini bilasiz: `print()` va `type()`. Maʼlumot turlari örtasida ötiş uçun `str()`, `int()`, `bool()` va `float()` kabi funksiyalar ham bor. Ular haqida [bu yerda](https://docs.python.org/3/library/functions.html) bilib olişingiz mumkin. Bular ham içki funksiyalardir.
 
-Calling a function is easy. To get the type of `3.0` and store the output as a new variable, `result`, you can use the following:
+Funksiyani çaqiriş oson. `3.0` qiymatining turini olib, natijani yangi `result` özgaruvçisida saqlaş uçun quyidagidan foydalaning:
 
 ```
 result = type(3.0)
 ```
 
 `@instructions`
-- Use `print()` in combination with `type()` to print out the type of `var1`.
-- Use `len()` to get the [length of the list](https://docs.python.org/3/library/functions.html#len) `var1`. Wrap it in a `print()` call to directly print it out.
-- Use `int()` to convert `var2` to an [integer](https://docs.python.org/3/library/functions.html#int). Store the output as `out2`.
+- `var1` turini çiqariş uçun `print()` va `type()` funksiyalaridan birgalikda foydalaning.
+- `var1` [röyxati uzunligini](https://docs.python.org/3/library/functions.html#len) oliş uçun `len()` funksiyasidan foydalaning. Natijani darhol çiqariş uçun uni `print()` çaqiruvi içiga joylang.
+- `var2` qiymatini [butun songa](https://docs.python.org/3/library/functions.html#int) aylantiriş uçun `int()` funksiyasidan foydalaning. Natijani `out2` özgaruvçisida saqlang.
 
 `@hint`
-- Call the `type()` function like this: `type(var1)`.
-- Call `print()` like you did so many times before. Simply put the variable you want to print in parentheses.
-- `int(x)` will convert `x` to an integer.
+- `type()` funksiyasini şunday çaqiring: `type(var1)`.
+- `print()` funksiyasini avvalgidek çaqiring. Çiqarmoqçi bölgan özgaruvçini qavs içiga yozing.
+- `int(x)` ifodasi `x` qiymatini butun songa aylantiradi.
 
 `@pre_exercise_code`
 ```{python}
@@ -97,7 +97,7 @@ out2 = int(var2)
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Oldindan belgilangan o‘zgaruvchilarni o‘zgartirishingiz yoki olib tashlashingiz shart emas."
 Ex().check_object("var1", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 Ex().check_object("var2", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
@@ -105,18 +105,18 @@ patt = "__JINJA__:Make sure to print out the %s of `var1` with `{{sol_call}}`."
 Ex().has_printout(0, not_printed_msg = patt % 'type')
 Ex().has_printout(1, not_printed_msg = patt % 'length')
 
-int_miss_msg = "Have you used `int()` to make an integer of `var2`?"
-int_incorr_msg = "Have you passed `var2` to `int()`?"
+int_miss_msg = "`var2` ni butun songa aylantirish uchun `int()` dan foydalandingizmi?"
+int_incorr_msg = "`var2` ni `int()` ga uzatdingizmi?"
 Ex().check_correct(
-  check_object("out2").has_equal_value(incorrect_msg="You called `int()` correctly; now make sure to assign the result of this call to `out2`."),
+  check_object("out2").has_equal_value(incorrect_msg="`int()` ni to‘g‘ri chaqirdingiz; endi ushbu chaqiruv natijasini `out2` ga tayinlaganingizga ishonch hosil qiling."),
   check_function("int", missing_msg=int_miss_msg).has_equal_value(incorrect_msg=int_incorr_msg)
 )
-success_msg("Great job! The `len()` function is extremely useful; it also works on strings to count the number of characters!")
+success_msg("Ajoyib! `len()` funksiyasi juda foydali; u satrlardagi belgilar sonini hisoblash uchun ham ishlaydi!")
 ```
 
 ---
 
-## Help!
+## Yordam!
 
 ```yaml
 type: MultipleChoiceExercise
@@ -127,27 +127,27 @@ skills:
   - 2
 ```
 
-Maybe you already know the name of a Python function, but you still have to figure out how to use it. Ironically, you have to ask for information about a function with another function: `help()`. In IPython specifically, you can also use `?` before the function name.
+Python funksiyasining nomini bilsangiz ham, undan qanday foydalanişni aniqlaşga töğri kelişi mumkin. Qiziği, funksiya haqida maʼlumot oliş uçun boşqa bir funksiyadan foydalanasiz: `help()`. IPythonʼda esa funksiya nomidan oldin `?` belgisi bilan ham maʼlumot oliş mumkin.
 
-To get help on the `max()` function, for example, you can use one of these calls:
+Masalan, `max()` funksiyasi haqida maʼlumot oliş uçun quyidagilardan birini kiritişingiz mumkin:
 
 ```
 help(max)
 ?max
 ```
 
-Use the IPython Shell to open up the [documentation](https://docs.python.org/3/library/functions.html#pow) on `pow()`. Do this by typing `?pow` or `help(pow)` and hitting **Enter**.
+IPython Shell yordamida `pow()` [hujjatlarini](https://docs.python.org/3/library/functions.html#pow) oçing. Buning uçun `?pow` yoki `help(pow)` ni yozib, **Enter** tugmasini bosing.
 
-Which of the following statements is true?
+Quyidagi fikrlardan qaysi biri töğri?
 
 `@possible_answers`
-- `pow()` takes three arguments: `base`, `exp`, and `mod`. Without `mod`, the function will return an error.
-- `pow()` takes three required arguments: `base`, `exp`, and `None`.
-- `pow()` requires `base` and `exp` arguments; `mod` is optional.
-- `pow()` takes two arguments: `exp` and `mod`. Missing `exp` results in an error.
+- `pow()` uçta argument qabul qiladi: `base`, `exp` va `mod`. `mod` berilmasa, funksiya xato qaytaradi.
+- `pow()` uçta majburiy argument qabul qiladi: `base`, `exp` va `None`.
+- `pow()` uçun `base` va `exp` argumentlari majburiy, `mod` esa ixtiyoriy.
+- `pow()` ikkita argument qabul qiladi: `exp` va `mod`. `exp` berilmasa, xato yuz beradi.
 
 `@hint`
-- Optional arguments are set `=` to a default value, which the function will use if that argument is not specified.
+- Ixtiyoriy argumentlarga `=` yordamida standart qiymat beriladi. Argument körsatilmasa, funksiya şu qiymatdan foydalanadi.
 
 `@pre_exercise_code`
 ```{python}
@@ -156,16 +156,16 @@ Which of the following statements is true?
 
 `@sct`
 ```{python}
-msg1 = "Not quite. `mod` has a default value that will be used if you don't specify a value."
-msg2 = "Incorrect. `None` is the default value for the `mod` argument."
-msg3 = "Perfect! Using `help()` can help you understand how functions work, unleashing their full potential!"
-msg4 = "Incorrect. `pow()` takes three arguments, one of which has a default value."
+msg1 = "Unchalik to‘g‘ri emas. Qiymat ko‘rsatmasangiz, `mod` uchun standart qiymat ishlatiladi."
+msg2 = "Noto‘g‘ri. `mod` argumentining standart qiymati `None`."
+msg3 = "Ajoyib! `help()` funksiyasidan foydalanish funksiyalar qanday ishlashini tushunishga va ularning to‘liq imkoniyatlarini ochishga yordam beradi!"
+msg4 = "Noto‘g‘ri. `pow()` uchta argument qabul qiladi, ulardan birining standart qiymati bor."
 Ex().has_chosen(3, [msg1, msg2, msg3, msg4])
 ```
 
 ---
 
-## Multiple arguments
+## Bir neçta argument
 
 ```yaml
 type: NormalExercise
@@ -176,25 +176,25 @@ skills:
   - 2
 ```
 
-In the previous exercise, you identified optional arguments by viewing the documentation with `help()`. You'll now apply this to change the behavior of the `sorted()` function.
+Oldingi maşqda `help()` yordamida hujjatlarni körib, ixtiyoriy argumentlarni aniqladingiz. Endi bundan `sorted()` funksiyasining işlaşini özgartiriş uçun foydalanasiz.
 
-Have a look at the [documentation](https://docs.python.org/3/library/functions.html#sorted) of `sorted()` by typing `help(sorted)` in the IPython Shell.
+IPython Shellʼga `help(sorted)` deb yozib, `sorted()` funksiyasining [hujjatlarini](https://docs.python.org/3/library/functions.html#sorted) körib çiqing.
 
-You'll see that `sorted()` takes three arguments: `iterable`, `key`, and `reverse`. In this exercise, you'll only have to specify `iterable` and `reverse`, not `key`.
+`sorted()` uçta argument qabul qilişini körasiz: `iterable`, `key` va `reverse`. Bu maşqda `key` ni emas, faqat `iterable` va `reverse` ni körsatişingiz kerak.
 
-Two lists have been created for you.
+Siz uçun ikkita röyxat yaratilgan.
 
-Can you paste them together and sort them in descending order?
+Ularni birleştirib, kamayiş tartibida saralay olasizmi?
 
 `@instructions`
-- Use `+` to merge the contents of `first` and `second` into a new list: `full`.
-- Call `sorted()` and on `full` and specify the `reverse` argument to be `True`. Save the sorted list as `full_sorted`.
-- Finish off by printing out `full_sorted`.
+- `+` yordamida `first` va `second` tarkibini `full` nomli yangi röyxatga birleştiring.
+- `full` uçun `sorted()` funksiyasini çaqiring va `reverse` argumentini `True` deb körsating. Saralangan röyxatni `full_sorted` nomi bilan saqlang.
+- Yakunda `full_sorted` ni çiqaring.
 
 `@hint`
-- Sum `first` and `second` as if they are two numbers and assign the result to `full`.
-- Use `sorted()` with two inputs: `full` and `reverse=True`.
-- To print out a variable, use `print()`.
+- `first` va `second` ni ikkita son kabi qöşing va natijani `full` ga saqlang.
+- `sorted()` funksiyasiga ikkita argument bering: `full` va `reverse=True`.
+- Özgaruvçini çiqariş uçun `print()` dan foydalaning.
 
 `@pre_exercise_code`
 ```{python}
@@ -235,25 +235,25 @@ print(full_sorted)
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the already variables `first` and `second`."
+msg = "`first` va `second` o‘zgaruvchilarini o‘zgartirishingiz yoki olib tashlashingiz shart emas."
 Ex().multi(
   check_object("first", missing_msg=msg).has_equal_value(incorrect_msg=msg),
   check_object("second", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 )
 Ex().check_correct(
-  check_object("full_sorted").has_equal_value(incorrect_msg="Make sure you assign the result of calling `sorted()` to `full_sorted`."),
+  check_object("full_sorted").has_equal_value(incorrect_msg="`sorted()` funksiyasini chaqirish natijasini `full_sorted` ga tayinlaganingizga ishonch hosil qiling."),
   check_function("sorted").multi(
     check_args(0).has_equal_value(),
     check_args('reverse').has_equal_value()
   )
 )
 
-success_msg("Cool! Head over to the video on Python methods.")
+success_msg("Ajoyib! Python metodlari haqidagi videoni tomosha qiling.")
 ```
 
 ---
 
-## Methods
+## Metodlar
 
 ```yaml
 type: VideoExercise
@@ -266,7 +266,7 @@ xp: 50
 
 ---
 
-## String Methods
+## Satr metodlari
 
 ```yaml
 type: NormalExercise
@@ -277,19 +277,19 @@ skills:
   - 2
 ```
 
-Strings come with a bunch of methods. Follow the instructions closely to discover some of them. If you want to discover them in more detail, you can always type `help(str)` in the IPython Shell.
+Satrlarda köp metodlar mavjud. Ulardan baʼzilarini örganiş uçun körsatmalarga diqqat bilan amal qiling. Batafsilroq bilmoqçi bölsangiz, IPython Shell'da `help(str)` deb yozing.
 
-A string `place` has already been created for you to experiment with.
+Tajriba ötkazişingiz uçun `place` satri yaratilgan.
 
 `@instructions`
-- Use the `.upper()` [method](https://docs.python.org/3/library/stdtypes.html#str.upper) on `place` and store the result in `place_up`. Use the syntax for calling methods that you learned in the previous video.
-- Print out `place` and `place_up`. Did both change?
-- Print out the number of o's on the variable `place` by calling `.count()` on `place` and passing the letter `'o'` as an input to the method. We're talking about the variable `place`, not the word `"place"`!
+- `place` satrida `.upper()` [metodini](https://docs.python.org/3/library/stdtypes.html#str.upper) qöllang va natijani `place_up` özgaruvçisiga saqlang. Metodni çaqiriş uçun avvalgi videoda örgangan sintaksisdan foydalaning.
+- `place` va `place_up` özgaruvçilarini çop eting. Ikkalasi ham özgardimi?
+- `place` satrida `.count()` metodini çaqiring va unga `'o'` harfini argument sifatida berib, `place` içidagi o harflari sonini çop eting. Gap `"place"` sözi haqida emas, `place` özgaruvçisi haqida ketmoqda!
 
 `@hint`
-- You can call the `.upper()` method on `place` without any additional inputs.
-- To print out a variable `x`, you can write `print(x)`.
-- Make sure to wrap your `place.count(____)` call in a `print()` function so that you print it out.
+- `place` satrida `.upper()` metodini qöşimça argumentlarsiz çaqiriş mumkin.
+- `x` özgaruvçisini çop etiş uçun `print(x)` deb yozing.
+- Natijani çop etiş uçun `place.count(____)` çaqiruvini `print()` funksiyasi içiga joylaşni unutmang.
 
 `@pre_exercise_code`
 ```{python}
@@ -330,31 +330,31 @@ print(place.count('o'))
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Oldindan belgilangan o‘zgaruvchilarni o‘zgartirishingiz yoki olib tashlashingiz shart emas."
 Ex().check_object("place", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
-patt = "Don't forget to print out `%s`."
+patt = "`%s` ni chop etishni unutmang."
 Ex().has_printout(0, not_printed_msg=patt % "place")
 Ex().check_correct(
     has_printout(1, not_printed_msg=patt % "place_up"),
     check_correct(
-        check_object("place_up").has_equal_value(incorrect_msg="Assign the result of your `place.upper()` call to `place_up`."),
+        check_object("place_up").has_equal_value(incorrect_msg="`place.upper()` chaqiruvingiz natijasini `place_up` ga tayinlang."),
         check_function("place.upper", signature=False)
     )
 )    
 
 # check count of place
 Ex().check_correct(
-  has_printout(2, not_printed_msg = "You have calculated the number of o's in `place` fine; now make sure to wrap `place.count('o')` call in a `print()` function to print out the result."),
+  has_printout(2, not_printed_msg = "`place` dagi o harflari sonini to‘g‘ri hisoblandingiz; endi natijani chop etish uchun `place.count('o')` chaqiruvini `print()` funksiyasiga o‘rashni unutmang."),
   check_function("place.count", signature=False).check_args(0).has_equal_value()
 )
 
-success_msg("Nice! Notice from the printouts that the `upper()` method does not change the object it is called on. This will be different for lists in the next exercise!")
+success_msg("Ajoyib! Chop etilgan natijalardan `upper()` metodi chaqirilgan obyektni o‘zgartirmasligini ko‘rishingiz mumkin. Keyingi mashqda ro‘yxatlar bilan ishlaganda bu boshqacha bo‘ladi!")
 ```
 
 ---
 
-## List Methods
+## Röyxat metodlari
 
 ```yaml
 type: NormalExercise
@@ -365,20 +365,20 @@ skills:
   - 2
 ```
 
-Strings are not the only Python types that have methods associated with them. Lists, floats, integers and booleans are also types that come packaged with a bunch of useful methods. In this exercise, you'll be experimenting with:
+Metodlarga ega bö‌lgan yagona Python turi satrlar emas. Röyxatlar, haqiqiy sonlar, butun sonlar va mantiqiy qiymatlar ham bir qança foydali metodlarga ega. Bu maşqda quyidagilarni sinab körasiz:
 
-- `.index()`, to get the index of the first element of a list that matches its input and
-- `.count()`, to get the number of times an element appears in a list.
+- `.index()` yordamida röyxatda kiritilgan qiymatga mos keladigan birinçi element indeksini va
+- `.count()` yordamida element röyxatda neça marta uçraşini aniqlaş.
 
-You'll be working on the list with the area of different parts of a house: `areas`.
+Siz uyning turli qismlari maydonlari keltirilgan `areas` röyxati bilan işlaysiz.
 
 `@instructions`
-- Use the `.index()` method to get the index of the element in `areas` that is equal to `20.0`. Print out this index.
-- Call `.count()` on `areas` to find out how many times `9.50` appears in the list. Again, simply print out this number.
+- `areas` röyxatidagi `20.0` ga teng element indeksini oliş uçun `.index()` metodidan foydalaning. Bu indeksni çap eting.
+- Röyxatda `9.50` neça marta uçraşini aniqlaş uçun `areas` da `.count()` metodini çaqiring. Bu sonni ham çap eting.
 
 `@hint`
-- To print out the index, wrap the `areas.index(___)` call in a `print()` function.
-- To print out the number of times an element `x` occurs in the list, wrap the `areas.count(___)` call in a `print()` function.
+- Indeksni çap etiş uçun `areas.index(___)` çaqiruvini `print()` funksiyasi içiga joylang.
+- Röyxatda `x` elementi neça marta uçraşini çap etiş uçun `areas.count(___)` çaqiruvini `print()` funksiyasi içiga joylang.
 
 `@pre_exercise_code`
 ```{python}
@@ -411,7 +411,7 @@ print(areas.count(9.50))
 
 `@sct`
 ```{python}
-predef_msg = "You don't have to change or remove the predefined list `areas`."
+predef_msg = "Oldindan belgilangan `areas` roʻyxatini oʻzgartirishingiz yoki olib tashlashingiz shart emas."
 
 Ex().check_object("areas", missing_msg=predef_msg).has_equal_value(incorrect_msg=predef_msg)
 
@@ -420,12 +420,12 @@ Ex().check_function("print", index=0).check_args(0).check_function('areas.index'
 
 Ex().check_function("print", index=1).check_args(0).check_function('areas.count', signature=False).has_equal_value()
 
-success_msg("Nice! These were examples of `list` methods that did not change the list they were called on.")
+success_msg("Ajoyib! Bular chaqirilgan roʻyxatni oʻzgartirmaydigan `list` metodlariga misollar edi.")
 ```
 
 ---
 
-## List Methods (2)
+## Röyxat metodlari (2)
 
 ```yaml
 type: NormalExercise
@@ -436,25 +436,25 @@ skills:
   - 2
 ```
 
-Most list methods will change the list they're called on. Examples are:
+Röyxat metodlarining aksariyati özi çaqirilgan röyxatni özgartiradi. Masalan:
 
-- `.append()`, that adds an element to the list it is called on,
-- `.remove()`, that [removes](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) the first element of a list that matches the input, and
-- `.reverse()`, that [reverses](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable) the order of the elements in the list it is called on.
+- `.append()` özi çaqirilgan röyxatga element qöşadi,
+- `.remove()` röyxatda kiritiş qiymatiga mos keladigan birinçi elementni [öçiradi](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable),
+- `.reverse()` esa özi çaqirilgan röyxat elementlarining tartibini [teskari qiladi](https://docs.python.org/3/library/stdtypes.html#typesseq-mutable).
 
-You'll be working on the list with the area of different parts of the house: `areas`.
+Siz uy qismlarining maydonlari keltirilgan `areas` röyxati bilan işlaysiz.
 
 `@instructions`
-- Use `.append()` twice to add the size of the poolhouse and the garage again: `24.5` and `15.45`, respectively. Make sure to add them in this order.
-- Print out `areas`
-- Use the `.reverse()` method to reverse the order of the elements in `areas`.
-- Print out `areas` once more.
+- Hovuz uyi va garaj maydonlarini yana qöşiş uçun `.append()` metodidan ikki marta foydalaning: mos ravişda `24.5` va `15.45`. Ularni aynan şu tartibda qöşing.
+- `areas` röyxatini çop eting.
+- `areas` röyxati elementlari tartibini teskari qiliş uçun `.reverse()` metodidan foydalaning.
+- `areas` röyxatini yana bir bor çop eting.
 
 `@hint`
-- For the first instruction, use the `areas.append(___)` call twice.
-- To print out a variable `x`, simply write `print(x)`.
-- The `.reverse()` method does not require additional inputs; just use the dot notation and empty parentheses: `.reverse()`.
-- To print out a variable `x`, simply write `print(x)`.
+- Birinçi topshiriq uçun `areas.append(___)` çaqiruvidan ikki marta foydalaning.
+- `x` özgaruvçisini çop etiş uçun `print(x)` deb yozing.
+- `.reverse()` metodi qöşimça kiritiş qiymatlarini talab qilmaydi; nuqta va boş qavslardan foydalaning: `.reverse()`.
+- `x` özgaruvçisini çop etiş uçun `print(x)` deb yozing.
 
 `@pre_exercise_code`
 ```{python}
@@ -509,12 +509,12 @@ Ex().multi(
   check_function("print", index=1).check_args(0).has_equal_ast()
 )
 
-success_msg("Great!")
+success_msg("Ajoyib!")
 ```
 
 ---
 
-## Packages
+## Paketlar
 
 ```yaml
 type: VideoExercise
@@ -527,7 +527,7 @@ cedcfb34350be8545599768f96695cdd
 
 ---
 
-## Import package
+## Paketni import qiliş
 
 ```yaml
 type: NormalExercise
@@ -538,24 +538,24 @@ skills:
   - 2
 ```
 
-Let's say you wanted to calculate the circumference and area of a circle. Here's what those formulas look like:
+Aytaylik, siz aylana uzunligi va doira yuzasini hisoblamoqçisiz. Formulalar quyidagiça:
 
 $$C = 2 \pi r$$
 $$A = \pi r^2 $$
 
-Rather than typing the number for `pi`, you can use the `math` package that contains the number
+`pi` qiymatini qölda kiritiş örniga, bu qiymat mavjud bölgan `math` paketidan foydalanishingiz mumkin
 
-For reference, `**` is the symbol for exponentiation. For example `3**4` is `3` to the power of `4` and will give `81`.
+Eslatma: `**` – darajaga kötariş belgisi. Masalan, `3**4` – `3` ning `4`-darajasi bölib, natija `81` ga teng.
 
 `@instructions`
-- Import the `math` package.
-- Use `math.pi` to calculate the circumference of the circle and store it in `C`.
-- Use `math.pi` to calculate the area of the circle and store it in `A`.
+- `math` paketini import qiling.
+- `math.pi` yordamida aylana uzunligini hisoblang va uni `C` da saqlang.
+- `math.pi` yordamida doira yuzasini hisoblang va uni `A` da saqlang.
 
 `@hint`
-- You can simply use `import math`, and then refer to `pi` with `math.pi`.
-- Use the equation in the assignment text to find `C`. Use `*`
-- Use the equation in the assignment text to find `A`. Use `*` and `**`.
+- `import math` yordamida paketni import qilib, `pi` qiymatiga `math.pi` orqali murojaat qilişingiz mumkin.
+- `C` ni topiş uçun topşiriq matnidagi formuladan foydalaning. `*` belgisini işlating
+- `A` ni topiş uçun topşiriq matnidagi formuladan foydalaning. `*` va `**` belgilarini işlating.
 
 `@pre_exercise_code`
 ```{python}
@@ -594,7 +594,7 @@ print("Area: " + str(A))
 
 `@sct`
 ```{python}
-patt = "Your calculation of `%s` is not quite correct. Make sure to use `math.pi`."
+patt = "`%s` hisobi to‘liq to‘g‘ri emas. `math.pi` dan foydalaning."
 Ex().multi(
   has_import('math', same_as=False),
   check_object('C').has_equal_value(incorrect_msg=patt%'C'),
@@ -602,16 +602,16 @@ Ex().multi(
 )
 
 Ex().multi(
-  has_printout(0, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the circumference."),
-  has_printout(1, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the area.")
+  has_printout(0, not_printed_msg = "__JINJA__:Aylana uzunligini chiqarish uchun `{{sol_call}}` ni qoldiring."),
+  has_printout(1, not_printed_msg = "__JINJA__:Yuzani chiqarish uchun `{{sol_call}}` ni qoldiring.")
 )
 
-success_msg("Nice! If you know how to deal with functions from packages, the power of a lot of Python programmers is at your fingertips!")
+success_msg("Ajoyib! Paketlardagi funksiyalardan foydalanishni bilsangiz, ko‘plab Python dasturchilarining imkoniyatlari sizning qo‘lingizda bo‘ladi!")
 ```
 
 ---
 
-## Selective import
+## Tanlab import qiliş
 
 ```yaml
 type: NormalExercise
@@ -622,22 +622,22 @@ skills:
   - 2
 ```
 
-General imports, like `import math`, make **all** functionality from the `math` package available to you. However, if you decide to only use a specific part of a package, you can always make your import more selective:
+`import math` kabi umumiy importlar `math` paketining **barça** funksiyalaridan foydalaniş imkonini beradi. Agar paketning faqat muayyan qismidan foydalansangiz, uni tanlab import qilişingiz mumkin:
 
 ```
 from math import pi
 ```
 
-Try the same thing again, but this time only use `pi`.
+Yana bir bor urinib köring, ammo bu safar faqat `pi` dan foydalaning.
 
 `@instructions`
-- Perform a selective import from the `math` package where you only import the `pi` function.
-- Use `pi` to calculate the circumference of the circle and store it in `C`.
-- Use `pi` to calculate the area of the circle and store it in `A`.
+- `math` paketidan faqat `pi` funksiyasini tanlab import qiling.
+- `pi` yordamida aylana uzunligini hisoblang va `C` da saqlang.
+- `pi` yordamida doira yuzini hisoblang va `A` da saqlang.
 
 `@hint`
-- Use `from math import pi` to do the selective import.
-- Now, you can use `pi` on it's own!
+- Tanlab import qiliş uçun `from math import pi` dan foydalaning.
+- Endi `pi` ni özini işlatishingiz mumkin!
 
 `@pre_exercise_code`
 ```{python}
@@ -676,9 +676,9 @@ print("Area: " + str(A))
 
 `@sct`
 ```{python}
-patt = "Your calculation of `%s` is not quite correct. Make sure to use only `pi`."
+patt = "`%s` hisob-kitobingiz unchalik to‘g‘ri emas. Faqat `pi` dan foydalanganingizga ishonch hosil qiling."
 
-Ex().has_import("math.pi", not_imported_msg = "Be sure to import `pi` from the `math` package. You should use the `from ___ import ___` notation.",)
+Ex().has_import("math.pi", not_imported_msg = "`pi` ni `math` paketidan import qiling. `from ___ import ___` yozuvidan foydalanishingiz kerak.",)
 
 Ex().multi(
   check_object('C').has_equal_value(incorrect_msg=patt%'C'),
@@ -686,16 +686,16 @@ Ex().multi(
 )
 
 Ex().multi(
-  has_printout(0, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the circumference."),
-  has_printout(1, not_printed_msg = "__JINJA__:Keep `{{sol_call}}` in there to print out the area.")
+  has_printout(0, not_printed_msg = "__JINJA__:Aylana uzunligini chiqarish uchun `{{sol_call}}` ni saqlab qoling."),
+  has_printout(1, not_printed_msg = "__JINJA__:Yuzani chiqarish uchun `{{sol_call}}` ni saqlab qoling.")
 )
 
-success_msg("Nice! Head over to the next exercise.")
+success_msg("Ajoyib! Keyingi mashqqa o‘ting.")
 ```
 
 ---
 
-## Different ways of importing
+## Import qilişning turli usullari
 
 ```yaml
 type: MultipleChoiceExercise
@@ -706,15 +706,15 @@ skills:
   - 2
 ```
 
-There are several ways to import packages and modules into Python. Depending on the import call, you'll have to use different Python code.
+Pythonʼga paket va modullarni import qilişning bir neça usuli bor. Import qiliş usuliga qarab, turli Python kodlaridan foydalanasiz.
 
-Suppose you want to use the [function](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.inv.html) `inv()`, which is in the `linalg` subpackage of the `scipy` package. You want to be able to use this function as follows:
+Faraz qiling, siz `scipy` paketining `linalg` içki paketidagi `inv()` [funksiyasidan](https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.inv.html) foydalanmoqçisiz. Funksiyani quyidagiça işlatmoqçisiz:
 
 ```
 my_inv([[1,2], [3,4]])
 ```
 
-Which `import` statement will you need in order to run the above code without an error?
+Yuqoridagi kodni xatosiz işga tuşiriş uçun qaysi `import` buyrüğü kerak?
 
 `@possible_answers`
 - `import scipy`
@@ -723,7 +723,7 @@ Which `import` statement will you need in order to run the above code without an
 - `from scipy.linalg import inv as my_inv`
 
 `@hint`
-- Try the different import statements in the IPython shell and see which one causes the line `my_inv([[1, 2], [3, 4]])` to run without errors. Hit **enter** to run the code you have typed.
+- IPython muhitida turli import buyruqlarini sinab köring va qaysi biri `my_inv([[1, 2], [3, 4]])` qatorini xatosiz işga tuşirişini aniqlaŋ. Yozgan kodni işga tuşiriş uçun **enter** tugmasini bosing.
 
 `@pre_exercise_code`
 ```{python}
@@ -732,7 +732,7 @@ Which `import` statement will you need in order to run the above code without an
 
 `@sct`
 ```{python}
-msg1 = msg2 = msg3 = "Incorrect, try again. Try the different import statements in the IPython shell and see which one causes the line `my_inv([[1, 2], [3, 4]])` to run without errors."
-msg4 = "Correct! The `as` word allows you to create a local name for the function you're importing: `inv()` is now available as `my_inv()`."
+msg1 = msg2 = msg3 = "Noto‘g‘ri, qayta urinib ko‘ring. IPython shell’da turli import bayonotlarini sinab ko‘ring va qaysi biri `my_inv([[1, 2], [3, 4]])` qatori xatolarsiz bajarilishiga olib kelishini aniqlang."
+msg4 = "To‘g‘ri! `as` kalit so‘zi import qilayotgan funksiyangiz uchun mahalliy nom yaratish imkonini beradi: endi `inv()` funksiyasidan `my_inv()` nomi bilan foydalanishingiz mumkin."
 Ex().has_chosen(4, [msg1, msg2, msg3, msg4])
 ```

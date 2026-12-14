@@ -2,16 +2,11 @@
 title: Insert title here
 key: ae3238dcc7feb9adecfee0c395fc8dc8
 video_link:
-  mp4: 'https://videos.datacamp.com/raw/735_intro_to_python/v6/735_ch4_2.mp4'
-  hls: >-
-    https://videos.datacamp.com/transcoded/735_intro_to_python/v6/hls-735_ch4_2.master.m3u8
-transformations:
-  translateX: 50
-  translateY: 0
-  scale: 1
+  mp3: >-
+    https://videos.datacamp.com/mp3/translations/course_735/uz-UZ/a3157290-1f62-4cf6-9bdf-2f7e1d683dc1-c8ddb9711fe1f87e76bda2ca837f5785.mp3
 ---
 
-## 2D NumPy Arrays
+## 2D NumPy massivlari
 
 ```yaml
 type: TitleSlide
@@ -23,11 +18,11 @@ name: Hugo Bowne-Anderson
 title: Data Scientist at DataCamp
 
 `@script`
-Well done you legend! Let's now recreate the numpy arrays from the previous video.
+Barakalla, juda yaxshi! Endi oldingi videodagi numpy massivlarini qayta yaratamiz.
 
 ---
 
-## Type of NumPy Arrays
+## NumPy massivlari turi
 
 ```yaml
 type: FullSlide
@@ -59,11 +54,11 @@ numpy.ndarray
 ```
 
 `@script`
-If you ask for the type of these arrays, Python tells you that they are numpy.ndarray. numpy dot tells you it's a type that was defined in the numpy package. ndarray stands for n-dimensional array. The arrays np_height and np_weight are one-dimensional arrays, but it's perfectly possible to create 2 dimensional, three dimensional, heck even seven dimensional arrays! Let's stick to 2 in this video though.
+Bu massivlarning turini sörasangiz, Python ularning numpy.ndarray ekanini aytadi. numpy va nuqta bu tur numpy paketida aniqlanganini bildiradi. ndarray esa n ölçamli massiv degani. np_height va np_weight massivlari bir ölçamli, ammo ikki, uç, hatto yetti ölçamli massivlar yaratiş ham mumkin! Bu videoda esa ikki ölçam bilan çeklanamiz.
 
 ---
 
-## 2D NumPy Arrays
+## 2D NumPy massivlari
 
 ```yaml
 type: FullSlide
@@ -104,17 +99,17 @@ array([['1.73', '1.68', '1.71', '1.89', '1.79'],
 ```{{4}}
 
 `@script`
-You can create a 2D numpy array from a regular Python list of lists. Let's try to create one numpy array for all height and weight data of your family, like this.
+Ikki ölçamli numpy massivini oddiy Python röyxatlar röyxatidan yaratişingiz mumkin. Keling, oilangizning böy va vazn maʼlumotlari uçun bitta numpy massivini şu tarzda yaratamiz.
 
-If you print out np_2d now, you'll see that it is a rectangular data structure: Each sublist in the list, corresponds to a row in the two dimensional numpy array. From np_2d.shape, you can see that we indeed have 2 rows and 5 columns. shape is a so-called attribute of the np2d array, that can give you more information about what the data structure looks like.
+Agar hozir np_2dʼni çap etsangiz, uning töğri törtburçakli maʼlumotlar tuzilmasi ekanini körasiz: röyxatdagi har bir içki röyxat ikki ölçamli numpy massividagi bir qatorga mos keladi. np_2d.shape orqali haqiqatan ham ikkita qator va beşta ustun borligini körişingiz mumkin. shape – np2d massivining atributi bölib, maʼlumotlar tuzilmasi haqida köproq maʼlumot beradi.
 
-Note that the syntax for accessing an attribute looks a bit like calling a method, but they are not the same! Remember that methods have round brackets after them, and, you can see here, attributes do not.
+Eʼtibor bering, atributga murojaat qiliş sintaksisi metodni çaqirişga öxşaydi, lekin ular bir xil emas! Esingizda bölsin, metodlardan keyin dumaloq qavslar böladi, atributlarda esa, körib turganingizdek, bunday emas.
 
-Also for 2D arrays, the NumPy rule applies: an array can only contain a single type. If you change one float to be string, all the array elements will be coerced to strings, to end up with a homogeneous array.
+Ikki ölçamli massivlarga ham NumPy qoidasi amal qiladi: massiv faqat bitta turdagi maʼlumotlarni saqlaşi mumkin. Agar bitta float qiymatini stringʼga özgartirsangiz, bir xil turdagi massiv hosil bölişi uçun barça elementlar stringʼga ötkaziladi.
 
 ---
 
-## Subsetting
+## Elementlarni tanlaş
 
 ```yaml
 type: FullSlide
@@ -139,15 +134,15 @@ array([1.73, 1.68, 1.71, 1.89, 1.79])
 ```
 
 `@script`
-You can think of the 2D numpy array as an improved list of lists: you can perform calculations on the arrays, like I showed before, and you can do more advanced ways of subsetting.
+Ikki ölçamli numpy massivini takomillaştirilgan röyxatlar röyxati deb tasavvur qilişingiz mumkin: avval körsatganimdek, massivlar ustida hisoblaşlar bajariş va elementlarni yanada qulayroq tanlaş mumkin.
 
-Suppose you want the first row, and then the third element in that row. To select the row, you need the index 0 in square brackets. Don't forget about zero indexing.
+Faraz qilaylik, sizga birinçi qator va undagi uçinçi element kerak. Qatorni tanlaş uçun kvadrat qavs içiga nol indeksini yozasiz. Indekslash noldan boşlanişini unutmang.
 
-To then select the third element, you can extend the same call with another pair of brackets, this time with the index 2,
+Keyin uçinçi elementni tanlaş uçun ayni murojaatga yana bir juft qavs qöşasiz, bu safar içiga ikki indeksini yozasiz,
 
 ---
 
-## Subsetting
+## Elementlarni tanlaş
 
 ```yaml
 type: FullSlide
@@ -181,13 +176,13 @@ np_2d[0, 2]
 ```{{1}}
 
 `@script`
-like this. Basically you're selecting the row, and then from that row do another selection.
+mana bunday. Aslida siz avval qatorni tanlaysiz, söng oşa qatordan yana bir elementni tanlaysiz.
 
-There's also an alternative way of subsetting, using single square brackets and a comma. This call returns the exact same value as before. The value before the comma specifies the row, the value after the comma specifies the column. The intersection of the rows and columns you specified, are returned. Once you get used to it, this syntax is more intuitive and opens up more possibilities.
+Bitta juft kvadrat qavs va vergul yordamida tanlaşning boshqa usuli ham bor. Bu murojaat avvalgisi bilan aynan bir xil qiymatni qaytaradi. Verguldan oldingi qiymat qatorni, undan keyingisi esa ustunni bildiradi. Siz körsatgan qator va ustun kesişmasidagi qiymat qaytariladi. Körenib qolsangiz, bu sintaksis tuşunarliroq bölib, köproq imkoniyatlar açadi.
 
 ---
 
-## Subsetting
+## Elementlarni tanlaş
 
 ```yaml
 type: FullSlide
@@ -222,15 +217,15 @@ array([65.4, 59.2, 63.6, 88.4, 68.7])
 ```{{2}}
 
 `@script`
-Suppose you want to select the height and weight of the second and third family member. You want both rows, so you put in a colon before the comma. You only want the second and third column, so you put in the indices 1 to 3 after the comma. Remember that the third index is not included here. The intersection gives us a 2D array with 2 rows and 2 columns:
+Faraz qilaylik, siz oilaning ikkinçi va uçinçi aʼzolari böyi va vaznini tanlamoqçisiz. Sizga ikkala qator ham kerak, şuning uçun verguldan oldin ikki nuqta qöyasiz. Faqat ikkinçi va uçinçi ustunlar kerakligi uçun verguldan keyin birdan uçgaça bölgan indekslarni yozasiz. Esingizda bölsin, uçinçi indeks bu yerga kirmaydi. Kesişma natijasida ikki qatorli va ikki ustunli ikki ölçamli massiv hosil böladi:
 
-Similarly, you can select the weight of all family members like this: you only want the second row, so put 1 before the comma. You want all columns, so you use a colon after the comma. The intersection gives us the entire second row.
+Xuddi şunday, barça oila aʼzolarining vaznini bunday tanlaşingiz mumkin: faqat ikkinçi qator kerak, şuning uçun verguldan oldin birni yozasiz. Barça ustunlar kerakligi uçun verguldan keyin ikki nuqta qöyasiz. Kesişma natijasida butun ikkinçi qator olinadi.
 
-Finally, 2D numpy arrays enable you to do element-wise calculations, the same way you did it with 1D numpy arrays. That's something
+Nihoyat, ikki ölçamli numpy massivlarida ham, bir ölçamli massivlardagi kabi, har bir element ustida hisoblaşlarni bajariş mumkin. Buni
 
 ---
 
-## Let's practice!
+## Keling, maşq qilaylik!
 
 ```yaml
 type: FinalSlide
@@ -238,4 +233,4 @@ key: 6047b27c09
 ```
 
 `@script`
-you can experiment with in the exercises, along with creating and subsetting 2D numpy arrays! Exciting
+maşqlarda ikki ölçamli numpy massivlarini yaratiş va ulardan elementlarni tanlaş bilan birga sinab körişingiz mumkin! Qiziq-a

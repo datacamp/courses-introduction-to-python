@@ -1,19 +1,19 @@
 ---
-title_meta: Chapter 4
+title_meta: 4-bob
 title: NumPy
 description: >-
-  NumPy is a fundamental Python package to efficiently practice data science.
-  Learn to work with powerful tools in the NumPy array, and get started with
-  data exploration.
+  NumPy – maʼlumotlar ilmi bilan samarali shug'ullanish uchun muhim Python
+  paketi. NumPy massivining kuchli vositalari bilan ishlashni va maʼlumotlarni
+  o'rganishni boshlang.
 attachments:
   slides_link: 'https://projector-video-pdf-converter.datacamp.com/735/chapter4.pdf'
 lessons:
   - nb_of_exercises: 5
     title: Numpy
   - nb_of_exercises: 5
-    title: 2D Numpy Arrays
+    title: Ikki o'lchamli Numpy massivlari
   - nb_of_exercises: 3
-    title: 'Numpy: Basic Statistics'
+    title: 'Numpy: asosiy statistika'
 ---
 
 ## NumPy
@@ -29,7 +29,7 @@ a0487c26210f6b71ea98f917734cea3a
 
 ---
 
-## Your First NumPy Array
+## Birinçi NumPy massiviniz
 
 ```yaml
 type: NormalExercise
@@ -40,19 +40,19 @@ skills:
   - 2
 ```
 
-You're now going to dive into the world of baseball. Along the way, you'll get comfortable with the basics of `numpy`, a powerful package to do data science.
+Endi siz beysbol olamiga kirib borasiz. Şu jarayonda maʼlumotlar ilmi uçun qulay böğan `numpy` paketining asoslarini örganasiz.
 
-A list `baseball` has already been defined in the Python script, representing the height of some baseball players in centimeters. Can you add some code to create a `numpy` array from it?
+Python skriptida ayrim beysbolçilarning böyini santimetrda ifodalovçi `baseball` röyxati allaqaçon yaratilgan. Undan `numpy` massivi yaratiş uçun kod qöşa olasizmi?
 
 `@instructions`
-- Import the `numpy` package as `np`, so that you can refer to `numpy` with `np`.
-- Use `np.array()` to create a `numpy` array from `baseball`. Name this array `np_baseball`.
-- Print out the type of `np_baseball` to check that you got it right.
+- `numpy` paketini `np` nomi bilan import qiling, şunda `numpy` ga `np` orqali murojaat qila olasiz.
+- `np.array()` yordamida `baseball` dan `numpy` massivi yarating. Bu massivni `np_baseball` deb nomlang.
+- Hammasi töğri ekanini tekşiriş uçun `np_baseball` turini çiqarib köring.
 
 `@hint`
-- `import numpy as np` will do the trick. Now, you have to use `np.fun_name()` whenever you want to use a `numpy` function.
-- `np.array()` should take on input `baseball`. Assign the result of the function call to `np_baseball`.
-- To print out the type of a variable `x`, simply type `print(type(x))`.
+- Buning uçun `import numpy as np` yetarli. Endi `numpy` funksiyasidan foydalanmoqçi bölsangiz, `np.fun_name()` deb yozişingiz kerak.
+- `np.array()` funksiyasiga `baseball` ni kiriting. Funksiya qaytargan natijani `np_baseball` ga özlaştiring.
+- `x` özgaruvçisining turini çiqariş uçun `print(type(x))` deb yozing.
 
 `@pre_exercise_code`
 ```{python}
@@ -89,7 +89,7 @@ print(type(np_baseball))
 
 `@sct`
 ```{python}
-predef_msg = "You don't have to change or remove the predefined variables."
+predef_msg = "Oldindan belgilangan o‘zgaruvchilarni o‘zgartirishingiz yoki olib tashlashingiz shart emas."
 Ex().has_import("numpy")
 Ex().check_correct(
   check_object("np_baseball"),
@@ -100,12 +100,12 @@ Ex().check_correct(
 )
 
 Ex().has_printout(0)
-success_msg("Great job!")
+success_msg("Ajoyib!")
 ```
 
 ---
 
-## Baseball players' height
+## Beysbolçilar böyi
 
 ```yaml
 type: NormalExercise
@@ -116,21 +116,21 @@ skills:
   - 2
 ```
 
-You are a huge baseball fan. You decide to call the MLB (Major League Baseball) and ask around for some more statistics on the height of the main players. They pass along data on more than a thousand players, which is stored as a regular Python list: `height_in`. The height is expressed in inches. Can you make a `numpy` array out of it and convert the units to meters?
+Siz beysbolning muxlisisiz. Asosiy öyinçilarning böyi haqidagi statistik maʼlumotlarni olish uçun MLB (Major League Baseball) ga müracaat qilişga qaror qildingiz. Sizga mingdan ortiq öyinçi haqidagi maʼlumotlar berildi. Ular oddiy Python röyxati – `height_in` da saqlangan. Böy dyuymlarda ifodalangan. Undan `numpy` massivi yaratib, ölçov birliklarini metrga ötkaza olasizmi?
 
-`height_in` is already available and the `numpy` package is loaded, so you can start straight away (Source: stat.ucla.edu).
+`height_in` röyxati mavjud va `numpy` paketi yuklangan, şuning uçun darhol boşlaşingiz mumkin (Manba: stat.ucla.edu).
 
 `@instructions`
-- Create a `numpy` array from `height_in`. Name this new array `np_height_in`.
-- Print `np_height_in`.
-- Multiply `np_height_in` with `0.0254` to convert all height measurements from inches to meters. Store the new values in a new array, `np_height_m`.
-- Print out `np_height_m` and check if the output makes sense.
+- `height_in` dan `numpy` massivi yarating. Yangi massivni `np_height_in` deb nomlang.
+- `np_height_in` ni çop eting.
+- Barcha böy ölçovlarini dyuymdan metrga ötkaziş uçun `np_height_in` ni `0.0254` ga köpaytiring. Yangi qiymatlarni `np_height_m` nomli yangi massivda saqlang.
+- `np_height_m` ni çop eting va natija töğri ekanini tekşiring.
 
 `@hint`
-- Use `np.array()` and pass it `height`. Store the result in `np_height_in`.
-- To print out a variable `x`, type `print(x)` in the Python script.
-- Perform calculations as if `np_height_in` is a single number: `np_height_in * conversion_factor` is part of the answer.
-- To print out a variable `x`, type `print(x)` in the Python script.
+- `np.array()` funksiyasidan foydalaning va unga `height` ni uzating. Natijani `np_height_in` da saqlang.
+- `x` özgaruvçisini çop etiş uçun Python skriptiga `print(x)` deb yozing.
+- Hisoblaşlarni `np_height_in` bitta sondek bajaring: `np_height_in * conversion_factor` javobning bir qismi.
+- `x` özgaruvçisini çop etiş uçun Python skriptiga `print(x)` deb yozing.
 
 `@pre_exercise_code`
 ```{python}
@@ -190,15 +190,15 @@ Ex().check_correct(
 
 Ex().check_correct(
   has_printout(1),
-  check_object("np_height_m").has_equal_value(incorrect_msg = "Use `np_height_in * 0.0254` to calculate `np_height_m`.")
+  check_object("np_height_m").has_equal_value(incorrect_msg = "`np_height_m` ni hisoblash uchun `np_height_in * 0.0254` dan foydalaning.")
 )
 
-success_msg("Nice! In the blink of an eye, `numpy` performs multiplications on more than 1000 height measurements.")
+success_msg("Ajoyib! `numpy` ko‘z ochib yumguncha 1000 dan ortiq bo‘y o‘lchovlari ustida ko‘paytirish amallarini bajaradi.")
 ```
 
 ---
 
-## NumPy Side Effects
+## NumPyʼning özigə xos xususiyatlari
 
 ```yaml
 type: MultipleChoiceExercise
@@ -209,19 +209,19 @@ skills:
   - 2
 ```
 
-`numpy` is great for doing vector arithmetic. If you compare its functionality with regular Python lists, however, some things are different.
+`numpy` vektorlar ustida arifmetik amallarni bajariş uçun juda qulay. Ammo uning imkanlarini oddiy Python röyxatlari bilan soliştirsangiz, ayrim farqlarni körasiz.
 
-First, `numpy` arrays cannot contain elements with different types. If you mix types, like booleans and integers, `numpy` automatically converts them to a common type. Booleans like `True` and `False` are treated as `1` and `0` when combined with numbers, so the array ends up as integers.
+Birinçidan, `numpy` massivlarida turli tipdagi elementlar bölişi mumkin emas. Agar mantiqiy va butun son kabi tiplarni aralaştirsangiz, `numpy` ularni avtomatik ravişda umumiy tipga ötkazadi. `True` va `False` kabi mantiqiy qiymatlar sonlar bilan birga işlatilganda `1` va `0` deb qabul qilinadi, natijada massiv butun sonlardan iborat böladi.
 
-Second, the typical arithmetic operators, such as `+`, `-`, `*` and `/` have a different meaning for regular Python lists and `numpy` arrays.
+İkkinçidan, `+`, `-`, `*` va `/` kabi odatiy arifmetik operatorlar oddiy Python röyxatlari va `numpy` massivlari uçun turli maʼnoga ega.
 
-Select the code that results in the following output:
+Quyidagi bilan bir xil natija beradigan kodni tanlang:
 
 ```
 np.array([True, 1, 2]) + np.array([3, 4, False])
 ```
 
-The `numpy` package is already imported as `np`. You can run each option in the IPython Shell to see the output. 
+`numpy` paketi allaqaçon `np` nomi bilan import qilingan. Natijani köriş uçun har bir variantni IPython Shell oynasida işga tuşirişingiz mumkin.
 
 `@possible_answers`
 - `np.array([True, 1, 2, 3, 4, False])`
@@ -230,7 +230,7 @@ The `numpy` package is already imported as `np`. You can run each option in the 
 - `np.array([0, 1, 2, 3, 4, 5])`
 
 `@hint`
-- Copy the different code chunks and paste them in the IPython Shell. Hit **enter** to run the code and see which output matches the one generated by `np.array([True, 1, 2]) + np.array([3, 4, False])`.
+- Kod qismlaridan har birini nusxalab, IPython Shell oynasiga qoying. Kodni işgə tuşiriş uçun **enter** tugmasini bosing va qaysi natija `np.array([True, 1, 2]) + np.array([3, 4, False])` natijasiga mos kelişini köring.
 
 `@pre_exercise_code`
 ```{python}
@@ -239,14 +239,14 @@ import numpy as np
 
 `@sct`
 ```{python}
-msg1 = msg3 = msg4 = "Incorrect. Try out the different code chunks and see which one matches the target code chunk."
-msg2 = "Great job! `True` is converted to 1, `False` is converted to 0."
+msg1 = msg3 = msg4 = "Noto‘g‘ri. Turli kod qismlarini sinab ko‘ring va qaysi biri maqsadli kod qismiga mos kelishini aniqlang."
+msg2 = "Ajoyib! `True` 1 ga, `False` esa 0 ga aylantiriladi."
 Ex().has_chosen(2, [msg1, msg2, msg3, msg4])
 ```
 
 ---
 
-## Subsetting NumPy Arrays
+## NumPy massivlaridan elementlarni ajratiş
 
 ```yaml
 type: NormalExercise
@@ -257,17 +257,17 @@ skills:
   - 2
 ```
 
-Subsetting (using the square bracket notation on lists or arrays) works exactly the same with both lists and arrays.
+Elementlarni ajratiş (röyxat yoki massivlarda kvadrat qavslardan foydalanib) röyxatlarda ham, massivlarda ham bir xil işlaydi.
 
-This exercise already has two lists, `height_in` and `weight_lb`, loaded in the background for you. These contain the height and weight of the MLB players as regular lists. It also has two `numpy` array lists, `np_weight_lb` and `np_height_in` prepared for you.
+Uşbu maşqda `height_in` va `weight_lb` röyxatlari siz uçun avvaldan yuklangan. Ularda MLB öyinçilarining böyi va vazni oddiy röyxatlar körinişida saqlanadi. Şuningdek, siz uçun `numpy` massivlari `np_weight_lb` va `np_height_in` tayyorlangan.
 
 `@instructions`
-- Subset `np_weight_lb` by printing out the element at index 50.
-- Print out a sub-array of `np_height_in` that contains the elements at index 100 up to **and including** index 110.
+- `np_weight_lb` massividagi 50-indeksli elementni ekranga çiqaring.
+- `np_height_in` massividan 100-indeksdan 110-indeksgaça bölgan, **110-indeksni ham qöşgan holda**, elementlarni öz içiga olgan qism massivni ekranga çiqaring.
 
 `@hint`
-- Make sure to wrap a `print()` call around your subsetting operations.
-- Use `[100:111]` to get the elements from index 100 up to and including index 110.
+- Elementlarni ajratiş amallarini `print()` çaqiruvi içiga joylaşni unutmang.
+- 100-indeksdan 110-indeksgacha, uni ham qöşgan holda, elementlarni oliş uçun `[100:111]` dan foydalaning.
 
 `@pre_exercise_code`
 ```{python}
@@ -308,7 +308,7 @@ print(np_height_in[100:111])
 `@sct`
 ```{python}
 Ex().has_import("numpy", same_as=False)
-msg = "You don't have to change or remove the predefined variables."
+msg = "Oldindan belgilangan o‘zgaruvchilarni o‘zgartirishingiz yoki olib tashlashingiz shart emas."
 Ex().multi(
     check_object("np_height_in", missing_msg=msg).has_equal_value(incorrect_msg = msg),
     check_object("np_weight_lb", missing_msg=msg).has_equal_value(incorrect_msg = msg)
@@ -317,12 +317,12 @@ Ex().multi(
 Ex().has_printout(0)
 Ex().has_printout(1)
 
-success_msg("Nice! Time to learn something new: 2D NumPy arrays!")
+success_msg("Ajoyib! Endi yangi mavzuni o‘rganamiz: 2D NumPy massivlari!")
 ```
 
 ---
 
-## 2D NumPy Arrays
+## 2D NumPy massivlari
 
 ```yaml
 type: VideoExercise
@@ -335,7 +335,7 @@ ae3238dcc7feb9adecfee0c395fc8dc8
 
 ---
 
-## Your First 2D NumPy Array
+## Ilk 2D NumPy massivingiz
 
 ```yaml
 type: NormalExercise
@@ -346,19 +346,19 @@ skills:
   - 2
 ```
 
-Before working on the actual MLB data, let's try to create a 2D `numpy` array from a small list of lists.
+Haqiqiy MLB maʼlumotlari bilan işlaşdan oldin, keling, riċyxatlardan iborat kiçik riċyxatdan 2D `numpy` massivini yaratişga urinib köraylik.
 
-In this exercise, `baseball` is a list of lists. The main list contains 4 elements. Each of these elements is a list containing the height and the weight of 4 baseball players, in this order. `baseball` is already coded for you in the script.
+Bu maşqda `baseball` riċyxatlardan iborat riċyxatdir. Asosiy riċyxatda 4 ta element bor. Bu elementlarning har biri 4 nafar beysbolçinin böyi va vaznini şu tartibda saqlovçi riċyxatdir. `baseball` skriptda siz uçun allaqaçon yozilgan.
 
 `@instructions`
-- Use `np.array()` to create a 2D `numpy` array from `baseball`. Name it `np_baseball`.
-- Print out the type of `np_baseball`.
-- Print out the `shape` attribute of `np_baseball`. Use `np_baseball.shape`.
+- `np.array()` yordamida `baseball` dan 2D `numpy` massivini yarating. Uni `np_baseball` deb nomlang.
+- `np_baseball` ning turini çap eting.
+- `np_baseball` ning `shape` atributini çap eting. `np_baseball.shape` dan foydalaning.
 
 `@hint`
-- `baseball` is already coded for you in the script. Call `np.array()` on it and store the resulting 2D `numpy` array in `np_baseball`.
-- Use `print()` in combination with `type()` for the second instruction.
-- `np_baseball.shape` will give you the dimensions of the `np_baseball`. Make sure to wrap a `print()` call around it.
+- `baseball` skriptda siz uçun allaqaçon yozilgan. Unga `np.array()` funksiyasini qöllang va hosil bölgan 2D `numpy` massivini `np_baseball` da saqlang.
+- Ikkinçi körsatma uçun `print()` va `type()` funksiyalaridan birga foydalaning.
+- `np_baseball.shape` sizga `np_baseball` ning ölçamlarini beradi. Uni `print()` funksiyasiga joylaşni unutmang.
 
 `@pre_exercise_code`
 ```{python}
@@ -405,7 +405,7 @@ print(np_baseball.shape)
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Oldindan belgilangan o‘zgaruvchilarni o‘zgartirishingiz yoki olib tashlashingiz shart emas."
 Ex().check_object("baseball", missing_msg=msg).has_equal_value(incorrect_msg = msg)
 Ex().has_import("numpy", same_as = False)
 
@@ -420,12 +420,12 @@ Ex().check_correct(
     )
 )
 
-success_msg("Great! You're ready to convert the actual MLB data to a 2D `numpy` array now!")
+success_msg("Ajoyib! Endi MLB ma’lumotlarini 2D `numpy` massiviga aylantirishga tayyorsiz!")
 ```
 
 ---
 
-## Baseball data in 2D form
+## Beysbol maʼlumotlari 2D körinişda
 
 ```yaml
 type: NormalExercise
@@ -436,19 +436,19 @@ skills:
   - 2
 ```
 
-You realize that it makes more sense to restructure all this information in a 2D `numpy` array.
+Bu maʼlumotlarning barçasini 2D `numpy` massivida qayta tuziş maqsadga muvofiqroq ekanini angladingiz.
 
-You have a Python list of lists. In this list of lists, each sublist represents the height and weight of a single baseball player. The name of this list is `baseball` and it has been loaded for you already (although you can't see it).
+Sizda röyxatlardan iborat Python röyxati bor. Undagi har bir içki röyxat bitta beysbolçinin böyi va vaznini bildiradi. Bu röyxat `baseball` deb nomlangan va siz uçun allaqaçon yuklangan (uni köra olmasangiz ham).
 
-Store the data as a 2D array to unlock `numpy`'s extra functionality.
+`numpy`ʼning qöşimça imkoniyatlaridan foydalanış uçun maʼlumotlarni 2D massiv sifatida saqlang.
 
 `@instructions`
-- Use `np.array()` to create a 2D `numpy` array from `baseball`. Name it `np_baseball`.
-- Print out the `shape` attribute of `np_baseball`.
+- `np.array()` yordamida `baseball` asosida 2D `numpy` massivini yarating. Uni `np_baseball` deb nomlang.
+- `np_baseball` massivining `shape` atributini çap eting.
 
 `@hint`
-- `baseball` is already available in the Python environment. Call `np.array()` on it and store the resulting 2D `numpy` array in `np_baseball`.
-- `np_baseball.shape` will give the dimensions of the `np_baseball`. Make sure to wrap a `print()`call around it.
+- `baseball` Python muhitida allaqaçon mavjud. Unga `np.array()` funksiyasini qöllang va hosil bölgan 2D `numpy` massivini `np_baseball` nomi bilan saqlang.
+- `np_baseball.shape` ifodasi `np_baseball` massivining ölçamlarini qaytaradi. Uni `print()` içiga joylaşni unutmang.
 
 `@pre_exercise_code`
 ```{python}
@@ -491,12 +491,12 @@ Ex().check_correct(
     )
 )
 
-success_msg("Slick! Time to show off some killer features of multi-dimensional `numpy` arrays!")
+success_msg("Ajoyib! Endi ko‘p o‘lchovli `numpy` massivlarining zo‘r xususiyatlarini namoyish etish vaqti keldi!")
 ```
 
 ---
 
-## Subsetting 2D NumPy Arrays
+## 2D NumPy massivlaridan elementlarni tanlaş
 
 ```yaml
 type: NormalExercise
@@ -507,7 +507,7 @@ skills:
   - 2
 ```
 
-If your 2D `numpy` array has a regular structure, i.e. each row and column has a fixed number of values, complicated ways of subsetting become very easy. Have a look at the code below where the elements `"a"` and `"c"` are extracted from a list of lists.
+Agar 2D `numpy` massivining tuzilişi muntazam bölsa, yaʼni har bir qator va ustunda qiymatlar soni bir xil bölsa, elementlarni murakkab usulda tanlaş ham juda oson böladi. Quyidagi kodda `"a"` va `"c"` elementlari röyxatlar röyxatidan qanday ajratib olinişiga qarang.
 
 ```
 # numpy
@@ -516,17 +516,17 @@ np_x = np.array(x)
 np_x[:, 0]
 ```
 
-The indexes before the comma refer to the rows, while those after the comma refer to the columns. The `:` is for slicing; in this example, it tells Python to include all rows.
+Verguldan oldingi indekslar qatorlarni, keyingilari esa ustunlarni bildiradi. `:` belgisi kesib oliş uçun işlatiladi; bu misolda u Python barcha qatorlarni qamrab olişini bildiradi.
 
 `@instructions`
-- Print out the 50th row of `np_baseball`.
-- Make a new variable, `np_weight_lb`, containing the entire second column of `np_baseball`.
-- Select the height (first column) of the 124th baseball player in `np_baseball` and print it out.
+- `np_baseball` massivining 50-qatorini çop eting.
+- `np_baseball` massivining ikkinçi ustunini töliq öz içiga olgan `np_weight_lb` nomli yangi özgaruvçi yarating.
+- `np_baseball` massividan 124-beysbolçinin böyini (birinçi ustun) tanlang va çop eting.
 
 `@hint`
-- You need row index 49 in the first instruction! More specifically, you'll want to use `[49, :]`.
-- To select the entire second column, you'll need `[:, 1]`.
-- For the last instruction, use `[123, 0]`; don't forget to wrap it all in a `print()` statement.
+- Birinçi topshiriqda 49-qator indeksi kerak! Aniqroği, `[49, :]` dan foydalaning.
+- Ikkinçi ustunni töliq tanlaş uçun `[:, 1]` kerak böladi.
+- Oxirgi topshiriqda `[123, 0]` dan foydalaning; uni `print()` içiga joylaşni unutmang.
 
 `@pre_exercise_code`
 ```{python}
@@ -569,7 +569,7 @@ print(np_baseball[123, 0])
 
 `@sct`
 ```{python}
-msg = "You don't have to change or remove the predefined variables."
+msg = "Oldindan belgilangan o‘zgaruvchilarni o‘zgartirishingiz yoki olib tashlashingiz shart emas."
 Ex().multi(
     has_import("numpy", same_as = False),
     check_object("np_baseball", missing_msg=msg).has_equal_value(incorrect_msg = msg)
@@ -577,16 +577,16 @@ Ex().multi(
 
 Ex().has_printout(0)
 
-Ex().check_object('np_weight_lb').has_equal_value(incorrect_msg = "You can use `np_baseball[:,1]` to define `np_weight_lb`. This will select the entire first column.")
+Ex().check_object('np_weight_lb').has_equal_value(incorrect_msg = "`np_weight_lb` ni aniqlash uchun `np_baseball[:,1]` dan foydalanishingiz mumkin. Bu birinchi ustunni to‘liq tanlaydi.")
 
 Ex().has_printout(1)
 
-success_msg("This is going well!")
+success_msg("Hammasi yaxshi ketmoqda!")
 ```
 
 ---
 
-## 2D Arithmetic
+## 2D arifmetika
 
 ```yaml
 type: NormalExercise
@@ -597,19 +597,19 @@ skills:
   - 2
 ```
 
-2D `numpy` arrays can perform calculations element by element, like `numpy` arrays.
+2D `numpy` massivlari ham `numpy` massivlari kabi hisob-kitoblarni elementma-element bajaradi.
 
-`np_baseball` is coded for you; it's again a 2D `numpy` array with 3 columns representing height (in inches), weight (in pounds) and age (in years). `baseball` is available as a regular list of lists and `updated` is available as 2D numpy array.
+`np_baseball` siz uçun yozib qöyilgan; u yana 3 ta ustunli 2D `numpy` massivi bölib, ustunlar böy (dyuymda), vazn (funtda) va yoşni (yillarda) bildiradi. `baseball` oddiy içma-iç röyxat, `updated` esa 2D numpy massivi sifatida mavjud.
 
 `@instructions`
-- You managed to get hold of the changes in height, weight and age of all baseball players. It is available as a 2D `numpy` array, `updated`. Add `np_baseball` and `updated` and print out the result.
-- You want to convert the units of height and weight to metric (meters and kilograms, respectively). As a first step, create a `numpy` array with three values: `0.0254`, `0.453592` and `1`. Name this array `conversion`.
-- Multiply `np_baseball` with `conversion` and print out the result.
+- Siz barça beysbolçilarning böyi, vazni va yoşidagi özgarişlarni qölga kiritdingiz. Ular `updated` nomli 2D `numpy` massivi sifatida mavjud. `np_baseball` va `updated` ni qöşib, natijani çiqarib bering.
+- Böy va vazn birliklarini metrik birliklarga (mos ravişda metr va kilogrammga) ötkazmoqçisiz. Avval `0.0254`, `0.453592` va `1` qiymatlaridan iborat `numpy` massivi yarating. Bu massivni `conversion` deb nomlang.
+- `np_baseball` ni `conversion` ga köpaytirib, natijani çiqarib bering.
 
 `@hint`
-- `np_baseball + updated` will do an element-wise summation of the two `numpy` arrays.
-- Create a `numpy` array with `np.array()`; the input is a regular Python list with three elements.
-- `np_baseball * conversion` will work, without extra work. Try out it! Make sure to wrap it in a `print()` call.
+- `np_baseball + updated` ikki `numpy` massivini elementma-element qöşadi.
+- `np.array()` yordamida `numpy` massivi yarating; kiritiş maʼlumoti uçta elementli oddiy Python röyxati bölsin.
+- `np_baseball * conversion` qöşimça işlemasdan natija beradi. Sinab köring! Uni `print()` çaqiruvi içiga joylaşni unutmang.
 
 `@pre_exercise_code`
 ```{python}
@@ -657,7 +657,7 @@ print(np_baseball * conversion)
 ```{python}
 Ex().has_import("numpy")
 
-msg = "You don't have to change or remove the predefined variables."
+msg = "Oldindan belgilangan o‘zgaruvchilarni o‘zgartirishingiz yoki olib tashlashingiz shart emas."
 Ex().check_object("np_baseball", missing_msg=msg).has_equal_value(incorrect_msg = msg)
 
 Ex().has_printout(0)
@@ -670,12 +670,12 @@ Ex().check_correct(
     )    
 )
 
-success_msg("Great job! Notice how with very little code, you can change all values in your `numpy` data structure in a very specific way. This will be very useful in your future as a data scientist!")
+success_msg("Ajoyib! E’tibor bering, juda oz kod yordamida `numpy` ma’lumotlar tuzilmangizdagi barcha qiymatlarni juda aniq usulda o‘zgartirishingiz mumkin. Bu ma’lumotlar olimi sifatidagi kelajagingizda juda foydali bo‘ladi!")
 ```
 
 ---
 
-## NumPy: Basic Statistics
+## NumPy: Asosiy statistika
 
 ```yaml
 type: VideoExercise
@@ -688,7 +688,7 @@ xp: 50
 
 ---
 
-## Average versus median
+## Örtaça va mediana
 
 ```yaml
 type: NormalExercise
@@ -699,19 +699,19 @@ skills:
   - 2
 ```
 
-You now know how to use `numpy` functions to get a better feeling for your data. 
+Endi maʼlumotlaringizni yaxşiroq tuşuniş uçun `numpy` funksiyalaridan qanday foydalanishni bilasiz. 
 
-The baseball data is available as a 2D `numpy` array with 3 columns (height, weight, age) and 1015 rows. The name of this `numpy` array is `np_baseball`. After restructuring the data, however, you notice that some height values are abnormally high. Follow the instructions and discover which summary statistic is best suited if you're dealing with so-called _outliers_. `np_baseball` is available.
+Beysbol maʼlumotlari 3 ta ustun (boy, vazn, yoş) va 1015 ta qatordan iborat 2D `numpy` massivida saqlangan. Bu `numpy` massivining nomi `np_baseball`. Ammo maʼlumotlar tuzilmasini özgartirgandan söng, ayrim boy qiymatlari ğayrioddiy darajada balandligini sezdingiz. Körsatmalarga amal qilib, _çet qiymatlar_ bilan işlaganda qaysi umumlaşma statistika eng mos kelishini aniqlań. `np_baseball` dan foydalanishingiz mumkin.
 
 `@instructions`
-- Create `numpy` array `np_height_in` that is equal to first column of `np_baseball`.
-- Print out the mean of `np_height_in`.
-- Print out the median of `np_height_in`.
+- `np_baseball` ning birinçi ustuniga teng bölgan `np_height_in` nomli `numpy` massivini yarating.
+- `np_height_in` ning örtaça qiymatini çap eting.
+- `np_height_in` ning medianasini çap eting.
 
 `@hint`
-- Use 2D `numpy` subsetting: `[:,0]` is a part of the solution.
-- If `numpy` is imported as `np`, you can use `np.mean()` to get the mean of a NumPy array. Don't forget to throw in a `print()` call.
-- For the last instruction, use `np.median()`.
+- 2D `numpy` massivdan qism ajrating: `[:,0]` yeçimning bir qismi.
+- Agar `numpy` `np` nomi bilan import qilingan bölsa, NumPy massivining örtaçasini topiş uçun `np.mean()` dan foydalaning. `print()` funksiyasini çaqirişni unutmang.
+- Oxirgi körsatma uçun `np.median()` dan foydalaning.
 
 `@pre_exercise_code`
 ```{python}
@@ -753,7 +753,7 @@ print(np.median(np_height_in))
 ```{python}
 Ex().has_import("numpy", same_as = False)
 
-Ex().check_object("np_height_in").has_equal_value(incorrect_msg = "You can use `np_baseball[:,0]` to select the first column from `np_baseball`"),
+Ex().check_object("np_height_in").has_equal_value(incorrect_msg = "`np_baseball`ning birinchi ustunini tanlash uchun `np_baseball[:,0]`dan foydalanishingiz mumkin"),
 
 Ex().check_correct(
     has_printout(0),
@@ -765,12 +765,12 @@ Ex().check_correct(
     check_function('numpy.median').has_equal_value()
 )
 
-success_msg("An average height of 1586 inches, that doesn't sound right, does it? However, the median does not seem affected by the outliers: 74 inches makes perfect sense. It's always a good idea to check both the median and the mean, to get an idea about the overall distribution of the entire dataset.")
+success_msg("1586 dyuymli o‘rtacha bo‘y to‘g‘ri kelmaydi, shunday emasmi? Biroq, mediana chet qiymatlardan ta’sirlanmaganga o‘xshaydi: 74 dyuym mantiqan to‘g‘ri. Butun ma’lumotlar to‘plamining umumiy taqsimoti haqida tasavvurga ega bo‘lish uchun mediana va o‘rtacha qiymatni tekshirib ko‘rish har doim yaxshi fikr.")
 ```
 
 ---
 
-## Explore the baseball data
+## Beysbol maʼlumotlarini örganing
 
 ```yaml
 type: NormalExercise
@@ -781,19 +781,19 @@ skills:
   - 2
 ```
 
-Because the mean and median are so far apart, you decide to complain to the MLB. They find the error and send the corrected data over to you. It's again available as a 2D NumPy array `np_baseball`, with three columns.
+Örtaça qiymat va mediana bir-biridan ança farq qilgani uçun MLBʼga şikoyat qilişga qaror qildingiz. Ular xatoni topib, sizga tuzatilgan maʼlumotlarni yuboradi. Maʼlumotlar yana üçta ustunli `np_baseball` 2D NumPy massivi körinişida mavjud.
 
-The Python script in the editor already includes code to print out informative messages with the different summary statistics and `numpy` is already loaded as `np`. Can you finish the job? `np_baseball` is available.
+Muharrirdagi Python skriptida turli umumlaşma statistikalar haqidagi xabarlarni çiqariş kodi allaqaçon mavjud va `numpy` ham `np` sifatida yuklangan. Işni yakunlay olasizmi? `np_baseball` mavjud.
 
 `@instructions`
-- The code to print out the mean height is already included. Complete the code for the median height.
-- Use `np.std()` on the first column of `np_baseball` to calculate `stddev`. 
-- Do big players tend to be heavier? Use `np.corrcoef()` to store the correlation between the first and second column of `np_baseball` in `corr`.
+- Örtaça böyni çiqariş kodi allaqaçon kiritilgan. Böy medianasini hisoblaş kodini töldiring.
+- `stddev` ni hisoblaş uçun `np_baseball` ning birinçi ustuniga `np.std()` ni qöllang. 
+- Böyi baland öyinçilar oğirroq bölişga moyilmi? `np.corrcoef()` yordamida `np_baseball` ning birinçi va ikkinçi ustunlari orasidagi korrelyatsiyani `corr` da saqlang.
 
 `@hint`
-- Use `np.median()` to calculate the median. Make sure to select to correct column first!
-- Subset the same column when calculating the standard deviation with `np.std()`.
-- Use `np_baseball[:, 0]` and `np_baseball[:, 1]` to select the first and second columns; these are the inputs to `np.corrcoef()`.
+- Medianani hisoblaş uçun `np.median()` dan foydalaning. Avval töğri ustunni tanlaşni unutmang!
+- `np.std()` bilan standart oğişni hisoblaşda ham aynı ustunni tanlang.
+- Birinçi va ikkinçi ustunlarni tanlaş uçun `np_baseball[:, 0]` va `np_baseball[:, 1]` dan foydalaning; ular `np.corrcoef()` uçun kirivalardir.
 
 `@pre_exercise_code`
 ```{python}
@@ -840,26 +840,26 @@ print("Correlation: " + str(corr))
 
 `@sct`
 ```{python}
-msg = "You shouldn't change or remove the predefined `avg` variable."
+msg = "Siz oldindan belgilangan `avg` o‘zgaruvchisini o‘zgartirmasligingiz yoki o‘chirib tashlamasligingiz kerak."
 Ex().check_object("avg", missing_msg=msg).has_equal_value(incorrect_msg=msg)
 
-missing = "Have you used `np.median()` to calculate the median?"
-incorrect = "To calculate `med`, pass the first column of `np_baseball` to `numpy.median()`. The example of `np.mean()` shows how it's done."
+missing = "Medianani hisoblash uchun `np.median()` funksiyasidan foydalandingizmi?"
+incorrect = "`med` ni hisoblash uchun `np_baseball` ning birinchi ustunini `numpy.median()` ga uzating. Buni qanday bajarish `np.mean()` misolida ko‘rsatilgan."
 Ex().check_correct(
   check_object("med").has_equal_value(),
   check_function("numpy.median", index=0, missing_msg=missing).check_args(0).has_equal_value(incorrect_msg=incorrect)
 )
 
-missing = "Have you used `np.std()` to calculate the standard deviation?"
-incorrect = "To calculate `stddev`, pass the first column of `np_baseball` to `numpy.std()`. The example of `np.mean()` shows how it's done."
+missing = "Standart og‘ishni hisoblash uchun `np.std()` funksiyasidan foydalandingizmi?"
+incorrect = "`stddev` ni hisoblash uchun `np_baseball` ning birinchi ustunini `numpy.std()` ga uzating. Buni qanday bajarish `np.mean()` misolida ko‘rsatilgan."
 Ex().check_correct(
   check_object("stddev").has_equal_value(),
   check_function("numpy.std", index=0, missing_msg=missing).check_args(0).has_equal_value(incorrect_msg=incorrect)
 )
 
-missing = "Have you used `np.corrcoef()` to calculate the correlation?"
-incorrect1 = "To calculate `corr`, the first argument to `np.corrcoef()` should be the first column of `np_baseball`, similar to how did it before."
-incorrect2 = "To calculate `corr`, the second argument to `np.corrcoef()` should be the second column of `np_baseball`. Instead of `[:,0]`, use `[:,1]` this time."
+missing = "Korrelyatsiyani hisoblash uchun `np.corrcoef()` funksiyasidan foydalandingizmi?"
+incorrect1 = "`corr` ni hisoblash uchun `np.corrcoef()` ning birinchi argumenti `np_baseball` ning birinchi ustuni bo‘lishi kerak, xuddi avval qilganingiz kabi."
+incorrect2 = "`corr` ni hisoblash uchun `np.corrcoef()` ning ikkinchi argumenti `np_baseball` ning ikkinchi ustuni bo‘lishi kerak. Bu safar `[:,0]` o‘rniga `[:,1]` dan foydalaning."
 Ex().check_correct(
   check_object("corr").has_equal_value(),
   check_function("numpy.corrcoef", index=0, missing_msg=missing).multi(
@@ -868,5 +868,5 @@ Ex().check_correct(
   )
 )
 
-success_msg("Great work! You've built a solid foundation - now it's time to use all of your new data science skills to solve more challenges and make an impact.")
+success_msg("Ajoyib ish! Siz mustahkam poydevor yaratdingiz — endi yangi ma’lumotlar ilmi ko‘nikmalaringizdan foydalanib, ko‘proq muammolarni hal qilish va katta hissa qo‘shish vaqti keldi.")
 ```

@@ -2,16 +2,11 @@
 title: Insert title here
 key: 433dcfcfedaee070cbf440491c402e3b
 video_link:
-  mp4: 'https://videos.datacamp.com/raw/735_intro_to_python/v6/735_ch1_2.mp4'
-  hls: >-
-    https://videos.datacamp.com/transcoded/735_intro_to_python/v6/hls-735_ch1_2.master.m3u8
-transformations:
-  translateX: 50
-  translateY: 0
-  scale: 1
+  mp3: >-
+    https://videos.datacamp.com/mp3/translations/course_735/uz-UZ/dc8958ca-cff0-4889-a1d3-27d02b737ed7-c2814012dc8a3887af10560858475066.mp3
 ---
 
-## Variables and Types
+## Özgaruvçilar va turlar
 
 ```yaml
 type: TitleSlide
@@ -23,11 +18,11 @@ name: Hugo Bowne-Anderson
 title: Data Scientist at DataCamp
 
 `@script`
-Well done and welcome back! It's clear that Python is a great calculator. If you want to do more complex calculations though, you will want to "save" values while you're coding along.
+Barakalla va yana xuş kelibsiz! Python ajoyib kalkulyator ekanini kördik. Ammo murakkabroq hisob-kitoblar uçun kod yoziş jarayonida qiymatlarni "saqlaş" kerak böladi.
 
 ---
 
-## Variable
+## Özgaruvçi
 
 ```yaml
 type: FullSlide
@@ -35,11 +30,11 @@ key: 36ec318b41
 ```
 
 `@part1`
-- Specific, case-sensitive name
+- Aniq, harf registriga boğliq nom
 
-- Call up value through variable name{{1}}
+- Qiymatni özgaruvçi nomi orqali oliş{{1}}
 
-- 1.79 m - 68.7 kg{{2}}
+- 1,79 m - 68,7 kg{{2}}
 
 ```py
 height = 1.79
@@ -54,17 +49,17 @@ height
 ```{{4}}
 
 `@script`
-You can do this by defining a variable, with a specific, case-sensitive name. Once you create (or declare) such a variable, you can later call up its value by typing the variable name.
+Buning uçun özgaruvçi yaratişingiz va unga katta-kiçik harflar farqlanadigan nom berişingiz mumkin. Özgaruvçini yaratganingizdan söng, uning nomini yoziş orqali qiymatini olasiz.
 
-Suppose you measure your height and weight, in metric units: you are 1.79 meters tall, and weigh 68.7 kilograms. You can assign these values to two variables, named height and weight, with an equals sign:
+Aytaylik, böyingiz va vazningizni metrik birliklarda ölçadingiz: böyingiz bir butun yüzdan yetmiş töqqiz metr, vazningiz esa oltmiş sakkiz butun öndan yetti kilogramm. Bu qiymatlarni tenglik belgisi yordamida height va weight nomli ikkita özgaruvçiga özlaştirishingiz mumkin:
 
-If you now type the name of the variable, height,
+Endi height özgaruvçisining nomini yozsangiz,
 
-Python looks for the variable name, retrieves its value, and prints it out.
+Python özgaruvçi nomini qidiradi, uning qiymatini oladi va ekranga çiqaradi.
 
 ---
 
-## Calculate BMI
+## BMIʼni hisoblaş
 
 ```yaml
 type: TwoColumns
@@ -114,15 +109,15 @@ bmi
 ```{{4}}
 
 `@script`
-Let's now calculate the Body Mass Index, or BMI, which is calculated as follows, with weight in kilograms and height in meters. You can do this with the actual values, but you can just as well use the variables height and weight, like in here. Every time you type the variable's name, you are asking Python to change it with the actual value of the variable. weight corresponds to 68.7, and height to 1.79.
+Endi tana massasi indeksi, yaʼni BMIʼni hisoblaymiz. U quyidagiça hisoblanadi: vazn kilogrammda, böy esa metrda körsatiladi. Buni qiymatlarning özi bilan hisoblaşingiz mumkin, lekin bu yerdagidek height va weight özgaruvçilaridan ham foydalansangiz böladi. Özgaruvçi nomini har safar yozganingizda, Pythonʼdan uni özgaruvçinin haqiqiy qiymati bilan almaştirişni söraysiz. weight oltmiş sakkiz butun öndan yettiga, height esa bir butun yüzdan yetmiş töqqizga teng.
 
-Finally, this version has Python store the result in a new variable, bmi. bmi now contains the same value as the one you calculated earlier.
+Nihoyat, bu variantda Python natijani yangi bmi özgaruvçisida saqlaydi. Endi bmi avval hisoblagan qiymatingizga teng.
 
-In Python, variables are used all the time. They help to make your code reproducible.
+Pythonʼda özgaruvçilardan doim foydalaniladi. Ular kodni qayta işga tuşirişga yordam beradi.
 
 ---
 
-## Reproducibility
+## Qayta hesablaniş
 
 ```yaml
 type: FullSlide
@@ -142,11 +137,11 @@ print(bmi)
 ```
 
 `@script`
-Suppose the code to create the height, weight and bmi variable are in a script, like this. If you now want to recalculate the bmi for another weight,
+Aytaylik, height, weight va bmi özgaruvçilarini yaratadigan kod skriptda mana bunday yozilgan. Endi bmiʼni boşqa vazn uçun qayta hisoblamoqçi bölsangiz,
 
 ---
 
-## Reproducibility
+## Qayta hesablaniş
 
 ```yaml
 type: FullSlide
@@ -167,13 +162,13 @@ print(bmi)
 ```
 
 `@script`
-you can simply change the declaration of the weight variable, and rerun the script. The bmi changes accordingly, because the value of the variable weight has changed as well.
+weight özgaruvçisining qiymatini özgartirib, skriptni qayta işga tuşiriş kifoya. Shunda bmi ham özgaradi, çunki weight özgaruvçisining qiymati ham özgardi.
 
-So far, we've only worked with numerical values, such as height and weight.
+Hozirgaça faqat height va weight kabi sonli qiymatlar bilan işladik.
 
 ---
 
-## Python Types
+## Python turlari
 
 ```yaml
 type: FullSlide
@@ -199,13 +194,13 @@ int
 ```{{2}}
 
 `@script`
-In Python, these numbers all have a specific type. You can check out the type of a value with the type function. To see the type of our bmi value, simply write type and then bmi inside parentheses. You can see that it's a float, which is python's way of representing a real number, so a number which can have both an integer part and a fractional part. Python also has a type for integers: int, like this example.
+Pythonʼda bu sonlarning har biri muayyan turga ega. Qiymatning turini type funksiyasi yordamida tekşirishingiz mumkin. bmi qiymatimizning turini körmoqçi bölsangiz, type deb yozing va qavs içiga bmiʼni kiriting. Uning turi float ekanini körasiz – bu Pythonʼda haqiqiy sonni, yaʼni butun va kasr qismlarga ega bölişi mumkin bölgan sonni ifodalaydi. Pythonʼda butun sonlar uçun ham tur bor: mana bu misoldagi kabi int.
 
-To do data science, you'll need more than ints and floats, though.
+Lekin maʼlumotlar ilmi bilan şuğullaniş uçun int va float turlarining özi yetarli emas.
 
 ---
 
-## Python Types (2)
+## Python turlari (2)
 
 ```yaml
 type: FullSlide
@@ -235,17 +230,17 @@ bool
 ```{{3}}
 
 `@script`
-Python features tons of other data types. The most common ones are strings and booleans.
+Pythonʼda yana juda köp maʼlumot turlari bor. Eng köp uçraydiganlari matnli satr va mantiqiy turlardir.
 
-A string is Python's way to represent text. You can use both double and single quotes to build a string, as you can see from these examples. If you print the type of the last variable here, you see that it's str, short for string.
+Matnli satr Pythonʼda matnni ifodalaydi. Misollarda körganingizdek, matnli satr yaratiş uçun qöş tirnoqdan ham, yakka tirnoqdan ham foydalanishingiz mumkin. Bu yerdagi oxirgi özgaruvçinin turini ekranga çiqarsangiz, u str ekanini körasiz – bu matnli satrning qisqartmasi.
 
-The Boolean is a type that can either be True or False. You can think of it as 'Yes' and 'No' in everyday language. Booleans will be very useful in the future, to perform filtering operations on your data for example.
+Mantiqiy tur True yoki False qiymatiga ega bölişi mumkin. Kundalik tilda ularni "Ha" va "Yöq" deb tasavvur qilişingiz mumkin. Kelajakda mantiqiy qiymatlar, masalan, maʼlumotlarni filtrlăşda juda qöl keladi.
 
-There's something special about Python data types.
+Python maʼlumot turlarining öziga xos jihati bor.
 
 ---
 
-## Python Types (3)
+## Python turlari (3)
 
 ```yaml
 type: FullSlide
@@ -269,18 +264,18 @@ key: 24601e2af0
 'abcd'
 ```{{2}}
 
-- Different type = different behavior!{{3}}
+- Turğa qarab natija farq qiladi!{{3}}
 
 `@script`
-Have a look at this line of code, that sums two integers, and then this line of code, that sums two strings.
+Ikkita butun sonni qöşadigan kod qatoriga, söng ikkita matnli satrni qöşadigan kod qatoriga qarang.
 
-For the integers, the values were summed, while for the strings, the strings were pasted together. The plus operator behaved differently for different data types. This is a general principle: how the code behaves depends on the types you're working with.
+Butun sonlarning qiymatlari qöşildi, matnli satrlar esa bir-biriga birlaştirildi. Qöşiş operatori turli maʼlumot turlari bilan turliça işladi. Bu umumiy tamoyil: kodning qanday işlaşi siz işlayotgan turlarga boğliq.
 
-In the exercises that follow, you'll create your first variables and experiment with some of Python's data types. I'll see you in the next video to explain all about lists.
+Keyingi maşqlarda ilk özgaruvçilaringizni yaratasiz va Pythonʼning ayrim maʼlumot turlari bilan tajriba qilasiz. Keyingi videoda körüşamiz – unda röyxatlar haqida batafsil gaplaşamiz.
 
 ---
 
-## Let's practice!
+## Keling, maşq qilaylik!
 
 ```yaml
 type: FinalSlide
@@ -288,4 +283,4 @@ key: b7fc40db4d
 ```
 
 `@script`
-Let's get you coding and I can't wait to see you in the next chapter where you'll build even more awesome python charts.
+Endi kod yozişni boşlaymiz! Keyingi bobda yana ham ajoyib Python grafiklarini yaratasiz – siz bilan u yerda körüşişni intiqlik bilan kutaman.
